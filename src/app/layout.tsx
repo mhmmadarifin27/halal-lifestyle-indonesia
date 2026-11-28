@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import "@fontsource/plus-jakarta-sans/600.css";
+import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/plus-jakarta-sans/800.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "./globals.css";
+import { AppProviders } from "@/components/providers/AppProviders";
+import { COMPANY_CONTACT } from "@/data/siteConfig";
+
+export const metadata: Metadata = {
+  title:
+    "PT Halal Lifestyle Indonesia | Jasa Konsultasi & Pendampingan Sertifikasi Halal BPJPH 2026",
+  description:
+    "Mendorong Indonesia Menjadi Produsen Halal Dunia. Layanan konsultasi sertifikasi halal, pendampingan SIHALAL BPJPH, penyusunan SJPH, pelatihan halal, dan audit internal bagi UMKM, perusahaan nasional, serta importir menghadapi Wajib Halal 2026.",
+  keywords: [
+    "PT Halal Lifestyle Indonesia",
+    "Jasa Konsultasi Sertifikasi Halal",
+    "Pendampingan SIHALAL BPJPH",
+    "Wajib Halal 2026",
+    "Sistem Jaminan Produk Halal SJPH",
+    "Konsultan Halal Palembang",
+    "Sertifikasi Halal Produk Impor",
+    "Muhammad Bobby MH",
+  ],
+  openGraph: {
+    title: "PT Halal Lifestyle Indonesia — Mendorong Indonesia Menjadi Produsen Halal Dunia",
+    description:
+      "Mitra strategis pendampingan Sertifikasi Halal BPJPH bagi pelaku usaha nasional dan importir menuju regulasi Wajib Halal 2026.",
+    type: "website",
+    locale: "id_ID",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: COMPANY_CONTACT.name,
+      description:
+        "Jasa Konsultasi & Pendampingan Sertifikasi Halal BPJPH, penyusunan SJPH, pelatihan halal, dan audit internal untuk pelaku usaha nasional dan importir.",
+      email: COMPANY_CONTACT.email,
+      telephone: COMPANY_CONTACT.whatsappDisplay,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Jl. Tua Pati Naya Raya",
+        addressLocality: "Palembang",
+        addressRegion: "Sumatera Selatan",
+        postalCode: "30134",
+        addressCountry: "ID",
+      },
+      sameAs: [COMPANY_CONTACT.instagramUrl],
+    },
+    {
+      "@type": "ProfessionalService",
+      name: `${COMPANY_CONTACT.name} — Konsultan Sertifikasi Halal BPJPH`,
+      serviceType: [
+        "Konsultasi Sertifikasi Halal",
+        "Pendampingan SIHALAL BPJPH",
+        "Penyusunan Sistem Jaminan Produk Halal (SJPH)",
+        "Pelatihan Halal Karyawan",
+        "Audit Internal & Perpanjangan Sertifikat Halal",
+      ],
+      areaServed: {
+        "@type": "Country",
+        name: "Indonesia",
+      },
+      telephone: COMPANY_CONTACT.whatsappDisplay,
+    },
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id" data-scroll-behavior="smooth" className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-white text-[#334155]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <AppProviders>{children}</AppProviders>
+      </body>
+    </html>
+  );
+}

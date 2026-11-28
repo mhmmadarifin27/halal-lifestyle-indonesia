@@ -1,0 +1,151 @@
+"use client";
+
+import React, { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, AlertTriangle } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import { CLIENT_TESTIMONIALS } from "@/data/companyData";
+import { Button } from "@/components/ui/button";
+import { HeroBlueWaves, HeroMobileWaves } from "@/components/sections/HeroBlueWaves";
+
+export function HeroGateway() {
+  const { locale } = useLanguage();
+  const heroRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+
+  const marqueeHalf = [...CLIENT_TESTIMONIALS, ...CLIENT_TESTIMONIALS];
+  const marqueeClients = [...marqueeHalf, ...marqueeHalf];
+
+  const headlineLines =
+    locale === "id"
+      ? ["Mendorong", "Indonesia Menjadi", "Produsen Halal Dunia"]
+      : ["Driving", "Indonesia to Become", "Global Halal Producer"];
+
+  return (
+    <section className="relative w-full">
+      {/* Full-Bleed Architectural Hero */}
+      <div
+        ref={heroRef}
+        className="relative w-full min-h-[100svh] lg:min-h-[650px] lg:h-[92vh] max-h-[880px] flex flex-col justify-end overflow-hidden bg-[#E5F5FA]"
+      >
+        {/* Single Unified Editorial Photo — Visible Immediately on First Paint */}
+        <motion.div
+          style={{ y: bgY }}
+          className="absolute inset-0 z-0 hero-bg-zoom"
+        >
+          <Image
+            src="/images/hero-bg.webp"
+            alt="Konsultan Sertifikasi Halal PT Halal Lifestyle Indonesia"
+            fill
+            priority
+            fetchPriority="high"
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-[71%_top] sm:object-[68%_12%] lg:object-[center_18%]"
+          />
+        </motion.div>
+
+        {/* Subtle Top Vignette for Navbar Legibility */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 z-[5] bg-gradient-to-b from-black/38 via-black/14 to-transparent"
+        />
+
+        {/* Responsive Animated Layered Blue Waves */}
+        <HeroMobileWaves />
+        <HeroBlueWaves scrollProgress={scrollYProgress} />
+
+        {/* Responsive Typography & CTA */}
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 pb-9 lg:pb-20 pt-44 lg:pt-32 text-center lg:text-left">
+          <div className="max-w-md lg:max-w-[500px] mx-auto lg:mx-0 space-y-3.5 lg:space-y-5">
+            <h1 className="text-[31px] sm:text-[40px] lg:text-[48px] xl:text-[54px] font-extrabold text-white leading-[1.1] tracking-[-0.025em] drop-shadow-[0_2px_14px_rgba(3,105,161,0.32)]">
+              {headlineLines.map((line, i) => (
+                <span key={line} className="block overflow-hidden pb-0.5">
+                  <span
+                    className={`block text-white hero-text-line-${Math.min(i, 2)}`}
+                  >
+                    {line}
+                  </span>
+                </span>
+              ))}
+            </h1>
+
+            <p className="hero-fade-sub text-[15.5px] sm:text-[17px] text-white/95 leading-relaxed max-w-md mx-auto lg:mx-0 font-medium drop-shadow-[0_1px_6px_rgba(3,105,161,0.32)]">
+              {locale === "id"
+                ? "Pendampingan sertifikasi halal terpercaya menuju kewajiban halal 2026."
+                : "Trusted halal certification advisory preparing your business for the 2026 mandate."}
+            </p>
+
+            <div className="hero-fade-cta pt-2.5 lg:pt-2">
+              <Link
+                href="/layanan"
+                className="group flex lg:inline-flex items-center justify-center gap-2.5 w-full lg:w-auto px-7 py-3.5 lg:py-3 rounded-full border-[1.5px] border-white/95 bg-white/8 hover:bg-white text-white hover:text-[#1E293B] text-[15px] font-semibold tracking-tight backdrop-blur-[2px] transition-all duration-200 active:scale-[0.98] shadow-[0_6px_20px_rgba(3,105,161,0.2)]"
+              >
+                <span>{locale === "id" ? "Jelajahi Layanan" : "Explore Services"}</span>
+                <ArrowRight className="w-4 h-4 hidden lg:block transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Sky-Blue 2026 Urgency Strip with Subtle Contour Texture */}
+      <div className="bg-[#0284C7] bg-topo-blue text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3">
+            <span className="mt-0.5 sm:mt-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#98D4E4]/20 text-[#98D4E4] shrink-0">
+              <AlertTriangle className="w-4 h-4" strokeWidth={2} />
+            </span>
+            <p className="text-sm sm:text-[15px] font-medium text-sky-50 leading-snug">
+              {locale === "id"
+                ? "Mulai 2026, seluruh produk yang beredar, diproduksi, diimpor, atau diperdagangkan di Indonesia WAJIB bersertifikat halal."
+                : "Starting 2026, all products distributed, manufactured, imported, or traded in Indonesia MUST hold official halal certification."}
+            </p>
+          </div>
+          <Link href="/regulasi" className="shrink-0">
+            <Button variant="outlineLight" pill size="sm" className="w-full md:w-auto">
+              <span>{locale === "id" ? "Pelajari Regulasi 2026" : "View 2026 Mandate"}</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
+            </Button>
+          </Link>
+        </div>
+      </div>
+
+      {/* Smooth Infinite Client Logo Marquee */}
+      <div className="bg-white border-b border-slate-200/80 py-5 sm:py-6 overflow-hidden relative">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-white to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-white to-transparent"
+        />
+        <div className="animate-marquee items-center gap-12 sm:gap-16 lg:gap-20">
+          {marqueeClients.map((item, idx) => (
+            <div
+              key={`${item.id}-${idx}`}
+              title={item.client}
+              className="flex items-center justify-center shrink-0 opacity-85 hover:opacity-100 hover:scale-105 transition-all duration-200 px-2"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.logo}
+                alt={`Logo ${item.client}`}
+                loading="lazy"
+                className="h-11 sm:h-13 w-auto max-w-[180px] object-contain"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

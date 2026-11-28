@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+:root {
+  /* Pure Logo Sky-Blue Palette derived directly from official HL Logo (#98D4E4 + White) */
+  --brand-sky: #98D4E4;
+  --brand-sky-bright: #5BC0DE;
+  --brand-sky-deep: #0369A1;
+  --brand-azure: #0284C7;
+  --brand-sky-soft: #E5F5FA;
+  --brand-sky-mist: #F2FAFC;
+  --brand-amber-alert: #B45309;
+  --brand-amber-bg: #FFFBEB;
+  --surface-white: #FFFFFF;
+  --surface-slate: #F8FAFC;
+  --text-heading: #1E293B;
+  --text-body: #475569;
+  --text-muted: #64748B;
+}
+
+@theme inline {
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-sky-bright: var(--brand-sky-bright);
+  --color-brand-sky-deep: var(--brand-sky-deep);
+  --color-brand-azure: var(--brand-azure);
+  --color-brand-sky-soft: var(--brand-sky-soft);
+  --color-brand-sky-mist: var(--brand-sky-mist);
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--surface-white);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  letter-spacing: -0.025em;
+}
+
+/* Expanding sky-blue underline micro-interaction */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #0284C7;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.group:hover .link-underline::after,
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* Smooth infinite client logo marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle diagonal sheen */
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.animate-sheen {
+  animation: sheen-sweep 7s ease-in-out infinite;
+}
+
+/* Immediate first-paint hero animations (zero hydration delay) */
+@keyframes hero-wave-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-48px, 42px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-mask-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-bg-settle {
+  0% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-bg-zoom {
+  animation: hero-bg-settle 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.hero-wave-1 {
+  transform-origin: 0% 100%;
+  animation: hero-wave-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.hero-wave-2 {
+  transform-origin: 0% 100%;
+  animation: hero-wave-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
+}
+
+.hero-wave-3 {
+  transform-origin: 0% 100%;
+  animation: hero-wave-in 0.58s cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.hero-wave-4 {
+  transform-origin: 0% 100%;
+  animation: hero-wave-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.hero-wave-5 {
+  transform-origin: 0% 100%;
+  animation: hero-wave-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.hero-text-line-0 {
+  animation: hero-mask-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.hero-text-line-1 {
+  animation: hero-mask-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.hero-text-line-2 {
+  animation: hero-mask-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.hero-fade-sub {
+  animation: hero-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.hero-fade-cta {
+  animation: hero-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 230ms both;
+}
+
+/* Hide horizontal scrollbar on interactive swipe carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle organic topographic contour pattern for sky-blue & ocean-blue surfaces */
+.bg-topo-blue {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400' fill='none'%3E%3Cpath d='M55 95 C 95 45, 195 35, 235 85 C 275 135, 220 205, 150 215 C 80 225, 15 145, 55 95 Z' stroke='rgba(255,255,255,0.09)' stroke-width='1.5'/%3E%3Cpath d='M85 110 C 115 75, 180 70, 205 102 C 230 135, 195 180, 148 186 C 100 192, 55 145, 85 110 Z' stroke='rgba(255,255,255,0.07)' stroke-width='1.3'/%3E%3Cpath d='M355 215 C 405 155, 520 150, 560 210 C 600 270, 540 355, 455 360 C 370 365, 305 275, 355 215 Z' stroke='rgba(255,255,255,0.09)' stroke-width='1.5'/%3E%3Cpath d='M390 235 C 425 195, 495 192, 522 232 C 548 272, 508 325, 452 328 C 396 332, 355 275, 390 235 Z' stroke='rgba(255,255,255,0.07)' stroke-width='1.3'/%3E%3Cpath d='M-30 315 C 65 265, 165 345, 275 290 C 370 242, 465 115, 625 65' stroke='rgba(255,255,255,0.075)' stroke-width='1.4'/%3E%3Cpath d='M255 -20 C 300 48, 395 62, 465 25 C 510 2, 555 22, 620 5' stroke='rgba(255,255,255,0.07)' stroke-width='1.3'/%3E%3C/svg%3E");
+  background-size: 600px 400px;
+  background-repeat: repeat;
+}
+
+.bg-topo-blue-gradient {
+  background-color: #0284C7;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400' fill='none'%3E%3Cpath d='M55 95 C 95 45, 195 35, 235 85 C 275 135, 220 205, 150 215 C 80 225, 15 145, 55 95 Z' stroke='rgba(255,255,255,0.1)' stroke-width='1.5'/%3E%3Cpath d='M85 110 C 115 75, 180 70, 205 102 C 230 135, 195 180, 148 186 C 100 192, 55 145, 85 110 Z' stroke='rgba(255,255,255,0.08)' stroke-width='1.3'/%3E%3Cpath d='M355 215 C 405 155, 520 150, 560 210 C 600 270, 540 355, 455 360 C 370 365, 305 275, 355 215 Z' stroke='rgba(255,255,255,0.1)' stroke-width='1.5'/%3E%3Cpath d='M390 235 C 425 195, 495 192, 522 232 C 548 272, 508 325, 452 328 C 396 332, 355 275, 390 235 Z' stroke='rgba(255,255,255,0.08)' stroke-width='1.3'/%3E%3Cpath d='M-30 315 C 65 265, 165 345, 275 290 C 370 242, 465 115, 625 65' stroke='rgba(255,255,255,0.085)' stroke-width='1.4'/%3E%3Cpath d='M255 -20 C 300 48, 395 62, 465 25 C 510 2, 555 22, 620 5' stroke='rgba(255,255,255,0.08)' stroke-width='1.3'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #0369A1 0%, #0284C7 55%, #0EA5E9 100%);
+  background-size: 600px 400px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+.bg-topo-sky {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400' fill='none'%3E%3Cpath d='M55 95 C 95 45, 195 35, 235 85 C 275 135, 220 205, 150 215 C 80 225, 15 145, 55 95 Z' stroke='rgba(2,132,199,0.085)' stroke-width='1.5'/%3E%3Cpath d='M85 110 C 115 75, 180 70, 205 102 C 230 135, 195 180, 148 186 C 100 192, 55 145, 85 110 Z' stroke='rgba(2,132,199,0.065)' stroke-width='1.3'/%3E%3Cpath d='M355 215 C 405 155, 520 150, 560 210 C 600 270, 540 355, 455 360 C 370 365, 305 275, 355 215 Z' stroke='rgba(2,132,199,0.085)' stroke-width='1.5'/%3E%3Cpath d='M390 235 C 425 195, 495 192, 522 232 C 548 272, 508 325, 452 328 C 396 332, 355 275, 390 235 Z' stroke='rgba(2,132,199,0.065)' stroke-width='1.3'/%3E%3Cpath d='M-30 315 C 65 265, 165 345, 275 290 C 370 242, 465 115, 625 65' stroke='rgba(2,132,199,0.07)' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-size: 600px 400px;
+  background-repeat: repeat;
+}
+
+/* Custom subtle scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-sheen,
+  .hero-bg-zoom,
+  .hero-wave-1,
+  .hero-wave-2,
+  .hero-wave-3,
+  .hero-wave-4,
+  .hero-wave-5,
+  .hero-text-line-0,
+  .hero-text-line-1,
+  .hero-text-line-2,
+  .hero-fade-sub,
+  .hero-fade-cta {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+}

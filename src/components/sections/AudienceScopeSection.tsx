@@ -1,0 +1,339 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+
+interface ScopeLedgerItem {
+  label: string;
+  desc: string;
+  href: string;
+}
+
+/**
+ * Alternating Editorial Split Section
+ * Block 1 (Usaha Nasional): Live Field Video on Left, Content & Hairline Ledger on Right
+ * Block 2 (Importir & Global): Content & Hairline Ledger on Left, Supply-Chain Inspection Photo on Right
+ */
+export function AudienceScopeSection() {
+  const { locale } = useLanguage();
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !videoRef.current.muted;
+    setIsMuted(videoRef.current.muted);
+  };
+
+  const domesticItems: ScopeLedgerItem[] =
+    locale === "id"
+      ? [
+          {
+            label: "Pendampingan SIHALAL BPJPH",
+            desc: "Pendaftaran akun, verifikasi legalitas & bahan baku, hingga sertifikat resmi terbit.",
+            href: "/layanan/sihalal",
+          },
+          {
+            label: "Penyusunan SJPH Terintegrasi",
+            desc: "Manual SJPH, daftar bahan tersertifikasi, dan SOP produksi yang siap diaudit.",
+            href: "/layanan/sjph-audit",
+          },
+          {
+            label: "Pelatihan Halal Tim & Karyawan",
+            desc: "Pembekalan penyelia halal serta staf produksi agar standar halal terjaga konsisten.",
+            href: "/layanan/sjph-audit",
+          },
+          {
+            label: "Audit Internal & Perpanjangan",
+            desc: "Simulasi pemeriksaan lapangan LPH sekaligus pemeliharaan sertifikat berkala.",
+            href: "/layanan/usaha-nasional",
+          },
+        ]
+      : [
+          {
+            label: "SIHALAL BPJPH Accompaniment",
+            desc: "Account registration, legality & ingredient checks through official certificate issuance.",
+            href: "/layanan/sihalal",
+          },
+          {
+            label: "Integrated SJPH Design",
+            desc: "SJPH Manual, verified ingredient matrices, and audit-ready production SOPs.",
+            href: "/layanan/sjph-audit",
+          },
+          {
+            label: "Team & Staff Halal Training",
+            desc: "Halal supervisor and operational staff training for consistent compliance.",
+            href: "/layanan/sjph-audit",
+          },
+          {
+            label: "Internal Audit & Renewal",
+            desc: "LPH pre-audit simulation and ongoing certificate renewal management.",
+            href: "/layanan/usaha-nasional",
+          },
+        ];
+
+  const importerItems: ScopeLedgerItem[] =
+    locale === "id"
+      ? [
+          {
+            label: "Review Bahan Baku & Fasilitas",
+            desc: "Evaluasi komposisi, dokumen pemasok luar negeri, dan standar fasilitas pabrik asal.",
+            href: "/layanan/importir-global",
+          },
+          {
+            label: "Analisis Risiko & Supply Chain",
+            desc: "Pemetaan titik kritis rantai pasok, penyimpanan gudang importir, hingga distribusi.",
+            href: "/layanan/importir-global",
+          },
+          {
+            label: "Kategori Produk Impor Wajib 2026",
+            desc: "Pemetaan kewajiban sertifikasi & registrasi sertifikat halal luar negeri di BPJPH.",
+            href: "/regulasi",
+          },
+        ]
+      : [
+          {
+            label: "Material & Facility Review",
+            desc: "Screening of ingredients, overseas supplier certificates, and origin plant standards.",
+            href: "/layanan/importir-global",
+          },
+          {
+            label: "Supply Chain Risk Analysis",
+            desc: "Mapping critical control points across cross-border shipping, storage, and logistics.",
+            href: "/layanan/importir-global",
+          },
+          {
+            label: "2026 Mandatory Import Scope",
+            desc: "Mapping mandatory product categories and overseas halal certificate registration.",
+            href: "/regulasi",
+          },
+        ];
+
+  return (
+    <section className="bg-white border-b border-slate-200/80">
+      {/* Block 1: Usaha Nasional — Field Video Left, Editorial Ledger Right */}
+      <div
+        id="pelaku-usaha-card"
+        className="py-12 sm:py-18 lg:py-24 scroll-mt-20 border-b border-slate-200/75"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
+            {/* Left Continuous Field Video Player */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="w-full max-w-[300px] sm:max-w-[330px]">
+                <div className="relative rounded-2xl overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_18px_44px_rgba(2,132,199,0.18)] ring-1 ring-slate-200">
+                  <video
+                    ref={videoRef}
+                    src="/videos/halal-lifestyle-full.mp4"
+                    poster="/videos/video-thumb-1.jpg"
+                    preload="none"
+                    playsInline
+                    muted={isMuted}
+                    controls={isPlaying}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    onEnded={() => setIsPlaying(false)}
+                    className="w-full h-full object-cover"
+                  />
+
+                  {!isPlaying && (
+                    <button
+                      type="button"
+                      onClick={togglePlay}
+                      aria-label={locale === "id" ? "Putar video pendampingan" : "Play advisory video"}
+                      className="group absolute inset-0 bg-slate-950/20 hover:bg-slate-950/30 flex items-center justify-center cursor-pointer transition-colors"
+                    >
+                      <span className="w-16 h-16 rounded-full bg-white text-[#0284C7] flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.3)] group-hover:scale-108 transition-transform duration-200">
+                        <Play className="w-6 h-6 fill-current ml-0.5" />
+                      </span>
+                    </button>
+                  )}
+
+                  {isPlaying && (
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        aria-label={isMuted ? "Unmute" : "Mute"}
+                        className="w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xs cursor-pointer"
+                      >
+                        {isMuted ? (
+                          <VolumeX className="w-4 h-4" />
+                        ) : (
+                          <Volume2 className="w-4 h-4" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        aria-label="Pause"
+                        className="w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xs cursor-pointer"
+                      >
+                        <Pause className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <p className="mt-3 text-xs text-[#64748B] text-center lg:text-left leading-relaxed">
+                  {locale === "id"
+                    ? "Dokumentasi video pendampingan SJPH dan audit lapangan tim PT Halal Lifestyle Indonesia."
+                    : "On-site SJPH and LPH field audit video documentation by PT Halal Lifestyle Indonesia."}
+                </p>
+              </div>
+            </div>
+
+            {/* Right Editorial Content & Hairline Ledger */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284C7]">
+                  {locale === "id" ? "Usaha Nasional" : "Domestic Business"}
+                </p>
+                <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
+                  {locale === "id"
+                    ? "Untuk Pelaku Usaha Nasional."
+                    : "For Indonesian Businesses."}
+                </h2>
+                <p className="text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
+                  {locale === "id"
+                    ? "Pendampingan menyeluruh bagi UMKM, restoran, distributor, hingga perusahaan skala besar di seluruh Indonesia sampai Sertifikat Halal BPJPH terbit."
+                    : "End-to-end guidance for MSMEs, restaurants, distributors, and major corporations nationwide until official BPJPH certification is granted."}
+                </p>
+              </div>
+
+              <div className="border-t border-slate-200/90 divide-y divide-slate-200/90">
+                {domesticItems.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-[#F2FAFC]/70 transition-colors -mx-3 px-3 rounded-lg"
+                  >
+                    <span className="sm:col-span-5 text-[14.5px] font-bold text-[#0369A1] group-hover:text-[#0284C7] flex items-center gap-1.5">
+                      <span>{item.label}</span>
+                    </span>
+                    <span className="sm:col-span-7 text-[14px] text-[#475569] leading-relaxed flex items-center justify-between gap-3">
+                      <span>{item.desc}</span>
+                      <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  href="/layanan/usaha-nasional"
+                  className="group inline-flex items-center gap-2 text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors"
+                >
+                  <span className="link-underline">
+                    {locale === "id"
+                      ? "Lihat Detail Layanan Usaha Nasional"
+                      : "Explore Domestic Business Services"}
+                  </span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Block 2: Importir & Global — Ledger Left, Photo Right */}
+      <div
+        id="importir-card"
+        className="py-12 sm:py-18 lg:py-24 scroll-mt-20 bg-[#F2FAFC]/65 bg-topo-sky"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
+            {/* Left Editorial Content & Hairline Ledger */}
+            <div className="lg:col-span-7 order-2 lg:order-1 space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284C7]">
+                  {locale === "id" ? "Importir & Global" : "Import & Global"}
+                </p>
+                <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
+                  {locale === "id"
+                    ? "Untuk Importir & Produk Global."
+                    : "For Importers & Global Goods."}
+                </h2>
+                <p className="text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
+                  {locale === "id"
+                    ? "Solusi kepatuhan bagi setiap produk impor yang masuk ke pasar Indonesia sesuai regulasi nasional 2026, review rantai pasok, dan standar internasional."
+                    : "Dedicated compliance solutions for imported products entering Indonesia aligned with 2026 regulations, supply chain audits, and global benchmarks."}
+                </p>
+              </div>
+
+              <div className="border-t border-slate-300/80 divide-y divide-slate-300/80">
+                {importerItems.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-white/75 transition-colors -mx-3 px-3 rounded-lg"
+                  >
+                    <span className="sm:col-span-5 text-[14.5px] font-bold text-[#0369A1] group-hover:text-[#0284C7]">
+                      {item.label}
+                    </span>
+                    <span className="sm:col-span-7 text-[14px] text-[#475569] leading-relaxed flex items-center justify-between gap-3">
+                      <span>{item.desc}</span>
+                      <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  href="/layanan/importir-global"
+                  className="group inline-flex items-center gap-2 text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors"
+                >
+                  <span className="link-underline">
+                    {locale === "id"
+                      ? "Lihat Detail Layanan Importir & Global"
+                      : "Explore Importer & Global Services"}
+                  </span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Fresh Editorial Supply Chain Inspection Photo */}
+            <div className="lg:col-span-5 order-1 lg:order-2">
+              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-white shadow-[0_14px_36px_rgba(2,132,199,0.12)]">
+                <Image
+                  src="/images/documentation/importir-global.jpg"
+                  alt={
+                    locale === "id"
+                      ? "Inspeksi rantai pasok dan kepatuhan halal produk impor di gudang logistik"
+                      : "Halal supply chain and import logistics inspection"
+                  }
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-[center_20%]"
+                />
+              </div>
+              <p className="mt-3 text-xs text-[#64748B]">
+                {locale === "id"
+                  ? "Verifikasi bahan baku, rantai pasok, dan kepatuhan fasilitas logistik produk impor."
+                  : "Raw material verification, supply chain review, and import logistics compliance."}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
