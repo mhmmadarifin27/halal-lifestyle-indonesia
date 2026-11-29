@@ -130,7 +130,7 @@ export function ProofGallerySection() {
               viewport={VIEWPORT_CONFIG}
               className="lg:col-span-4 pr-5 sm:pr-10 lg:pr-4 space-y-4 sm:space-y-5 text-white"
             >
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E5F5FA]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-sky-soft">
                 {locale === "id" ? "Portofolio & Dokumentasi" : "Portfolio & Proof"}
               </p>
 
@@ -149,7 +149,7 @@ export function ProofGallerySection() {
               <div className="pt-2">
                 <a
                   href="#konsultasi"
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full border-[1.5px] border-white/85 text-white hover:bg-white hover:text-[#0369A1] text-sm font-semibold transition-all duration-200"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-full border-[1.5px] border-white/85 text-white hover:bg-white hover:text-brand-sky-deep text-sm font-semibold transition-all duration-200"
                 >
                   {locale === "id" ? "Konsultasi Sertifikasi Halal" : "Start Certification"}
                 </a>
@@ -194,7 +194,7 @@ export function ProofGallerySection() {
                       className="group shrink-0 w-[250px] sm:w-[305px] bg-white rounded-xl overflow-hidden shadow-[0_12px_30px_rgba(3,105,161,0.22)] hover:-translate-y-1 transition-transform duration-200 flex flex-col cursor-pointer"
                     >
                       {/* Clean Pure Photo on Top — ZERO text covering the photo */}
-                      <div className="relative w-full aspect-[4/3.1] bg-[#F2FAFC] overflow-hidden">
+                      <div className="relative w-full aspect-[4/3.1] bg-brand-sky-mist overflow-hidden">
                         <Image
                           src={item.src}
                           alt={item.title[locale]}
@@ -210,7 +210,7 @@ export function ProofGallerySection() {
 
                       {/* Crisp White Content Panel BELOW the Image */}
                       <div className="p-5 flex-1 flex flex-col justify-start bg-white">
-                        <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
+                        <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-azure">
                           {categoryLabel(item.category)}
                         </p>
                         <h3 className="text-[16px] font-bold text-[#1E293B] mt-1.5 leading-snug line-clamp-2">
@@ -231,7 +231,7 @@ export function ProofGallerySection() {
                   type="button"
                   onClick={() => nudgeScroll(-1)}
                   aria-label="Geser ke kiri"
-                  className="w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#0369A1] flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-sky-deep flex items-center justify-center shadow-xs transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" strokeWidth={2} />
                 </button>
@@ -239,7 +239,7 @@ export function ProofGallerySection() {
                   type="button"
                   onClick={() => nudgeScroll(1)}
                   aria-label="Geser ke kanan"
-                  className="w-11 h-11 rounded-full bg-white/90 hover:bg-white text-[#0369A1] flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-sky-deep flex items-center justify-center shadow-xs transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" strokeWidth={2} />
                 </button>

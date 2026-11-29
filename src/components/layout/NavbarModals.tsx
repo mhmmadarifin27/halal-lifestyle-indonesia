@@ -22,6 +22,7 @@ import { COMPANY_CONTACT, NAV_ITEMS, buildWhatsAppUrl } from "@/data/siteConfig"
 import { CORPORATE_EASE, TAB_SPRING } from "@/lib/motion";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface SearchModalProps {
   open: boolean;
@@ -65,7 +66,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[70] bg-[#0284C7]/45 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4"
+          className="fixed inset-0 z-[70] bg-brand-azure/45 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4"
           onClick={onClose}
         >
           <motion.div
@@ -77,7 +78,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
           >
             <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-200">
-              <Search className="w-5 h-5 text-[#0284C7] shrink-0" strokeWidth={1.75} />
+              <Search className="w-5 h-5 text-brand-azure shrink-0" strokeWidth={1.75} />
               <input
                 type="text"
                 autoFocus
@@ -112,7 +113,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         key={cat.id}
                         href="/regulasi"
                         onClick={onClose}
-                        className="group flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-[#98D4E4] hover:bg-[#F2FAFC] transition-colors"
+                        className="group flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-brand-sky hover:bg-brand-sky-mist transition-colors"
                       >
                         <div className="pr-2">
                           <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1E293B]">
@@ -120,7 +121,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                           </p>
                           <p className="text-xs text-[#64748B] line-clamp-1">{cat.tag[locale]}</p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0 transition-transform group-hover:translate-x-1" />
+                        <ArrowRight className="w-4 h-4 text-brand-azure shrink-0 transition-transform group-hover:translate-x-1" />
                       </Link>
                     ))}
                   </div>
@@ -141,7 +142,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                       key={srv.id}
                       href="/layanan"
                       onClick={onClose}
-                      className="group flex items-center justify-between p-3 rounded-xl hover:bg-[#F2FAFC] transition-colors"
+                      className="group flex items-center justify-between p-3 rounded-xl hover:bg-brand-sky-mist transition-colors"
                     >
                       <div>
                         <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1E293B]">
@@ -149,7 +150,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         </p>
                         <p className="text-xs text-[#64748B] line-clamp-1">{srv.summary[locale]}</p>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284C7] shrink-0 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-brand-azure shrink-0 transition-transform group-hover:translate-x-1" />
                     </Link>
                   ))}
                 </div>
@@ -185,7 +186,7 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="fixed inset-0 z-[65] bg-[#0284C7]/30 backdrop-blur-[2px]"
+            className="fixed inset-0 z-[65] bg-brand-azure/30 backdrop-blur-[2px]"
           />
           <motion.aside
             initial={{ x: "100%" }}
@@ -195,9 +196,9 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
             aria-label="Portal Akses Cepat Konsultasi"
             className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-md bg-white shadow-2xl border-l border-slate-200 flex flex-col"
           >
-            <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200 bg-[#0284C7] text-white">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200 bg-brand-azure text-white">
               <div>
-                <p className="text-[11px] uppercase tracking-widest text-[#98D4E4] font-semibold">
+                <p className="text-[11px] uppercase tracking-widest text-brand-sky font-semibold">
                   {locale === "id" ? "Portal Akses Cepat" : "Quick Action Portal"}
                 </p>
                 <h3 className="text-lg font-bold text-white mt-0.5">
@@ -208,7 +209,7 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="p-2 rounded-lg text-sky-100 hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-brand-tint-100 hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" strokeWidth={1.75} />
               </button>
@@ -224,10 +225,10 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
               <Link
                 href="/#konsultasi"
                 onClick={onClose}
-                className="group block p-4 rounded-xl border border-slate-200 hover:border-[#0284C7] hover:bg-[#F2FAFC] transition-all"
+                className="group block p-4 rounded-xl border border-slate-200 hover:border-brand-azure hover:bg-brand-sky-mist transition-all"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-[#0284C7] text-white flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-brand-azure text-white flex items-center justify-center shrink-0">
                     <CalendarCheck2 className="w-5 h-5" strokeWidth={1.75} />
                   </div>
                   <div className="flex-1">
@@ -237,7 +238,7 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
                           ? "Jadwalkan Konsultasi Awal Gratis"
                           : "Book Free Initial Consultation"}
                       </span>
-                      <ArrowRight className="w-4 h-4 text-[#0284C7] transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="w-4 h-4 text-brand-azure transition-transform group-hover:translate-x-1" />
                     </div>
                     <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
                       {locale === "id"
@@ -252,10 +253,10 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block p-4 rounded-xl border border-[#98D4E4] bg-[#F2FAFC] hover:border-[#0284C7] hover:shadow-sm transition-all"
+                className="group block p-4 rounded-xl border border-brand-sky bg-brand-sky-mist hover:border-brand-azure hover:shadow-sm transition-all"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-[#0284C7] text-white flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-brand-azure text-white flex items-center justify-center shrink-0">
                     <MessageCircle className="w-5 h-5" strokeWidth={1.75} />
                   </div>
                   <div className="flex-1">
@@ -263,7 +264,7 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
                       <span className="font-bold text-[#1E293B] text-[15px]">
                         {locale === "id" ? "WhatsApp Langsung Konsultan" : "Direct WhatsApp Advisor"}
                       </span>
-                      <ArrowRight className="w-4 h-4 text-[#0284C7] transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="w-4 h-4 text-brand-azure transition-transform group-hover:translate-x-1" />
                     </div>
                     <p className="text-xs text-[#334155] mt-1">
                       {COMPANY_CONTACT.whatsappDisplay} ({COMPANY_CONTACT.contactPerson})
@@ -301,15 +302,15 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
 
               <div className="mt-6 pt-5 border-t border-slate-200 space-y-2.5 text-xs text-[#64748B]">
                 <div className="flex items-center gap-2 text-[#1E293B] font-semibold">
-                  <ShieldCheck className="w-4 h-4 text-[#0284C7]" />
+                  <ShieldCheck className="w-4 h-4 text-brand-azure" />
                   <span>{COMPANY_CONTACT.credential}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-[#0284C7]" />
+                  <Phone className="w-3.5 h-3.5 text-brand-azure" />
                   <span>{COMPANY_CONTACT.whatsappDisplay}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-[#0284C7]" />
+                  <Mail className="w-3.5 h-3.5 text-brand-azure" />
                   <span>{COMPANY_CONTACT.email}</span>
                 </div>
               </div>
@@ -341,7 +342,7 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[65] bg-[#0284C7]/35 backdrop-blur-[2px] lg:hidden"
+            className="fixed inset-0 z-[65] bg-brand-azure/35 backdrop-blur-[2px] lg:hidden"
           />
           <motion.div
             initial={{ x: "100%" }}
@@ -370,7 +371,7 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
                       key={nav.id}
                       href={nav.href}
                       onClick={onClose}
-                      className="block py-3 border-b border-slate-100 font-semibold text-[#0F172A] text-[15px] hover:text-[#0284C7]"
+                      className="block py-3 border-b border-slate-100 font-semibold text-[#0F172A] text-[15px] hover:text-brand-azure"
                     >
                       {nav.label}
                     </Link>
@@ -387,7 +388,7 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
                     >
                       <span>{nav.label}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#0284C7] transition-transform duration-200 ${
+                        className={`w-4 h-4 text-brand-azure transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -407,7 +408,7 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
                                 key={sub.label}
                                 href={sub.href}
                                 onClick={onClose}
-                                className="block py-2 px-3 rounded-lg text-sm font-medium text-[#334155] hover:text-[#1E293B] hover:bg-[#F2FAFC] transition-colors"
+                                className="block py-2 px-3 rounded-lg text-sm font-medium text-[#334155] hover:text-[#1E293B] hover:bg-brand-sky-mist transition-colors"
                               >
                                 {sub.label}
                               </Link>
@@ -422,6 +423,13 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
 
               <div className="pt-4 flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+                  {locale === "id" ? "Tema Warna" : "Color Theme"}
+                </span>
+                <ThemeToggle fullLabel />
+              </div>
+
+              <div className="pt-3 flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                   {locale === "id" ? "Bahasa" : "Language"}
                 </span>
                 <div className="inline-flex rounded-full border border-slate-200 p-0.5 bg-slate-50">
@@ -429,7 +437,7 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
                     type="button"
                     onClick={() => setLocale("id")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                      locale === "id" ? "bg-[#0284C7] text-white" : "text-slate-600"
+                      locale === "id" ? "bg-brand-azure text-white" : "text-slate-600"
                     }`}
                   >
                     ID
@@ -438,7 +446,7 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
                     type="button"
                     onClick={() => setLocale("en")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                      locale === "en" ? "bg-[#0284C7] text-white" : "text-slate-600"
+                      locale === "en" ? "bg-brand-azure text-white" : "text-slate-600"
                     }`}
                   >
                     EN
@@ -447,7 +455,7 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
               </div>
             </div>
 
-            <div className="p-5 border-t border-slate-200 bg-[#F2FAFC]">
+            <div className="p-5 border-t border-slate-200 bg-brand-sky-mist">
               <Button
                 pill
                 className="w-full"

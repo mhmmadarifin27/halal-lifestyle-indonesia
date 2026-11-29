@@ -53,7 +53,7 @@ export function WhyChooseUs() {
   }, []);
 
   return (
-    <section className="bg-[#F2FAFC] bg-topo-sky border-t border-slate-200/80">
+    <section className="bg-brand-sky-mist bg-topo-sky border-t border-slate-200/80 transition-colors duration-300">
       {/* Main Sticky-Split Architectural Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
@@ -65,7 +65,7 @@ export function WhyChooseUs() {
             viewport={VIEWPORT_CONFIG}
             className="lg:col-span-5 lg:sticky lg:top-28 space-y-5 sm:space-y-6"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284C7]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
               {locale === "id" ? "Keunggulan Kami" : "Our Distinction"}
             </p>
 
@@ -82,7 +82,7 @@ export function WhyChooseUs() {
             </p>
 
             {/* Clean Architectural Photo Anchor */}
-            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden shadow-[0_14px_34px_rgba(2,132,199,0.1)]">
+            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden shadow-md">
               <Image
                 src="/images/documentation/gedung-bpjph.jpg"
                 alt="PT Halal Lifestyle Indonesia — Gedung BPJPH RI"
@@ -90,7 +90,7 @@ export function WhyChooseUs() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0369A1]/75 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-sky-deep/75 via-transparent to-transparent" />
               <p className="absolute bottom-3.5 left-4 right-4 text-xs font-semibold text-white/95 tracking-wide">
                 {locale === "id"
                   ? "Selaras standar resmi BPJPH Republik Indonesia"
@@ -101,14 +101,14 @@ export function WhyChooseUs() {
             <div className="pt-1">
               <Link
                 href="/profil/tentang"
-                className="group inline-flex items-center gap-2 text-sm font-bold text-[#1E293B] hover:text-[#0284C7] transition-colors"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#1E293B] hover:text-brand-azure transition-colors"
               >
                 <span className="link-underline">
                   {locale === "id"
                     ? "Baca Profil Lengkap Tentang Kami"
                     : "Read Full About Us Profile"}
                 </span>
-                <ArrowRight className="w-4 h-4 text-[#0284C7] transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 text-brand-azure transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </motion.div>
@@ -138,10 +138,10 @@ export function WhyChooseUs() {
               {loopedPillars.map((pillar, idx) => (
                 <article
                   key={`${pillar.id}-${idx}`}
-                  className="shrink-0 w-[82vw] max-w-[310px] rounded-2xl bg-white border border-slate-200/85 p-5 shadow-[0_8px_22px_rgba(2,132,199,0.06)] flex flex-col justify-between space-y-3"
+                  className="shrink-0 w-[82vw] max-w-[310px] rounded-2xl bg-white border border-slate-200/85 p-5 shadow-xs flex flex-col justify-between space-y-3"
                 >
                   <div className="space-y-2.5">
-                    <span className="inline-block text-[26px] font-extrabold leading-none tracking-[-0.04em] text-[#0284C7] font-[family-name:var(--font-heading)]">
+                    <span className="inline-block text-[26px] font-extrabold leading-none tracking-[-0.04em] text-brand-azure font-[family-name:var(--font-heading)]">
                       {pillar.number}
                     </span>
                     <h3 className="text-[17px] font-bold text-[#1E293B] leading-snug">
@@ -181,13 +181,13 @@ export function WhyChooseUs() {
                     initial={false}
                     animate={{ scaleY: isFocused ? 1 : 0 }}
                     transition={{ duration: 0.28, ease: CORPORATE_EASE }}
-                    className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#0284C7] origin-top"
+                    className="absolute left-0 top-0 bottom-0 w-[3px] bg-brand-azure origin-top"
                   />
 
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
                     <span
                       className={`text-[30px] sm:text-[36px] font-extrabold leading-none tracking-[-0.04em] font-[family-name:var(--font-heading)] transition-colors duration-200 shrink-0 ${
-                        isFocused ? "text-[#0284C7]" : "text-[#98D4E4]"
+                        isFocused ? "text-brand-azure" : "text-brand-sky"
                       }`}
                     >
                       {pillar.number}
@@ -214,7 +214,7 @@ export function WhyChooseUs() {
       </div>
 
       {/* 4-Impact Strip: Smooth Horizontal Scroll on Mobile, 4-Column Grid on Desktop */}
-      <div className="bg-[#0284C7] bg-topo-blue text-white border-t border-white/15">
+      <div className="bg-brand-azure bg-topo-blue text-white border-t border-white/15 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex lg:grid lg:grid-cols-4 gap-3 lg:gap-0 lg:divide-x lg:divide-white/15 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-5 lg:py-0 -mx-4 px-4 lg:mx-0 lg:px-0">
             {benefits.map((benefit, idx) => (
@@ -222,11 +222,11 @@ export function WhyChooseUs() {
                 key={benefit}
                 className="shrink-0 snap-start w-[240px] sm:w-[260px] lg:w-auto bg-white/10 lg:bg-transparent border border-white/15 lg:border-0 rounded-xl lg:rounded-none px-4 py-3.5 lg:py-7 lg:px-6 lg:first:pl-0 lg:last:pr-0 flex items-center gap-3"
               >
-                <span className="w-7 h-7 rounded-full border border-[#98D4E4]/55 flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-full border border-brand-sky/55 flex items-center justify-center shrink-0">
                   <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5">
                     <motion.path
                       d="M5 13l4 4L19 7"
-                      stroke="#98D4E4"
+                      style={{ stroke: "var(--brand-sky)" }}
                       strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"

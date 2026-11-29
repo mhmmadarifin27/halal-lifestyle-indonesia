@@ -100,19 +100,19 @@ export function ConversionSection() {
   return (
     <section id="konsultasi" className="scroll-mt-20">
       {/* Pre-Footer Conversion Box */}
-      <div className="bg-[#F2FAFC] bg-topo-sky py-14 sm:py-20 lg:py-24 border-t border-slate-200/80">
+      <div className="bg-brand-sky-mist bg-topo-sky py-14 sm:py-20 lg:py-24 border-t border-slate-200/80 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={fadeUpVariant}
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_CONFIG}
-            className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center shadow-[0_14px_40px_rgba(2,132,199,0.06)]"
+            className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center shadow-lg"
           >
             {/* Left Copy & Direct Contact */}
             <div className="lg:col-span-5 space-y-5">
               <Badge variant="sky">
-                <Clock className="w-3.5 h-3.5 text-[#0284C7]" />
+                <Clock className="w-3.5 h-3.5 text-brand-azure" />
                 <span>
                   {locale === "id" ? "Konsultasi Awal Gratis" : "Free Initial Consultation"}
                 </span>
@@ -132,7 +132,7 @@ export function ConversionSection() {
 
               <div className="pt-2 space-y-2.5 text-sm text-[#334155]">
                 <div className="flex items-center gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#0284C7] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-brand-azure shrink-0" />
                   <span>
                     {locale === "id"
                       ? "Tinjauan awal bahan baku, fasilitas & kategori 2026"
@@ -140,7 +140,7 @@ export function ConversionSection() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-brand-azure shrink-0" />
                   <span>
                     {locale === "id"
                       ? "Ditangani langsung oleh Konsultan Penyelia Halal BNSP"
@@ -152,7 +152,7 @@ export function ConversionSection() {
               <div className="pt-3">
                 <a href={directWa} target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" pill size="md">
-                    <MessageCircle className="w-4 h-4 text-[#0284C7]" />
+                    <MessageCircle className="w-4 h-4 text-brand-azure" />
                     <span>WhatsApp: {COMPANY_CONTACT.whatsappDisplay}</span>
                   </Button>
                 </a>
@@ -161,7 +161,7 @@ export function ConversionSection() {
 
             {/* Right Interactive Lead Capture Form */}
             <div className="lg:col-span-7">
-              <div className="bg-[#F2FAFC]/65 rounded-2xl border border-[#98D4E4]/55 p-6 sm:p-8">
+              <div className="bg-brand-sky-mist/65 rounded-2xl border border-brand-sky/55 p-6 sm:p-8 transition-colors duration-300">
                 {status === "success" ? (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.96 }}
@@ -169,11 +169,11 @@ export function ConversionSection() {
                     transition={{ duration: 0.3, ease: CORPORATE_EASE }}
                     className="py-6 text-center space-y-5"
                   >
-                    <div className="w-16 h-16 mx-auto rounded-full bg-white border border-[#98D4E4] shadow-xs flex items-center justify-center">
+                    <div className="w-16 h-16 mx-auto rounded-full bg-white border border-brand-sky shadow-xs flex items-center justify-center">
                       <svg viewBox="0 0 24 24" fill="none" className="w-9 h-9">
                         <motion.path
                           d="M5 13l4 4L19 7"
-                          stroke="#0284C7"
+                          style={{ stroke: "var(--brand-azure)" }}
                           strokeWidth="2.6"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -253,7 +253,7 @@ export function ConversionSection() {
                               ? "cth. Budi Santoso / PT Maju Kuliner"
                               : "e.g. Budi Santoso / PT Global Foods"
                           }
-                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-3 focus:ring-[#98D4E4]/45 transition-all"
+                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         />
                       </div>
 
@@ -268,7 +268,7 @@ export function ConversionSection() {
                           id="lead-scale"
                           value={scale}
                           onChange={(e) => setScale(e.target.value)}
-                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#0284C7] focus:ring-3 focus:ring-[#98D4E4]/45 transition-all"
+                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         >
                           {scaleOptions.map((opt) => (
                             <option key={opt} value={opt}>
@@ -293,7 +293,7 @@ export function ConversionSection() {
                           id="lead-category"
                           value={category}
                           onChange={(e) => setCategory(e.target.value)}
-                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#0284C7] focus:ring-3 focus:ring-[#98D4E4]/45 transition-all"
+                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         >
                           {REGULATORY_CATEGORIES_2026.map((cat) => (
                             <option key={cat.id} value={cat.title[locale]}>
@@ -319,7 +319,7 @@ export function ConversionSection() {
                           value={contact}
                           onChange={(e) => setContact(e.target.value)}
                           placeholder="08xx-xxxx-xxxx / email@perusahaan.com"
-                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-3 focus:ring-[#98D4E4]/45 transition-all"
+                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         />
                       </div>
                     </div>
@@ -367,7 +367,7 @@ export function ConversionSection() {
       </div>
 
       {/* Full-Width Brand Statement Strip with Animated Sheen & HL Monogram Watermark */}
-      <div className="bg-[#E5F5FA] bg-topo-sky text-[#1E293B] border-t border-[#98D4E4]/55 py-14 sm:py-16 relative overflow-hidden">
+      <div className="bg-brand-sky-soft bg-topo-sky text-[#1E293B] border-t border-brand-sky/55 py-14 sm:py-16 relative overflow-hidden transition-colors duration-300">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent animate-sheen"
@@ -390,7 +390,7 @@ export function ConversionSection() {
               ? "“Mitra Strategis Anda Menuju Keunggulan Halal Global.”"
               : "“Your Strategic Partner Toward Global Halal Excellence.”"}
           </p>
-          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#0284C7] shrink-0">
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-brand-azure shrink-0">
             AMAN • HALAL • GLOBAL
           </span>
         </div>

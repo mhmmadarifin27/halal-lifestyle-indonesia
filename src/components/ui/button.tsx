@@ -20,21 +20,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-semibold tracking-tight transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] active:scale-[0.985] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none cursor-pointer select-none";
+      "inline-flex items-center justify-center font-semibold tracking-tight transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] active:scale-[0.985] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-azure focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none cursor-pointer select-none";
 
     const variants = {
       primary:
-        "bg-[#0284C7] text-white hover:bg-[#0369A1] active:bg-[#075985] shadow-xs hover:shadow-md",
+        "bg-brand-azure text-white hover:bg-brand-sky-deep active:bg-brand-sky-darker shadow-xs hover:shadow-md",
       ocean:
-        "bg-[#0369A1] text-white hover:bg-[#0284C7] active:bg-[#075985] shadow-xs hover:shadow-md",
+        "bg-brand-sky-deep text-white hover:bg-brand-azure active:bg-brand-sky-darker shadow-xs hover:shadow-md",
       sky:
-        "bg-[#98D4E4] text-[#075985] hover:bg-[#7CCCE4] active:bg-[#66C2DF] shadow-xs hover:shadow-md",
+        "bg-brand-sky text-brand-sky-darker hover:bg-brand-tab active:bg-brand-tab-hover shadow-xs hover:shadow-md",
       outline:
-        "border border-[#0284C7]/35 bg-white text-[#0369A1] hover:border-[#0284C7] hover:text-[#0284C7] hover:bg-[#F2FAFC]",
+        "border border-brand-azure/35 bg-white text-brand-sky-deep hover:border-brand-azure hover:text-brand-azure hover:bg-brand-sky-mist",
       outlineLight:
-        "border border-white/75 bg-white/10 text-white hover:bg-white hover:text-[#0369A1]",
+        "border border-white/75 bg-white/10 text-white hover:bg-white hover:text-brand-sky-deep",
       ghost:
-        "text-[#475569] hover:text-[#0369A1] hover:bg-[#F2FAFC]",
+        "text-[#475569] hover:text-brand-sky-deep hover:bg-brand-sky-mist",
     };
 
     const sizes = {

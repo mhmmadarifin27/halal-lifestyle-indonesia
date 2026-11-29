@@ -58,7 +58,7 @@ export default function LayananPage() {
         />
 
         {/* 4 Dedicated Service Navigation Hub */}
-        <section className="py-16 lg:py-20 bg-[#F2FAFC] bg-topo-sky border-b border-slate-200/80">
+        <section className="py-16 lg:py-20 bg-brand-sky-mist bg-topo-sky border-b border-slate-200/80 transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {SERVICE_HUB_CARDS.map((card) => {
@@ -67,13 +67,13 @@ export default function LayananPage() {
                   <Link
                     key={card.href}
                     href={card.href}
-                    className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#0284C7] p-6 shadow-[0_8px_24px_rgba(2,132,199,0.05)] hover:shadow-[0_14px_32px_rgba(2,132,199,0.12)] transition-all duration-200 flex flex-col justify-between space-y-5"
+                    className="group rounded-2xl bg-white border border-slate-200/90 hover:border-brand-azure p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-5"
                   >
                     <div className="space-y-3.5">
-                      <div className="w-11 h-11 rounded-xl bg-[#E5F5FA] text-[#0284C7] flex items-center justify-center">
+                      <div className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center">
                         <Icon className="w-5 h-5" strokeWidth={1.85} />
                       </div>
-                      <h2 className="text-[18px] font-bold text-[#1E293B] group-hover:text-[#0284C7] transition-colors">
+                      <h2 className="text-[18px] font-bold text-[#1E293B] group-hover:text-brand-azure transition-colors">
                         {card.title}
                       </h2>
                       <p className="text-sm text-[#475569] leading-relaxed">
@@ -81,7 +81,7 @@ export default function LayananPage() {
                       </p>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0284C7]">
+                    <div className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-azure">
                       <span>Selengkapnya</span>
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </div>

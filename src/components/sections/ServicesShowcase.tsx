@@ -80,7 +80,7 @@ export function ServicesShowcase() {
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-2xl sm:rounded-full bg-[#F2FAFC] border border-[#98D4E4]/70 shrink-0 self-start lg:self-end">
+          <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-2xl sm:rounded-full bg-brand-sky-mist border border-brand-sky/70 shrink-0 self-start lg:self-end">
             {tabOrder.map((tabId) => {
               const isSelected = activeTab === tabId;
               return (
@@ -91,14 +91,14 @@ export function ServicesShowcase() {
                   className={`relative px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     isSelected
                       ? "text-white"
-                      : "text-[#475569] hover:text-[#0369A1]"
+                      : "text-[#475569] hover:text-brand-sky-deep"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="activeTabPill"
                       transition={TAB_SPRING}
-                      className="absolute inset-0 bg-[#0284C7] rounded-xl sm:rounded-full shadow-xs"
+                      className="absolute inset-0 bg-brand-azure rounded-xl sm:rounded-full shadow-xs"
                     />
                   )}
                   <span className="relative z-10">{SERVICE_TABS[tabId].label[locale]}</span>
@@ -125,10 +125,10 @@ export function ServicesShowcase() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.35, ease: CORPORATE_EASE }}
-                className="rounded-2xl bg-white border border-[#98D4E4]/65 overflow-hidden shadow-[0_14px_36px_rgba(2,132,199,0.08)]"
+                className="rounded-2xl bg-white border border-brand-sky/65 overflow-hidden shadow-md"
               >
                 {/* 100% Clean Photo — ZERO text or dark gradient covering the image */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2FAFC]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-sky-mist">
                   <motion.div
                     initial={{ scale: 1.05 }}
                     animate={{ scale: 1 }}
@@ -146,18 +146,18 @@ export function ServicesShowcase() {
                 </div>
 
                 {/* Animated Step Progress Line */}
-                <div className="h-[3px] w-full bg-[#E5F5FA]">
+                <div className="h-[3px] w-full bg-brand-sky-soft">
                   <motion.div
                     animate={{ width: `${progressPercent}%` }}
                     transition={{ duration: 0.4, ease: CORPORATE_EASE }}
-                    className="h-full bg-gradient-to-r from-[#98D4E4] via-[#38BDF8] to-[#0284C7]"
+                    className="h-full bg-gradient-to-r from-brand-sky via-brand-sky-bright to-brand-azure"
                   />
                 </div>
 
                 {/* Stage Title + Deliverables placed cleanly BELOW the photo */}
                 <div className="p-6 bg-white space-y-4">
                   <div>
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#0284C7]">
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-brand-azure">
                       {locale === "id"
                         ? `Tahap ${currentStage.stepCode}`
                         : `Stage ${currentStage.stepCode}`}
@@ -184,7 +184,7 @@ export function ServicesShowcase() {
                           }}
                           className="flex items-start gap-3 text-[14.5px] text-[#475569]"
                         >
-                          <span className="w-5 h-5 rounded-full bg-[#E5F5FA] text-[#0284C7] flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="w-5 h-5 rounded-full bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0 mt-0.5">
                             <Check className="w-3 h-3" strokeWidth={2.6} />
                           </span>
                           <span>{point}</span>
@@ -208,14 +208,14 @@ export function ServicesShowcase() {
                   <div
                     key={stage.id}
                     className={`relative transition-colors duration-200 ${
-                      isOpen ? "bg-[#F2FAFC]" : "bg-white hover:bg-[#F2FAFC]/45"
+                      isOpen ? "bg-brand-sky-mist" : "bg-white hover:bg-brand-sky-mist/45"
                     }`}
                   >
                     <motion.span
                       initial={false}
                       animate={{ scaleY: isOpen ? 1 : 0 }}
                       transition={{ duration: 0.3, ease: CORPORATE_EASE }}
-                      className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#0284C7] origin-top"
+                      className="absolute left-0 top-0 bottom-0 w-[3px] bg-brand-azure origin-top"
                     />
 
                     <button
@@ -227,15 +227,15 @@ export function ServicesShowcase() {
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 ${
                           isOpen
-                            ? "bg-[#0284C7] text-white scale-105 shadow-xs"
-                            : "bg-[#E5F5FA] text-[#0369A1]"
+                            ? "bg-brand-azure text-white scale-105 shadow-xs"
+                            : "bg-brand-sky-soft text-brand-sky-deep"
                         }`}
                       >
                         <Icon className="w-5 h-5" strokeWidth={1.75} />
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#0284C7]">
+                        <span className="text-[11px] font-bold uppercase tracking-widest text-brand-azure">
                           {stage.stepCode}
                         </span>
                         <h3 className="text-[16.5px] sm:text-[17.5px] font-bold text-[#1E293B] leading-snug mt-0.5">
@@ -245,7 +245,7 @@ export function ServicesShowcase() {
 
                       <ChevronDown
                         className={`w-5 h-5 shrink-0 transition-transform duration-300 ${
-                          isOpen ? "rotate-180 text-[#0284C7]" : "text-slate-400"
+                          isOpen ? "rotate-180 text-brand-azure" : "text-slate-400"
                         }`}
                         strokeWidth={1.75}
                       />

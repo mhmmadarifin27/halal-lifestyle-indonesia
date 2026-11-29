@@ -33,7 +33,7 @@ export function HeroGateway() {
       {/* Full-Bleed Architectural Hero */}
       <div
         ref={heroRef}
-        className="relative w-full min-h-[100svh] lg:min-h-[650px] lg:h-[92vh] max-h-[880px] flex flex-col justify-end overflow-hidden bg-[#E5F5FA]"
+        className="relative w-full min-h-[100svh] lg:min-h-[650px] lg:h-[92vh] max-h-[880px] flex flex-col justify-end overflow-hidden bg-brand-sky-soft"
       >
         {/* Single Unified Editorial Photo — Visible Immediately on First Paint */}
         <motion.div
@@ -96,14 +96,14 @@ export function HeroGateway() {
         </div>
       </div>
 
-      {/* Sky-Blue 2026 Urgency Strip with Subtle Contour Texture */}
-      <div className="bg-[#0284C7] bg-topo-blue text-white">
+      {/* Brand 2026 Urgency Strip with Subtle Contour Texture */}
+      <div className="bg-brand-azure bg-topo-blue text-white transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3">
-            <span className="mt-0.5 sm:mt-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#98D4E4]/20 text-[#98D4E4] shrink-0">
+            <span className="mt-0.5 sm:mt-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-sky/20 text-brand-sky shrink-0">
               <AlertTriangle className="w-4 h-4" strokeWidth={2} />
             </span>
-            <p className="text-sm sm:text-[15px] font-medium text-sky-50 leading-snug">
+            <p className="text-sm sm:text-[15px] font-medium text-brand-tint-50 leading-snug">
               {locale === "id"
                 ? "Mulai 2026, seluruh produk yang beredar, diproduksi, diimpor, atau diperdagangkan di Indonesia WAJIB bersertifikat halal."
                 : "Starting 2026, all products distributed, manufactured, imported, or traded in Indonesia MUST hold official halal certification."}

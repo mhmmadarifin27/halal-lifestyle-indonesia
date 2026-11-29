@@ -103,9 +103,9 @@ export function CeoProfileContent() {
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0369A1]/90 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-sky-deep/90 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#98D4E4]">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-brand-sky">
                     {CEO_BIOGRAPHY.credential[locale]}
                   </p>
                   <p className="text-xl font-bold text-white mt-0.5">
@@ -123,7 +123,7 @@ export function CeoProfileContent() {
               className="lg:col-span-7 space-y-6"
             >
               <Badge variant="sky">
-                <Award className="w-3.5 h-3.5 text-[#0284C7]" />
+                <Award className="w-3.5 h-3.5 text-brand-azure" />
                 <span>
                   {locale === "id"
                     ? "Konsultan Sertifikasi Halal Profesional"
@@ -185,9 +185,9 @@ export function CeoProfileContent() {
                     key={item.title.id}
                     variants={cardRevealVariant}
                     whileHover={{ y: -4 }}
-                    className="rounded-2xl bg-[#F2FAFC] border border-[#98D4E4]/50 p-6 space-y-3"
+                    className="rounded-2xl bg-brand-sky-mist border border-brand-sky/50 p-6 space-y-3 transition-colors duration-300"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-[#0284C7] text-[#98D4E4] flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-brand-azure text-brand-sky flex items-center justify-center">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </div>
                     <h4 className="text-[16px] font-bold text-[#1E293B] leading-snug">

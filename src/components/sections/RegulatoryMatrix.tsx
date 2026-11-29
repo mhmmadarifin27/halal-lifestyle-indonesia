@@ -51,11 +51,11 @@ export function RegulatoryMatrix() {
         >
           {/* Left: Oversized Architectural "2026" Numeral + Headline */}
           <div className="lg:col-span-7 flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-7">
-            <span className="text-[64px] sm:text-[84px] lg:text-[96px] font-extrabold leading-[0.86] tracking-[-0.05em] text-[#98D4E4] select-none font-[family-name:var(--font-heading)] shrink-0">
+            <span className="text-[64px] sm:text-[84px] lg:text-[96px] font-extrabold leading-[0.86] tracking-[-0.05em] text-brand-sky select-none font-[family-name:var(--font-heading)] shrink-0">
               2026
             </span>
             <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0284C7]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-azure">
                 {locale === "id"
                   ? "Kewajiban Regulasi Nasional"
                   : "National Regulatory Mandate"}
@@ -118,7 +118,7 @@ export function RegulatoryMatrix() {
                   <span>{f.label}</span>
                   <span
                     className={`text-[11px] font-mono ${
-                      active ? "text-[#0284C7] font-bold" : "text-slate-400"
+                      active ? "text-brand-azure font-bold" : "text-slate-400"
                     }`}
                   >
                     {f.count}
@@ -127,7 +127,7 @@ export function RegulatoryMatrix() {
                     <motion.span
                       layoutId="regUnderline"
                       transition={TAB_SPRING}
-                      className="absolute bottom-[-1px] left-0 right-0 h-[2.5px] bg-[#0284C7]"
+                      className="absolute bottom-[-1px] left-0 right-0 h-[2.5px] bg-brand-azure"
                     />
                   )}
                 </button>
@@ -137,7 +137,7 @@ export function RegulatoryMatrix() {
 
           <a
             href="#konsultasi"
-            className="hidden sm:inline-flex items-center gap-1.5 pb-3.5 text-xs font-bold uppercase tracking-wider text-[#0284C7] hover:text-[#1E293B] group transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 pb-3.5 text-xs font-bold uppercase tracking-wider text-brand-azure hover:text-[#1E293B] group transition-colors"
           >
             <span>
               {locale === "id" ? "Cek Kesiapan Produk Anda" : "Check Product Readiness"}
@@ -160,15 +160,15 @@ export function RegulatoryMatrix() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.28, ease: CORPORATE_EASE }}
-                className={`group relative py-5 sm:py-6 px-3 sm:px-5 border-b border-slate-200/80 hover:bg-[#F2FAFC]/75 transition-colors duration-200 ${
+                className={`group relative py-5 sm:py-6 px-3 sm:px-5 border-b border-slate-200/80 hover:bg-brand-sky-mist/75 transition-colors duration-200 ${
                   idx % 2 === 0 ? "md:border-r md:border-slate-200/80" : ""
                 }`}
               >
                 {/* Crisp left reveal indicator on hover */}
-                <span className="absolute left-0 top-0 bottom-0 w-[2.5px] bg-[#0284C7] scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-200" />
+                <span className="absolute left-0 top-0 bottom-0 w-[2.5px] bg-brand-azure scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-200" />
 
                 <div className="flex items-start gap-4 sm:gap-5">
-                  <span className="text-xs font-mono font-bold text-[#98D4E4] group-hover:text-[#0284C7] pt-1 transition-colors shrink-0">
+                  <span className="text-xs font-mono font-bold text-brand-sky group-hover:text-brand-azure pt-1 transition-colors shrink-0">
                     {cat.number}
                   </span>
 

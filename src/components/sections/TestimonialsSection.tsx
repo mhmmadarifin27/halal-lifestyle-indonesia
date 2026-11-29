@@ -88,7 +88,7 @@ export function TestimonialsSection() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10"
         >
           <div className="max-w-2xl space-y-2.5">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284C7]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
               {locale === "id"
                 ? "Testimoni Layanan Sertifikasi Halal"
                 : "Verified Client Testimonials"}
@@ -105,7 +105,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonial"
-              className="w-11 h-11 rounded-full border border-slate-200 hover:border-[#0284C7] hover:bg-[#F2FAFC] text-[#1E293B] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full border border-slate-200 hover:border-brand-azure hover:bg-brand-sky-mist text-[#1E293B] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" strokeWidth={1.75} />
             </button>
@@ -113,7 +113,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handleNext}
               aria-label="Next testimonial"
-              className="w-11 h-11 rounded-full border border-slate-200 hover:border-[#0284C7] hover:bg-[#F2FAFC] text-[#1E293B] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full border border-slate-200 hover:border-brand-azure hover:bg-brand-sky-mist text-[#1E293B] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" strokeWidth={1.75} />
             </button>
@@ -122,12 +122,12 @@ export function TestimonialsSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Featured Active Quote Box */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#0284C7] bg-topo-blue text-white p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[280px] sm:min-h-[320px]">
+          <div className="lg:col-span-7 rounded-2xl bg-brand-azure bg-topo-blue text-white p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[280px] sm:min-h-[320px] transition-colors duration-300">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#98D4E4]/15 blur-2xl"
+              className="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brand-sky/15 blur-2xl"
             />
-            <Quote className="w-9 h-9 text-[#98D4E4]/45 mb-4 relative z-10" />
+            <Quote className="w-9 h-9 text-brand-sky/45 mb-4 relative z-10" />
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -153,10 +153,10 @@ export function TestimonialsSection() {
                     </div>
                     <div>
                       <h3 className="text-base font-bold text-white">{featured.client}</h3>
-                      <p className="text-xs text-[#98D4E4] mt-0.5">{featured.location}</p>
+                      <p className="text-xs text-brand-sky mt-0.5">{featured.location}</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-[#98D4E4]">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-brand-sky">
                     <Building2 className="w-3.5 h-3.5" />
                     {featured.sector[locale]}
                   </span>
@@ -187,7 +187,7 @@ export function TestimonialsSection() {
                     onClick={() => setFeaturedIdx(idx)}
                     className={`shrink-0 w-[86%] sm:w-[70%] snap-center text-left px-4 py-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
                       isActive
-                        ? "bg-[#F2FAFC] border-[#0284C7] shadow-xs"
+                        ? "bg-brand-sky-mist border-brand-azure shadow-xs"
                         : "bg-white border-slate-200/85"
                     }`}
                   >
@@ -211,7 +211,7 @@ export function TestimonialsSection() {
                     </div>
                     <span
                       className={`w-2.5 h-2.5 rounded-full shrink-0 transition-colors ${
-                        isActive ? "bg-[#0284C7]" : "bg-slate-200"
+                        isActive ? "bg-brand-azure" : "bg-slate-200"
                       }`}
                     />
                   </button>
@@ -228,7 +228,7 @@ export function TestimonialsSection() {
                   onClick={() => setFeaturedIdx(idx)}
                   aria-label={`Tampilkan testimoni ${item.client}`}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === featuredIdx ? "w-6 bg-[#0284C7]" : "w-1.5 bg-slate-300"
+                    idx === featuredIdx ? "w-6 bg-brand-azure" : "w-1.5 bg-slate-300"
                   }`}
                 />
               ))}
@@ -253,8 +253,8 @@ export function TestimonialsSection() {
                     onClick={() => setFeaturedIdx(idx)}
                     className={`w-full text-left px-4 py-3.5 rounded-xl border transition-all duration-250 flex items-center justify-between gap-3 cursor-pointer ${
                       isActive
-                        ? "bg-[#F2FAFC] border-[#0284C7] shadow-2xs ring-1 ring-[#0284C7]/20"
-                        : "bg-white border-slate-200/80 hover:border-[#98D4E4] hover:bg-[#F2FAFC]/40"
+                        ? "bg-brand-sky-mist border-brand-azure shadow-2xs ring-1 ring-brand-azure/20"
+                        : "bg-white border-slate-200/80 hover:border-brand-sky hover:bg-brand-sky-mist/40"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -281,7 +281,7 @@ export function TestimonialsSection() {
                     </div>
                     <span
                       className={`w-2.5 h-2.5 rounded-full shrink-0 transition-colors ${
-                        isActive ? "bg-[#0284C7]" : "bg-slate-200"
+                        isActive ? "bg-brand-azure" : "bg-slate-200"
                       }`}
                     />
                   </button>

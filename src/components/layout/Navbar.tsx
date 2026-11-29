@@ -9,6 +9,7 @@ import { NAV_ITEMS } from "@/data/siteConfig";
 import { CORPORATE_EASE } from "@/lib/motion";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import {
   ConsultationActionDrawer,
   MobileNavDrawer,
@@ -93,8 +94,8 @@ export function Navbar() {
                       onMouseEnter={() => setActiveMenuId(null)}
                       className={`px-3.5 py-2 rounded-lg text-[14px] font-semibold transition-colors duration-200 ${
                         scrolled
-                          ? "text-[#334155] hover:text-[#1E293B] hover:bg-[#F2FAFC]"
-                          : "text-white/95 hover:text-[#98D4E4] drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
+                          ? "text-[#334155] hover:text-[#1E293B] hover:bg-brand-sky-mist"
+                          : "text-white/95 hover:text-brand-sky drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
                       }`}
                     >
                       {item.label}
@@ -115,18 +116,18 @@ export function Navbar() {
                       className={`px-3.5 py-2 rounded-lg text-[14px] font-semibold flex items-center gap-1 transition-colors duration-200 cursor-pointer ${
                         scrolled
                           ? isOpen
-                            ? "text-[#1E293B] bg-[#F2FAFC]"
-                            : "text-[#334155] hover:text-[#1E293B] hover:bg-[#F2FAFC]/70"
+                            ? "text-[#1E293B] bg-brand-sky-mist"
+                            : "text-[#334155] hover:text-[#1E293B] hover:bg-brand-sky-mist/70"
                           : isOpen
-                          ? "text-[#98D4E4] bg-white/10"
-                          : "text-white/95 hover:text-[#98D4E4] drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
+                          ? "text-brand-sky bg-white/10"
+                          : "text-white/95 hover:text-brand-sky drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
                       }`}
                     >
                       <span>{item.label}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
                           isOpen
-                            ? "rotate-180 text-[#0284C7]"
+                            ? "rotate-180 text-brand-azure"
                             : scrolled
                             ? "text-slate-400"
                             : "text-white/80"
@@ -144,16 +145,16 @@ export function Navbar() {
                           transition={{ duration: 0.2, ease: CORPORATE_EASE }}
                           className="absolute left-0 top-full pt-2 w-60 z-50"
                         >
-                          <div className="rounded-xl bg-white border border-slate-200/90 shadow-[0_16px_36px_rgba(2,132,199,0.12)] p-1.5 space-y-0.5">
+                          <div className="rounded-xl bg-white border border-slate-200/90 shadow-lg p-1.5 space-y-0.5">
                             {item.children.map((link) => (
                               <Link
                                 key={link.label}
                                 href={link.href}
                                 onClick={() => setActiveMenuId(null)}
-                                className="group flex items-center justify-between px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155] hover:text-[#1E293B] hover:bg-[#F2FAFC] transition-colors"
+                                className="group flex items-center justify-between px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155] hover:text-[#1E293B] hover:bg-brand-sky-mist transition-colors"
                               >
                                 <span>{link.label}</span>
-                                <ArrowRight className="w-3.5 h-3.5 text-[#0284C7] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                                <ArrowRight className="w-3.5 h-3.5 text-brand-azure opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                               </Link>
                             ))}
                           </div>
@@ -174,12 +175,14 @@ export function Navbar() {
               aria-label={locale === "id" ? "Cari layanan atau kategori" : "Search services"}
               className={`p-2 rounded-full transition-colors cursor-pointer ${
                 scrolled
-                  ? "text-[#334155] hover:text-[#1E293B] hover:bg-[#F2FAFC]"
+                  ? "text-[#334155] hover:text-[#1E293B] hover:bg-brand-sky-mist"
                   : "text-white hover:bg-white/15 drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
               }`}
             >
               <Search className="w-[18px] h-[18px]" strokeWidth={1.85} />
             </button>
+
+            <ThemeToggle transparentHero={!scrolled} />
 
             <div
               role="group"
@@ -192,7 +195,7 @@ export function Navbar() {
             >
               <Globe
                 className={`w-3.5 h-3.5 ml-2 mr-1 ${
-                  scrolled ? "text-[#0284C7]" : "text-[#98D4E4]"
+                  scrolled ? "text-brand-azure" : "text-brand-sky"
                 }`}
                 strokeWidth={1.75}
               />
@@ -202,7 +205,7 @@ export function Navbar() {
                 className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
                   locale === "id"
                     ? scrolled
-                      ? "bg-[#0284C7] text-white"
+                      ? "bg-brand-azure text-white"
                       : "bg-white text-[#1E293B]"
                     : scrolled
                     ? "text-[#64748B] hover:text-[#0F172A]"
@@ -217,7 +220,7 @@ export function Navbar() {
                 className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
                   locale === "en"
                     ? scrolled
-                      ? "bg-[#0284C7] text-white"
+                      ? "bg-brand-azure text-white"
                       : "bg-white text-[#1E293B]"
                     : scrolled
                     ? "text-[#64748B] hover:text-[#0F172A]"
@@ -238,7 +241,7 @@ export function Navbar() {
               }}
               className={`hidden sm:inline-flex px-5 py-2.5 text-[13px] ${
                 !scrolled
-                  ? "bg-[#8CD4EC] text-white hover:bg-[#72C8E6] shadow-[0_4px_16px_rgba(2,132,199,0.22)]"
+                  ? "bg-brand-tab text-white hover:bg-brand-tab-hover shadow-md"
                   : ""
               }`}
             >
@@ -251,7 +254,7 @@ export function Navbar() {
               aria-label="Open menu"
               className={`lg:hidden p-2 rounded-lg transition-colors cursor-pointer ${
                 scrolled
-                  ? "text-[#1E293B] hover:bg-[#F2FAFC]"
+                  ? "text-[#1E293B] hover:bg-brand-sky-mist"
                   : "text-white hover:bg-white/15 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]"
               }`}
             >
@@ -262,7 +265,7 @@ export function Navbar() {
 
         <motion.div
           style={{ scaleX, opacity: scrolled ? 1 : 0 }}
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#98D4E4] origin-left pointer-events-none transition-opacity duration-200"
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-brand-sky-deep via-brand-azure to-brand-sky origin-left pointer-events-none transition-opacity duration-200"
         />
       </header>
 

@@ -158,7 +158,7 @@ export function AudienceScopeSection() {
                       aria-label={locale === "id" ? "Putar video pendampingan" : "Play advisory video"}
                       className="group absolute inset-0 bg-slate-950/20 hover:bg-slate-950/30 flex items-center justify-center cursor-pointer transition-colors"
                     >
-                      <span className="w-16 h-16 rounded-full bg-white text-[#0284C7] flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.3)] group-hover:scale-108 transition-transform duration-200">
+                      <span className="w-16 h-16 rounded-full bg-white text-brand-azure flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.3)] group-hover:scale-108 transition-transform duration-200">
                         <Play className="w-6 h-6 fill-current ml-0.5" />
                       </span>
                     </button>
@@ -201,7 +201,7 @@ export function AudienceScopeSection() {
             {/* Right Editorial Content & Hairline Ledger */}
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284C7]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
                   {locale === "id" ? "Usaha Nasional" : "Domestic Business"}
                 </p>
                 <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
@@ -221,14 +221,14 @@ export function AudienceScopeSection() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-[#F2FAFC]/70 transition-colors -mx-3 px-3 rounded-lg"
+                    className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-brand-sky-mist/70 transition-colors -mx-3 px-3 rounded-lg"
                   >
-                    <span className="sm:col-span-5 text-[14.5px] font-bold text-[#0369A1] group-hover:text-[#0284C7] flex items-center gap-1.5">
+                    <span className="sm:col-span-5 text-[14.5px] font-bold text-brand-sky-deep group-hover:text-brand-azure flex items-center gap-1.5">
                       <span>{item.label}</span>
                     </span>
                     <span className="sm:col-span-7 text-[14px] text-[#475569] leading-relaxed flex items-center justify-between gap-3">
                       <span>{item.desc}</span>
-                      <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                      <ArrowRight className="w-4 h-4 text-brand-azure shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                     </span>
                   </Link>
                 ))}
@@ -237,7 +237,7 @@ export function AudienceScopeSection() {
               <div className="pt-1">
                 <Link
                   href="/layanan/usaha-nasional"
-                  className="group inline-flex items-center gap-2 text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors"
+                  className="group inline-flex items-center gap-2 text-sm font-bold text-brand-azure hover:text-brand-sky-deep transition-colors"
                 >
                   <span className="link-underline">
                     {locale === "id"
@@ -255,14 +255,14 @@ export function AudienceScopeSection() {
       {/* Block 2: Importir & Global — Ledger Left, Photo Right */}
       <div
         id="importir-card"
-        className="py-12 sm:py-18 lg:py-24 scroll-mt-20 bg-[#F2FAFC]/65 bg-topo-sky"
+        className="py-12 sm:py-18 lg:py-24 scroll-mt-20 bg-brand-sky-mist/65 bg-topo-sky transition-colors duration-300"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
             {/* Left Editorial Content & Hairline Ledger */}
             <div className="lg:col-span-7 order-2 lg:order-1 space-y-6">
               <div className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284C7]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
                   {locale === "id" ? "Importir & Global" : "Import & Global"}
                 </p>
                 <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
@@ -284,12 +284,12 @@ export function AudienceScopeSection() {
                     href={item.href}
                     className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-white/75 transition-colors -mx-3 px-3 rounded-lg"
                   >
-                    <span className="sm:col-span-5 text-[14.5px] font-bold text-[#0369A1] group-hover:text-[#0284C7]">
+                    <span className="sm:col-span-5 text-[14.5px] font-bold text-brand-sky-deep group-hover:text-brand-azure">
                       {item.label}
                     </span>
                     <span className="sm:col-span-7 text-[14px] text-[#475569] leading-relaxed flex items-center justify-between gap-3">
                       <span>{item.desc}</span>
-                      <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                      <ArrowRight className="w-4 h-4 text-brand-azure shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                     </span>
                   </Link>
                 ))}
@@ -298,7 +298,7 @@ export function AudienceScopeSection() {
               <div className="pt-1">
                 <Link
                   href="/layanan/importir-global"
-                  className="group inline-flex items-center gap-2 text-sm font-bold text-[#0284C7] hover:text-[#0369A1] transition-colors"
+                  className="group inline-flex items-center gap-2 text-sm font-bold text-brand-azure hover:text-brand-sky-deep transition-colors"
                 >
                   <span className="link-underline">
                     {locale === "id"

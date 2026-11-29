@@ -38,11 +38,11 @@ export function BrandLogo({
       ) : (
         <div
           className={cn(
-            "relative flex items-center justify-center rounded-xl shrink-0 transition-transform duration-200 group-hover:scale-[1.04] bg-[#98D4E4]",
+            "relative flex items-center justify-center rounded-xl shrink-0 transition-all duration-200 group-hover:scale-[1.04] bg-brand-sky",
             compact ? "w-8 h-8 sm:w-9 sm:h-9" : "w-9 h-9 sm:w-10 sm:h-10",
             inverted
               ? "ring-1 ring-white/40"
-              : "ring-1 ring-[#98D4E4]/90 shadow-xs"
+              : "ring-1 ring-brand-sky/90 shadow-xs"
           )}
         >
           <div className="relative w-6 h-6 sm:w-7 sm:h-7">

@@ -74,7 +74,7 @@ export function TeamProfileContent() {
       />
 
       {/* Main 4-Member Corporate Expert Team Grid (NO Admin) */}
-      <section className="py-16 lg:py-24 bg-[#F2FAFC]">
+      <section className="py-16 lg:py-24 bg-brand-sky-mist bg-topo-sky transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <motion.div
             variants={fadeUpVariant}
@@ -84,7 +84,7 @@ export function TeamProfileContent() {
           >
             <div className="max-w-2xl space-y-2.5">
               <Badge variant="sky">
-                <Users2 className="w-3.5 h-3.5 text-[#0284C7]" />
+                <Users2 className="w-3.5 h-3.5 text-brand-azure" />
                 <span>
                   {locale === "id"
                     ? "Tim Pendampingan Sertifikasi Halal"
@@ -117,7 +117,7 @@ export function TeamProfileContent() {
                 key={member.id}
                 variants={cardRevealVariant}
                 whileHover={{ y: -5 }}
-                className="group relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-[0_18px_38px_rgba(2,132,199,0.1)] hover:border-[#0284C7]/50 transition-all flex flex-col"
+                className="group relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-lg hover:border-brand-azure/50 transition-all flex flex-col"
               >
                 <div className="relative aspect-[4/4.3] bg-slate-100 overflow-hidden">
                   <Image
@@ -127,10 +127,10 @@ export function TeamProfileContent() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover object-top scale-[1.06] group-hover:scale-[1.11] transition-transform duration-400"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#0284C7] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                  <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-brand-azure scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                 </div>
                 <div className="p-5 space-y-1.5 flex-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#0284C7]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-azure">
                     {member.role[locale]}
                   </p>
                   <h3 className="text-[17px] font-bold text-[#1E293B]">{member.name}</h3>
@@ -164,7 +164,7 @@ export function TeamProfileContent() {
                     variants={cardRevealVariant}
                     className="rounded-2xl bg-white border border-slate-200/90 p-6 space-y-3 shadow-2xs"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-[#E5F5FA] text-[#0284C7] flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </div>
                     <h4 className="text-[17px] font-bold text-[#1E293B]">

@@ -72,10 +72,10 @@ export function AboutCompanyContent() {
                     className="object-cover object-center"
                   />
                 </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0369A1]/82 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-sky-deep/82 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5">
-                  <div className="bg-white/95 backdrop-blur-sm rounded-xl px-4 py-3.5 shadow-md max-w-sm border border-[#98D4E4]/50">
-                    <div className="flex items-center gap-2 text-[#0284C7] text-xs font-bold uppercase tracking-wider">
+                  <div className="bg-white/95 backdrop-blur-sm rounded-xl px-4 py-3.5 shadow-md max-w-sm border border-brand-sky/50">
+                    <div className="flex items-center gap-2 text-brand-azure text-xs font-bold uppercase tracking-wider">
                       <ShieldCheck className="w-4 h-4" strokeWidth={2} />
                       <span>BPJPH RI • Ekosistem Halal</span>
                     </div>
@@ -95,7 +95,7 @@ export function AboutCompanyContent() {
               animate="visible"
               className="lg:col-span-6 space-y-6"
             >
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284C7]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
                 {locale === "id" ? "Visi & Misi Perusahaan" : "Corporate Vision"}
               </p>
 
@@ -124,11 +124,11 @@ export function AboutCompanyContent() {
                     key={benefit}
                     className="flex items-center gap-3 py-2.5 border-b border-slate-200"
                   >
-                    <span className="w-6 h-6 rounded-full bg-[#0284C7] flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-full bg-brand-azure flex items-center justify-center shrink-0">
                       <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5">
                         <motion.path
                           d="M5 13l4 4L19 7"
-                          stroke="#98D4E4"
+                          style={{ stroke: "var(--brand-sky)" }}
                           strokeWidth="2.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"

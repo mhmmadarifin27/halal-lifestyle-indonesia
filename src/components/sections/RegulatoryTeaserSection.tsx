@@ -30,7 +30,7 @@ export function RegulatoryTeaserSection() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-end md:pb-10 md:border-b md:border-slate-200"
         >
           <div className="lg:col-span-7 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0284C7]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
               {locale === "id"
                 ? "Kewajiban Regulasi Nasional 2026"
                 : "2026 National Halal Mandate"}
@@ -51,7 +51,7 @@ export function RegulatoryTeaserSection() {
             <div>
               <Link
                 href="/regulasi"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold shadow-[0_8px_22px_rgba(2,132,199,0.22)] transition-all duration-200"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-brand-azure hover:bg-brand-sky-deep text-white text-sm font-semibold shadow-md transition-all duration-200"
               >
                 <span>
                   {locale === "id"
@@ -71,7 +71,7 @@ export function RegulatoryTeaserSection() {
               key={cat.number}
               className="py-5 flex items-baseline gap-4 border-b border-slate-200/85"
             >
-              <span className="text-xs font-extrabold tracking-widest text-[#0284C7] tabular-nums shrink-0 w-7">
+              <span className="text-xs font-extrabold tracking-widest text-brand-azure tabular-nums shrink-0 w-7">
                 {cat.number}
               </span>
               <div className="min-w-0">
@@ -94,7 +94,7 @@ export function RegulatoryTeaserSection() {
           </p>
           <Link
             href="/regulasi"
-            className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0284C7] hover:text-[#0369A1] shrink-0 transition-colors"
+            className="group inline-flex items-center gap-1.5 text-sm font-bold text-brand-azure hover:text-brand-sky-deep shrink-0 transition-colors"
           >
             <span className="link-underline">
               {locale === "id" ? "Lihat Daftar Lengkap & Analisis Risiko" : "View Full Index & Risk Brief"}
