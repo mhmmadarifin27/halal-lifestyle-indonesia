@@ -81,11 +81,11 @@ export function WhyChooseUs() {
                 : "We ensure you do not merely obtain a certificate — you build a lasting halal compliance foundation ready for global markets."}
             </p>
 
-            {/* Clean Architectural Photo Anchor */}
-            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden shadow-md">
+            {/* Clean Editorial Photo Anchor */}
+            <div className="relative aspect-[3/2] w-full rounded-xl overflow-hidden shadow-md">
               <Image
-                src="/images/documentation/gedung-bpjph.jpg"
-                alt="PT Halal Lifestyle Indonesia — Gedung BPJPH RI"
+                src="/images/certificates/workshop-bpjph.jpg"
+                alt="Workshop Halal Lifestyle Untuk Umat — PT Halal Lifestyle Indonesia"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover object-center"

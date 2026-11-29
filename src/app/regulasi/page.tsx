@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContactTab } from "@/components/ui/FloatingContactTab";
-import { PageHeaderBanner } from "@/components/ui/PageHeaderBanner";
+import { RegulasiPageHeader } from "@/components/pages/RegulasiPageHeader";
 import { RegulatoryMatrix } from "@/components/sections/RegulatoryMatrix";
 import { ConversionSection } from "@/components/sections/ConversionSection";
 
@@ -19,15 +19,7 @@ export default function RegulasiPage() {
       <FloatingContactTab />
 
       <main className="flex-1">
-        <PageHeaderBanner
-          breadcrumbs={[
-            { label: "Beranda", href: "/" },
-            { label: "Regulasi" },
-          ]}
-          title="Kewajiban Regulasi Halal Nasional 2026"
-          subtitle="Mulai 2026, seluruh produk dan jasa yang beredar, diproduksi, diimpor, maupun diperdagangkan di wilayah Indonesia wajib memiliki Sertifikat Halal resmi BPJPH."
-        />
-
+        <RegulasiPageHeader />
         <RegulatoryMatrix />
         <ConversionSection />
       </main>

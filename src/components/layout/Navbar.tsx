@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ChevronDown, Search, Menu, ArrowRight, Globe } from "lucide-react";
+import { ChevronDown, Menu, ArrowRight, Globe } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { NAV_ITEMS } from "@/data/siteConfig";
 import { CORPORATE_EASE } from "@/lib/motion";
@@ -13,14 +13,12 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import {
   ConsultationActionDrawer,
   MobileNavDrawer,
-  SearchModal,
 } from "@/components/layout/NavbarModals";
 
 export function Navbar() {
   const { locale, setLocale } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -45,7 +43,6 @@ export function Navbar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveMenuId(null);
-        setSearchOpen(false);
         setDrawerOpen(false);
         setMobileOpen(false);
       }
@@ -166,22 +163,6 @@ export function Navbar() {
               })}
             </nav>
 
-            <button
-              type="button"
-              onClick={() => {
-                setActiveMenuId(null);
-                setSearchOpen(true);
-              }}
-              aria-label={locale === "id" ? "Cari layanan atau kategori" : "Search services"}
-              className={`p-2 rounded-full transition-colors cursor-pointer ${
-                scrolled
-                  ? "text-[#334155] hover:text-[#1E293B] hover:bg-brand-sky-mist"
-                  : "text-white hover:bg-white/15 drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
-              }`}
-            >
-              <Search className="w-[18px] h-[18px]" strokeWidth={1.85} />
-            </button>
-
             <ThemeToggle transparentHero={!scrolled} />
 
             <div
@@ -269,7 +250,6 @@ export function Navbar() {
         />
       </header>
 
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
       <ConsultationActionDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <MobileNavDrawer
         open={mobileOpen}

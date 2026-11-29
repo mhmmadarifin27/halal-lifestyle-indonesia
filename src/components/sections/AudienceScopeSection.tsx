@@ -310,25 +310,25 @@ export function AudienceScopeSection() {
               </div>
             </div>
 
-            {/* Right Fresh Editorial Supply Chain Inspection Photo */}
+            {/* Right Documentation Photo (from Kebutuhan Website) */}
             <div className="lg:col-span-5 order-1 lg:order-2">
               <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-white shadow-[0_14px_36px_rgba(2,132,199,0.12)]">
                 <Image
-                  src="/images/documentation/importir-global.jpg"
+                  src="/images/certificates/lapas-banyuasin.jpg"
                   alt={
                     locale === "id"
-                      ? "Inspeksi rantai pasok dan kepatuhan halal produk impor di gudang logistik"
-                      : "Halal supply chain and import logistics inspection"
+                      ? "Dokumentasi penyerahan Sertifikat Halal BPJPH bersama tim PT Halal Lifestyle Indonesia"
+                      : "Official BPJPH Halal Certificate handover documentation with PT Halal Lifestyle Indonesia"
                   }
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-[center_20%]"
+                  className="object-cover object-center"
                 />
               </div>
               <p className="mt-3 text-xs text-[#64748B]">
                 {locale === "id"
-                  ? "Verifikasi bahan baku, rantai pasok, dan kepatuhan fasilitas logistik produk impor."
-                  : "Raw material verification, supply chain review, and import logistics compliance."}
+                  ? "Dokumentasi pendampingan hingga penyerahan Sertifikat Halal resmi BPJPH."
+                  : "Documentation from compliance accompaniment through official BPJPH Halal Certificate handover."}
               </p>
             </div>
           </div>
