@@ -119,31 +119,36 @@ export function HeroGateway() {
       </div>
 
       {/* Smooth Infinite Client Logo Marquee */}
-      <div className="bg-white border-b border-slate-200/80 py-5 sm:py-6 overflow-hidden relative">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-white to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-white to-transparent"
-        />
-        <div className="animate-marquee items-center gap-12 sm:gap-16 lg:gap-20">
-          {marqueeClients.map((item, idx) => (
-            <div
-              key={`${item.id}-${idx}`}
-              title={item.client}
-              className="flex items-center justify-center shrink-0 opacity-85 hover:opacity-100 hover:scale-105 transition-all duration-200 px-2"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.logo}
-                alt={`Logo ${item.client}`}
-                loading="lazy"
-                className="h-11 sm:h-13 w-auto max-w-[180px] object-contain"
-              />
-            </div>
-          ))}
+      <div className="bg-white border-b border-slate-200/80 pt-4 pb-5 sm:pt-5 sm:pb-6">
+        <p className="text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#64748B] mb-3.5 sm:mb-4 px-4">
+          {locale === "id" ? "Dipercaya oleh" : "Trusted by"}
+        </p>
+        <div className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-white to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-white to-transparent"
+          />
+          <div className="animate-marquee items-center gap-12 sm:gap-16 lg:gap-20">
+            {marqueeClients.map((item, idx) => (
+              <div
+                key={`${item.id}-${idx}`}
+                title={item.client}
+                className="flex items-center justify-center shrink-0 opacity-85 hover:opacity-100 hover:scale-105 transition-all duration-200 px-2"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.logo}
+                  alt={`Logo ${item.client}`}
+                  loading="lazy"
+                  className="h-11 sm:h-13 w-auto max-w-[180px] object-contain"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

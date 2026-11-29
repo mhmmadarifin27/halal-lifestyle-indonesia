@@ -435,10 +435,10 @@ export const SERVICE_PAGES_DATA: Record<ServicePageKey, ServiceDetailContent> = 
       id: "Solusi kepatuhan halal bagi setiap produk impor dan produsen internasional yang memasuki pasar Indonesia sesuai regulasi wajib halal nasional 2026.",
       en: "Dedicated halal compliance solutions for imported products and international principals entering Indonesia under the 2026 mandatory halal regime.",
     },
-    featuredImage: "/images/documentation/pusri-fasilitas.jpg",
+    featuredImage: "/images/certificates/lapas-banyuasin.jpg",
     featuredCaption: {
-      id: "Inspeksi fasilitas produksi & rantai pasok industri bersama tim PT Halal Lifestyle Indonesia.",
-      en: "Industrial production facility & supply chain inspection with the PT Halal Lifestyle Indonesia team.",
+      id: "Dokumentasi penyerahan Sertifikat Halal BPJPH bersama tim PT Halal Lifestyle Indonesia.",
+      en: "Official BPJPH Halal Certificate handover documentation with the PT Halal Lifestyle Indonesia team.",
     },
     scopeHeading: {
       id: "Kepatuhan produk impor untuk pasar Indonesia.",
