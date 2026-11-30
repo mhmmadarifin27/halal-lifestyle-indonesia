@@ -1,56 +1,27 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSmoothAutoScroll } from "@/hooks/useSmoothAutoScroll";
 import { GLOBAL_BENEFITS, VALUE_PILLARS } from "@/data/companyData";
 import { CORPORATE_EASE, VIEWPORT_CONFIG, fadeUpVariant } from "@/lib/motion";
 
 /**
  * Editorial Sticky-Split Value Manifesto — "Mengapa Memilih PT Halal Lifestyle Indonesia?"
  * Desktop: Sticky left intro + vertical hairline pillar manifesto & 4-column impact bar.
- * Mobile: Smooth horizontal auto-scrolling & swipeable pillar carousel + horizontal benefits strip.
+ * Mobile: Smooth horizontal auto-scrolling & swipeable pillar carousel + auto-scrolling benefits strip.
  */
 export function WhyChooseUs() {
   const { locale } = useLanguage();
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
   const benefits = GLOBAL_BENEFITS[locale];
 
-  const mobileTrackRef = useRef<HTMLDivElement>(null);
-  const pausedRef = useRef(false);
-  const loopedPillars = [...VALUE_PILLARS, ...VALUE_PILLARS];
-
-  // Smooth horizontal auto-scroll for Value Pillars on mobile (< lg), pauses cleanly on touch
-  useEffect(() => {
-    const el = mobileTrackRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let rafId = 0;
-    let lastTime = performance.now();
-
-    const step = (now: number) => {
-      const dt = Math.min(now - lastTime, 50);
-      lastTime = now;
-
-      if (!pausedRef.current && el.offsetParent !== null) {
-        const halfWidth = el.scrollWidth / 2;
-        if (halfWidth > 0) {
-          el.scrollLeft += dt * 0.038;
-          if (el.scrollLeft >= halfWidth) {
-            el.scrollLeft -= halfWidth;
-          }
-        }
-      }
-      rafId = requestAnimationFrame(step);
-    };
-
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
+  const pillarsScroll = useSmoothAutoScroll({ speed: 0.038 });
+  const benefitsScroll = useSmoothAutoScroll({ speed: 0.036 });
 
   return (
     <section className="bg-brand-sky-mist bg-topo-sky border-t border-slate-200/80 transition-colors duration-300">
@@ -114,44 +85,38 @@ export function WhyChooseUs() {
           </motion.div>
 
           {/* Mobile (< lg): Smooth Horizontal Auto-Scrolling & Swipeable Pillar Cards */}
-          <div className="lg:hidden -mx-4 px-4 overflow-hidden">
+          <div className="lg:hidden -mx-4 sm:-mx-6 overflow-hidden">
             <div
-              ref={mobileTrackRef}
-              onTouchStart={() => {
-                pausedRef.current = true;
-              }}
-              onTouchEnd={() => {
-                setTimeout(() => {
-                  pausedRef.current = false;
-                }, 1800);
-              }}
-              onPointerDown={() => {
-                pausedRef.current = true;
-              }}
-              onPointerUp={() => {
-                setTimeout(() => {
-                  pausedRef.current = false;
-                }, 1800);
-              }}
-              className="flex gap-4 overflow-x-auto no-scrollbar pb-2"
+              ref={pillarsScroll.trackRef}
+              {...pillarsScroll.interactionHandlers}
+              className="flex overflow-x-auto no-scrollbar pb-2 pl-4 sm:pl-6"
             >
-              {loopedPillars.map((pillar, idx) => (
-                <article
-                  key={`${pillar.id}-${idx}`}
-                  className="shrink-0 w-[82vw] max-w-[310px] rounded-2xl bg-white border border-slate-200/85 p-5 shadow-xs flex flex-col justify-between space-y-3"
+              {[0, 1].map((dupIdx) => (
+                <div
+                  key={dupIdx}
+                  ref={dupIdx === 0 ? pillarsScroll.firstGroupRef : undefined}
+                  aria-hidden={dupIdx === 1 || undefined}
+                  className="flex shrink-0 gap-4 pr-4"
                 >
-                  <div className="space-y-2.5">
-                    <span className="inline-block text-[26px] font-extrabold leading-none tracking-[-0.04em] text-brand-azure font-[family-name:var(--font-heading)]">
-                      {pillar.number}
-                    </span>
-                    <h3 className="text-[17px] font-bold text-[#1E293B] leading-snug">
-                      {pillar.title[locale]}
-                    </h3>
-                    <p className="text-[13.5px] text-[#475569] leading-relaxed">
-                      {pillar.description[locale]}
-                    </p>
-                  </div>
-                </article>
+                  {VALUE_PILLARS.map((pillar) => (
+                    <article
+                      key={`${pillar.id}-${dupIdx}`}
+                      className="shrink-0 w-[82vw] max-w-[310px] rounded-2xl bg-white border border-slate-200/85 p-5 shadow-xs flex flex-col justify-between space-y-3"
+                    >
+                      <div className="space-y-2.5">
+                        <span className="inline-block text-[26px] font-extrabold leading-none tracking-[-0.04em] text-brand-azure font-[family-name:var(--font-heading)]">
+                          {pillar.number}
+                        </span>
+                        <h3 className="text-[17px] font-bold text-[#1E293B] leading-snug">
+                          {pillar.title[locale]}
+                        </h3>
+                        <p className="text-[13.5px] text-[#475569] leading-relaxed">
+                          {pillar.description[locale]}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               ))}
             </div>
           </div>
@@ -213,14 +178,55 @@ export function WhyChooseUs() {
         </div>
       </div>
 
-      {/* 4-Impact Strip: Smooth Horizontal Scroll on Mobile, 4-Column Grid on Desktop */}
+      {/* 4-Impact Strip: Smooth Auto-Scrolling Horizontal Track on Mobile, 4-Column Grid on Desktop */}
       <div className="bg-brand-azure bg-topo-blue text-white border-t border-white/15 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex lg:grid lg:grid-cols-4 gap-3 lg:gap-0 lg:divide-x lg:divide-white/15 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth py-5 lg:py-0 -mx-4 px-4 lg:mx-0 lg:px-0">
+        {/* Mobile (< lg): Seamless Smooth Auto-Scrolling & Swipeable Benefits Strip */}
+        <div className="lg:hidden overflow-hidden">
+          <div
+            ref={benefitsScroll.trackRef}
+            {...benefitsScroll.interactionHandlers}
+            className="flex overflow-x-auto no-scrollbar py-5 pl-4 sm:pl-6"
+          >
+            {[0, 1].map((dupIdx) => (
+              <div
+                key={dupIdx}
+                ref={dupIdx === 0 ? benefitsScroll.firstGroupRef : undefined}
+                aria-hidden={dupIdx === 1 || undefined}
+                className="flex shrink-0 gap-3 pr-3"
+              >
+                {benefits.map((benefit) => (
+                  <div
+                    key={`${benefit}-${dupIdx}`}
+                    className="shrink-0 w-[245px] sm:w-[265px] bg-white/10 border border-white/15 rounded-xl px-4 py-3.5 flex items-center gap-3"
+                  >
+                    <span className="w-7 h-7 rounded-full border border-brand-sky/55 flex items-center justify-center shrink-0">
+                      <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5">
+                        <path
+                          d="M5 13l4 4L19 7"
+                          style={{ stroke: "var(--brand-sky)" }}
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-[13.5px] font-semibold text-white leading-snug">
+                      {benefit}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop (>= lg): 4-Column Architectural Grid */}
+        <div className="hidden lg:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-4 divide-x divide-white/15">
             {benefits.map((benefit, idx) => (
               <div
                 key={benefit}
-                className="shrink-0 snap-start w-[240px] sm:w-[260px] lg:w-auto bg-white/10 lg:bg-transparent border border-white/15 lg:border-0 rounded-xl lg:rounded-none px-4 py-3.5 lg:py-7 lg:px-6 lg:first:pl-0 lg:last:pr-0 flex items-center gap-3"
+                className="py-7 px-6 first:pl-0 last:pr-0 flex items-center gap-3"
               >
                 <span className="w-7 h-7 rounded-full border border-brand-sky/55 flex items-center justify-center shrink-0">
                   <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5">
@@ -241,7 +247,7 @@ export function WhyChooseUs() {
                     />
                   </svg>
                 </span>
-                <span className="text-[13.5px] lg:text-sm font-semibold text-white leading-snug">
+                <span className="text-sm font-semibold text-white leading-snug">
                   {benefit}
                 </span>
               </div>

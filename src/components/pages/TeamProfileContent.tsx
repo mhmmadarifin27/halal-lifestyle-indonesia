@@ -12,6 +12,7 @@ import {
   Users2,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSmoothAutoScroll } from "@/hooks/useSmoothAutoScroll";
 import { TEAM_MEMBERS } from "@/data/companyData";
 import {
   VIEWPORT_CONFIG,
@@ -25,6 +26,7 @@ import { PageHeaderBanner } from "@/components/ui/PageHeaderBanner";
 
 export function TeamProfileContent() {
   const { locale } = useLanguage();
+  const teamScroll = useSmoothAutoScroll({ speed: 0.038 });
 
   const divisions = [
     {
@@ -106,11 +108,59 @@ export function TeamProfileContent() {
             </Link>
           </motion.div>
 
+          {/* Mobile (< md): Smooth Horizontal Auto-Scrolling & Swipeable Team Carousel */}
+          <div className="md:hidden -mx-4 sm:-mx-6 overflow-hidden">
+            <div
+              ref={teamScroll.trackRef}
+              {...teamScroll.interactionHandlers}
+              className="flex overflow-x-auto no-scrollbar py-2 pl-4 sm:pl-6"
+            >
+              {[0, 1].map((dupIdx) => (
+                <div
+                  key={dupIdx}
+                  ref={dupIdx === 0 ? teamScroll.firstGroupRef : undefined}
+                  aria-hidden={dupIdx === 1 || undefined}
+                  className="flex shrink-0 gap-4 pr-4"
+                >
+                  {TEAM_MEMBERS.map((member) => (
+                    <article
+                      key={`${member.id}-${dupIdx}`}
+                      className="group relative shrink-0 w-[76vw] max-w-[285px] bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs flex flex-col"
+                    >
+                      <div className="relative aspect-[4/4.3] bg-slate-100 overflow-hidden">
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          sizes="285px"
+                          className="object-cover object-top scale-[1.06]"
+                        />
+                        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-brand-azure" />
+                      </div>
+                      <div className="p-4 sm:p-5 space-y-1.5 flex-1">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-brand-azure">
+                          {member.role[locale]}
+                        </p>
+                        <h3 className="text-[16.5px] font-bold text-[#1E293B] leading-snug">
+                          {member.name}
+                        </h3>
+                        <p className="text-xs text-[#64748B] leading-relaxed">
+                          {member.focus[locale]}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Tablet & Desktop (>= md): 2-Column / 4-Column Corporate Expert Grid */}
           <motion.div
             variants={staggerContainerVariant}
             initial="hidden"
             animate="visible"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {TEAM_MEMBERS.map((member) => (
               <motion.div
@@ -124,7 +174,7 @@ export function TeamProfileContent() {
                     src={member.image}
                     alt={member.name}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover object-top scale-[1.06] group-hover:scale-[1.11] transition-transform duration-400"
                   />
                   <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-brand-azure scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
