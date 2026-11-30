@@ -14,7 +14,7 @@ interface ScopeLedgerItem {
 
 /**
  * Alternating Editorial Section
- * Block 1 (Usaha Nasional): Live Field Video on Left, Content & Hairline Ledger on Right
+ * Block 1 (Usaha Nasional): Content & Hairline Ledger on Left, Live Field Video on Right
  * Block 2 (Importir & Global): Editorial Header, Full-Width Documentation Showcase Photo & 3-Column Scope Grid
  */
 export function AudienceScopeSection() {
@@ -126,15 +126,66 @@ export function AudienceScopeSection() {
 
   return (
     <section className="bg-white">
-      {/* Block 1: Usaha Nasional — Field Video Left, Editorial Ledger Right */}
+      {/* Block 1: Usaha Nasional — Editorial Ledger Left, Field Video Right */}
       <div
         id="pelaku-usaha-card"
         className="py-12 sm:py-18 lg:py-24 scroll-mt-20 border-b border-slate-200/75"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
-            {/* Left Continuous Field Video Player */}
-            <div className="lg:col-span-5 flex flex-col items-center">
+            {/* Left Editorial Content & Hairline Ledger */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
+                  {locale === "id" ? "Usaha Nasional" : "Domestic Business"}
+                </p>
+                <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
+                  {locale === "id"
+                    ? "Untuk Pelaku Usaha Nasional."
+                    : "For Indonesian Businesses."}
+                </h2>
+                <p className="text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
+                  {locale === "id"
+                    ? "Pendampingan menyeluruh bagi UMKM, restoran, distributor, hingga perusahaan skala besar di seluruh Indonesia sampai Sertifikat Halal BPJPH terbit."
+                    : "End-to-end guidance for MSMEs, restaurants, distributors, and major corporations nationwide until official BPJPH certification is granted."}
+                </p>
+              </div>
+
+              <div className="border-t border-slate-200/90 divide-y divide-slate-200/90">
+                {domesticItems.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-brand-sky-mist/70 transition-colors -mx-3 px-3 rounded-lg"
+                  >
+                    <span className="sm:col-span-5 text-[14.5px] font-bold text-brand-sky-deep group-hover:text-brand-azure flex items-center gap-1.5">
+                      <span>{item.label}</span>
+                    </span>
+                    <span className="sm:col-span-7 text-[14px] text-[#475569] leading-relaxed flex items-center justify-between gap-3">
+                      <span>{item.desc}</span>
+                      <ArrowRight className="w-4 h-4 text-brand-azure shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  href="/layanan/usaha-nasional"
+                  className="group inline-flex items-center gap-2 text-sm font-bold text-brand-azure hover:text-brand-sky-deep transition-colors"
+                >
+                  <span className="link-underline">
+                    {locale === "id"
+                      ? "Lihat Detail Layanan Usaha Nasional"
+                      : "Explore Domestic Business Services"}
+                  </span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Continuous Field Video Player */}
+            <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
               <div className="w-full max-w-[300px] sm:max-w-[330px]">
                 <div className="relative rounded-2xl overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_18px_44px_rgba(2,132,199,0.18)] ring-1 ring-slate-200">
                   <video
@@ -190,62 +241,11 @@ export function AudienceScopeSection() {
                   )}
                 </div>
 
-                <p className="mt-3 text-xs text-[#64748B] text-center lg:text-left leading-relaxed">
+                <p className="mt-3 text-xs text-[#64748B] text-center leading-relaxed">
                   {locale === "id"
                     ? "Dokumentasi video pendampingan SJPH dan audit lapangan tim PT Halal Lifestyle Indonesia."
                     : "On-site SJPH and LPH field audit video documentation by PT Halal Lifestyle Indonesia."}
                 </p>
-              </div>
-            </div>
-
-            {/* Right Editorial Content & Hairline Ledger */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
-                  {locale === "id" ? "Usaha Nasional" : "Domestic Business"}
-                </p>
-                <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
-                  {locale === "id"
-                    ? "Untuk Pelaku Usaha Nasional."
-                    : "For Indonesian Businesses."}
-                </h2>
-                <p className="text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
-                  {locale === "id"
-                    ? "Pendampingan menyeluruh bagi UMKM, restoran, distributor, hingga perusahaan skala besar di seluruh Indonesia sampai Sertifikat Halal BPJPH terbit."
-                    : "End-to-end guidance for MSMEs, restaurants, distributors, and major corporations nationwide until official BPJPH certification is granted."}
-                </p>
-              </div>
-
-              <div className="border-t border-slate-200/90 divide-y divide-slate-200/90">
-                {domesticItems.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-brand-sky-mist/70 transition-colors -mx-3 px-3 rounded-lg"
-                  >
-                    <span className="sm:col-span-5 text-[14.5px] font-bold text-brand-sky-deep group-hover:text-brand-azure flex items-center gap-1.5">
-                      <span>{item.label}</span>
-                    </span>
-                    <span className="sm:col-span-7 text-[14px] text-[#475569] leading-relaxed flex items-center justify-between gap-3">
-                      <span>{item.desc}</span>
-                      <ArrowRight className="w-4 h-4 text-brand-azure shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-
-              <div className="pt-1">
-                <Link
-                  href="/layanan/usaha-nasional"
-                  className="group inline-flex items-center gap-2 text-sm font-bold text-brand-azure hover:text-brand-sky-deep transition-colors"
-                >
-                  <span className="link-underline">
-                    {locale === "id"
-                      ? "Lihat Detail Layanan Usaha Nasional"
-                      : "Explore Domestic Business Services"}
-                  </span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
               </div>
             </div>
           </div>
