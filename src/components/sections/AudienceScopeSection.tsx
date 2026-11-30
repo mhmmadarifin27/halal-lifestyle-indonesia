@@ -13,9 +13,9 @@ interface ScopeLedgerItem {
 }
 
 /**
- * Alternating Editorial Split Section
+ * Alternating Editorial Section
  * Block 1 (Usaha Nasional): Live Field Video on Left, Content & Hairline Ledger on Right
- * Block 2 (Importir & Global): Content & Hairline Ledger on Left, Supply-Chain Inspection Photo on Right
+ * Block 2 (Importir & Global): Editorial Header, Full-Width Documentation Showcase Photo & 3-Column Scope Grid
  */
 export function AudienceScopeSection() {
   const { locale } = useLanguage();
@@ -125,7 +125,7 @@ export function AudienceScopeSection() {
         ];
 
   return (
-    <section className="bg-white border-b border-slate-200/80">
+    <section className="bg-white">
       {/* Block 1: Usaha Nasional — Field Video Left, Editorial Ledger Right */}
       <div
         id="pelaku-usaha-card"
@@ -252,85 +252,94 @@ export function AudienceScopeSection() {
         </div>
       </div>
 
-      {/* Block 2: Importir & Global — Ledger Left, Photo Right */}
+      {/* Block 2: Importir & Global — Editorial Header, Full-Width Photo Showcase & 3-Column Scope Grid */}
       <div
         id="importir-card"
-        className="py-12 sm:py-18 lg:py-24 scroll-mt-20 bg-brand-sky-mist/65 bg-topo-sky transition-colors duration-300"
+        className="py-12 sm:py-18 lg:py-24 scroll-mt-20 bg-slate-50/80 transition-colors duration-300"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
-            {/* Left Editorial Content & Hairline Ledger */}
-            <div className="lg:col-span-7 order-2 lg:order-1 space-y-6">
-              <div className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
-                  {locale === "id" ? "Importir & Global" : "Import & Global"}
-                </p>
-                <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
-                  {locale === "id"
-                    ? "Untuk Importir & Produk Global."
-                    : "For Importers & Global Goods."}
-                </h2>
-                <p className="text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
-                  {locale === "id"
-                    ? "Solusi kepatuhan bagi setiap produk impor yang masuk ke pasar Indonesia sesuai regulasi nasional 2026, review rantai pasok, dan standar internasional."
-                    : "Dedicated compliance solutions for imported products entering Indonesia aligned with 2026 regulations, supply chain audits, and global benchmarks."}
-                </p>
-              </div>
-
-              <div className="border-t border-slate-300/80 divide-y divide-slate-300/80">
-                {importerItems.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-white/75 transition-colors -mx-3 px-3 rounded-lg"
-                  >
-                    <span className="sm:col-span-5 text-[14.5px] font-bold text-brand-sky-deep group-hover:text-brand-azure">
-                      {item.label}
-                    </span>
-                    <span className="sm:col-span-7 text-[14px] text-[#475569] leading-relaxed flex items-center justify-between gap-3">
-                      <span>{item.desc}</span>
-                      <ArrowRight className="w-4 h-4 text-brand-azure shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-
-              <div className="pt-1">
-                <Link
-                  href="/layanan/importir-global"
-                  className="group inline-flex items-center gap-2 text-sm font-bold text-brand-azure hover:text-brand-sky-deep transition-colors"
-                >
-                  <span className="link-underline">
-                    {locale === "id"
-                      ? "Lihat Detail Layanan Importir & Global"
-                      : "Explore Importer & Global Services"}
-                  </span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+          {/* Header Row */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
+                {locale === "id" ? "Importir & Global" : "Import & Global"}
+              </p>
+              <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
+                {locale === "id"
+                  ? "Untuk Importir & Produk Global."
+                  : "For Importers & Global Goods."}
+              </h2>
+              <p className="text-[15.5px] text-[#475569] leading-relaxed">
+                {locale === "id"
+                  ? "Solusi kepatuhan bagi setiap produk impor yang masuk ke pasar Indonesia sesuai regulasi nasional 2026, review rantai pasok, dan standar internasional."
+                  : "Dedicated compliance solutions for imported products entering Indonesia aligned with 2026 regulations, supply chain audits, and global benchmarks."}
+              </p>
             </div>
 
-            {/* Right Documentation Photo (from Kebutuhan Website) */}
-            <div className="lg:col-span-5 order-1 lg:order-2">
-              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-white shadow-[0_14px_36px_rgba(2,132,199,0.12)]">
-                <Image
-                  src="/images/certificates/lapas-banyuasin.jpg"
-                  alt={
-                    locale === "id"
-                      ? "Dokumentasi penyerahan Sertifikat Halal BPJPH bersama tim PT Halal Lifestyle Indonesia"
-                      : "Official BPJPH Halal Certificate handover documentation with PT Halal Lifestyle Indonesia"
-                  }
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center"
-                />
-              </div>
-              <p className="mt-3 text-xs text-[#64748B]">
+            <div className="shrink-0">
+              <Link
+                href="/layanan/importir-global"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-brand-azure hover:text-brand-sky-deep transition-colors"
+              >
+                <span className="link-underline">
+                  {locale === "id"
+                    ? "Lihat Detail Layanan Importir & Global"
+                    : "Explore Importer & Global Services"}
+                </span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Full-Section Documentation Photo Showcase */}
+          <div className="-mx-4 sm:mx-0">
+            <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] xl:aspect-[2/1] sm:rounded-2xl lg:rounded-3xl overflow-hidden bg-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/80">
+              <Image
+                src="/images/certificates/lapas-banyuasin.jpg"
+                alt={
+                  locale === "id"
+                    ? "Dokumentasi penyerahan Sertifikat Halal BPJPH bersama tim PT Halal Lifestyle Indonesia"
+                    : "Official BPJPH Halal Certificate handover documentation with PT Halal Lifestyle Indonesia"
+                }
+                fill
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-cover object-[center_65%]"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent pointer-events-none" />
+              <p className="absolute bottom-3.5 sm:bottom-5 left-4 sm:left-6 right-4 sm:right-6 text-xs sm:text-sm font-semibold text-white/95 tracking-wide drop-shadow-xs">
                 {locale === "id"
                   ? "Dokumentasi pendampingan hingga penyerahan Sertifikat Halal resmi BPJPH."
                   : "Documentation from compliance accompaniment through official BPJPH Halal Certificate handover."}
               </p>
             </div>
+          </div>
+
+          {/* 3-Column Interactive Scope Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            {importerItems.map((item, idx) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="group rounded-2xl bg-white border border-slate-200/85 hover:border-brand-azure/40 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <span className="inline-block text-xs font-extrabold tracking-widest text-brand-azure bg-brand-sky-soft px-2.5 py-1 rounded-md tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="text-[16px] font-bold text-brand-sky-deep group-hover:text-brand-azure transition-colors leading-snug">
+                    {item.label}
+                  </h3>
+                  <p className="text-[14px] text-[#475569] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-azure group-hover:text-brand-sky-deep">
+                  <span>{locale === "id" ? "Selengkapnya" : "Learn more"}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

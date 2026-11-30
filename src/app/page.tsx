@@ -17,8 +17,8 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroGateway />
         <AudienceScopeSection />
-        <RegulatoryTeaserSection />
         <WhyChooseUs />
+        <RegulatoryTeaserSection />
         <TestimonialsSection />
         <ProofGallerySection />
         <ConversionSection />

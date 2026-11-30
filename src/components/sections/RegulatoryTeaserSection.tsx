@@ -19,7 +19,7 @@ export function RegulatoryTeaserSection() {
   return (
     <section
       id="regulasi"
-      className="py-14 sm:py-18 lg:py-24 bg-white border-b border-slate-200/80 scroll-mt-20"
+      className="py-14 sm:py-18 lg:py-24 bg-white scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
