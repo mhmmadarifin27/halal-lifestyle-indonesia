@@ -16,9 +16,9 @@ export default function HomePage() {
       <FloatingContactTab />
       <main className="flex-1">
         <HeroGateway />
+        <RegulatoryTeaserSection />
         <AudienceScopeSection />
         <WhyChooseUs />
-        <RegulatoryTeaserSection />
         <TestimonialsSection />
         <ProofGallerySection />
         <ConversionSection />

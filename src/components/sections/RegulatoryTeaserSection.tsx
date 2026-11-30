@@ -169,7 +169,7 @@ export function RegulatoryTeaserSection() {
         background:
           "linear-gradient(155deg, var(--reg-bg-from) 0%, var(--reg-bg-mid) 50%, var(--reg-bg-to) 100%)",
       }}
-      className="relative overflow-hidden border-t border-slate-200/75 scroll-mt-20 transition-colors duration-300"
+      className="relative overflow-hidden border-b border-slate-200/75 scroll-mt-20 transition-colors duration-300"
     >
       {/* Ambient Soft Radial Glows */}
       <div
