@@ -797,6 +797,655 @@ function DailyConsumerIllustration({ className }: IconProps) {
   );
 }
 
+/**
+ * 07 — Jasa Pendistribusian
+ * Clean halal-safe logistics truck with verified cargo shield & parcel box
+ */
+function LogisticsDistributionIllustration({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 84 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="42" cy="43" r="30" fill="#E0F2FE" fillOpacity="0.65" />
+
+      {/* Subtle motion lines */}
+      <path d="M9 33H16" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+      <path d="M12 40H18" stroke="#0EA5E9" strokeWidth="2" strokeLinecap="round" />
+      <path d="M9 47H15" stroke="#7DD3FC" strokeWidth="2" strokeLinecap="round" />
+
+      {/* Cargo Box Body */}
+      <rect
+        x="17"
+        y="25"
+        width="36"
+        height="31"
+        rx="4"
+        fill="#FFFFFF"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+      />
+      {/* Top sky accent stripe on cargo box */}
+      <path
+        d="M17 29C17 26.8 18.8 25 21 25H49C51.2 25 53 26.8 53 29V32H17V29Z"
+        fill="#38BDF8"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+      />
+
+      {/* Verified Halal Shield Emblem on Truck Cargo */}
+      <path
+        d="M35 36.5L42.5 39.2V44.8C42.5 48.8 39.2 51.8 35 53C30.8 51.8 27.5 48.8 27.5 44.8V39.2L35 36.5Z"
+        fill="#22C55E"
+        stroke="#1E293B"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M32 44.6L34.2 46.8L38.4 42.4"
+        stroke="#FFFFFF"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Truck Cab */}
+      <path
+        d="M53 34H64.5C66.5 34 68.3 35.1 69.2 36.9L73 44.5V56H53V34Z"
+        fill="#0EA5E9"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      {/* Cab Windshield */}
+      <path
+        d="M56.5 37.5H64.5L68 44.5H56.5V37.5Z"
+        fill="#E0F2FE"
+        stroke="#1E293B"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      {/* Headlight */}
+      <rect
+        x="69.5"
+        y="48"
+        width="3.5"
+        height="4"
+        rx="1"
+        fill="#FDE047"
+        stroke="#1E293B"
+        strokeWidth="1.3"
+      />
+
+      {/* Chassis */}
+      <path d="M15 56H74" stroke="#1E293B" strokeWidth="2.2" strokeLinecap="round" />
+
+      {/* Wheels */}
+      <circle cx="28" cy="58.5" r="6.5" fill="#334155" stroke="#1E293B" strokeWidth="1.9" />
+      <circle cx="28" cy="58.5" r="2.6" fill="#E2E8F0" />
+      <circle cx="62" cy="58.5" r="6.5" fill="#334155" stroke="#1E293B" strokeWidth="1.9" />
+      <circle cx="62" cy="58.5" r="2.6" fill="#E2E8F0" />
+
+      {/* Delivery Parcel Badge floating top-right */}
+      <g>
+        <rect
+          x="56"
+          y="16"
+          width="14"
+          height="12"
+          rx="2.5"
+          fill="#FBBF24"
+          stroke="#1E293B"
+          strokeWidth="1.7"
+        />
+        <path d="M63 16V28" stroke="#B45309" strokeWidth="1.6" />
+        <path d="M56 21H70" stroke="#B45309" strokeWidth="1.6" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * 08 — Jasa Penyembelihan (RPH/RPU)
+ * Hygienic certified slaughtering badge, culinary blade, ribbon seal & halal check
+ */
+function SlaughteringServiceIllustration({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 84 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="42" cy="43" r="30" fill="#DCFCE7" fillOpacity="0.65" />
+
+      {/* Clean Hygienic Cutting Board / Base */}
+      <rect
+        x="14"
+        y="46"
+        width="44"
+        height="17"
+        rx="4"
+        fill="#FDE68A"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+      />
+      <circle cx="20.5" cy="54.5" r="2.2" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.4" />
+      <path d="M28 52H51" stroke="#D97706" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M28 57H45" stroke="#D97706" strokeWidth="1.6" strokeLinecap="round" />
+
+      {/* Hygienic Stainless Culinary Cleaver (clean angled vector) */}
+      <g transform="rotate(-24 38 34)">
+        {/* Handle */}
+        <rect
+          x="13"
+          y="33"
+          width="16"
+          height="6.5"
+          rx="3"
+          fill="#475569"
+          stroke="#1E293B"
+          strokeWidth="1.8"
+        />
+        <circle cx="17.5" cy="36.2" r="1.1" fill="#CBD5E1" />
+        <circle cx="23.5" cy="36.2" r="1.1" fill="#CBD5E1" />
+        {/* Blade */}
+        <path
+          d="M29 27H54C56.2 27 58 28.8 58 31V41.5C58 43 56.8 44 55.2 44H29V27Z"
+          fill="#E2E8F0"
+          stroke="#1E293B"
+          strokeWidth="1.9"
+          strokeLinejoin="round"
+        />
+        <path d="M32 40.5H54.5" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="52.5" cy="31.5" r="1.8" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.3" />
+      </g>
+
+      {/* Official Juleha / Certified Halal Seal Badge (front right) */}
+      <g>
+        {/* Ribbon tails */}
+        <path
+          d="M55 56L52 68L58 65L62 69L63 56"
+          fill="#F59E0B"
+          stroke="#1E293B"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M66 56L69 68L63 65L59 69L58 56"
+          fill="#FBBF24"
+          stroke="#1E293B"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        {/* Seal circle */}
+        <circle
+          cx="60.5"
+          cy="45"
+          r="13"
+          fill="#10B981"
+          stroke="#1E293B"
+          strokeWidth="1.9"
+        />
+        <circle
+          cx="60.5"
+          cy="45"
+          r="9.5"
+          fill="#34D399"
+          stroke="#FFFFFF"
+          strokeWidth="1.3"
+          strokeDasharray="2.5 2"
+        />
+        <path
+          d="M55.8 45L59 48.2L65.4 41.6"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Sparkle */}
+      <path
+        d="M23 17L24.2 20L27.2 21.2L24.2 22.4L23 25.4L21.8 22.4L18.8 21.2L21.8 20L23 17Z"
+        fill="#38BDF8"
+      />
+    </svg>
+  );
+}
+
+/**
+ * 09 — Jasa Penyimpanan (Gudang & Cold Storage)
+ * Segregated warehouse building with stacked crates + icy cold-chain snowflake badge
+ */
+function WarehouseColdStorageIllustration({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 84 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="42" cy="43" r="30" fill="#E0F2FE" fillOpacity="0.65" />
+
+      {/* Warehouse Structure */}
+      <path
+        d="M14 35L42 20L70 35V64H14V35Z"
+        fill="#FFFFFF"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      {/* Roof fascia */}
+      <path
+        d="M11 36L42 19L73 36L70 40L42 25L14 40L11 36Z"
+        fill="#0284C7"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+
+      {/* Open Storage Bay */}
+      <rect
+        x="22"
+        y="38"
+        width="40"
+        height="26"
+        rx="2"
+        fill="#F1F5F9"
+        stroke="#1E293B"
+        strokeWidth="1.8"
+      />
+      {/* Shutter top lines */}
+      <path d="M22 43H62" stroke="#94A3B8" strokeWidth="1.4" />
+
+      {/* Stacked Segregated Pallet Crates */}
+      {/* Bottom left box */}
+      <rect
+        x="26"
+        y="52"
+        width="14"
+        height="12"
+        rx="1.5"
+        fill="#FBBF24"
+        stroke="#1E293B"
+        strokeWidth="1.7"
+      />
+      <path d="M33 52V57" stroke="#B45309" strokeWidth="1.7" />
+      {/* Bottom right box */}
+      <rect
+        x="43"
+        y="52"
+        width="14"
+        height="12"
+        rx="1.5"
+        fill="#38BDF8"
+        stroke="#1E293B"
+        strokeWidth="1.7"
+      />
+      <path d="M50 52V57" stroke="#0369A1" strokeWidth="1.7" />
+      {/* Top center box */}
+      <rect
+        x="34"
+        y="40"
+        width="15"
+        height="12"
+        rx="1.5"
+        fill="#34D399"
+        stroke="#1E293B"
+        strokeWidth="1.7"
+      />
+      <path d="M41.5 40V45" stroke="#047857" strokeWidth="1.7" />
+
+      {/* Ground baseline */}
+      <path d="M10 64H74" stroke="#1E293B" strokeWidth="2" strokeLinecap="round" />
+
+      {/* Cold-Storage Snowflake Badge (top right) */}
+      <g className="reg-bubbles">
+        <circle
+          cx="64"
+          cy="24"
+          r="10.5"
+          fill="#0EA5E9"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+        />
+        <path
+          d="M64 17.5V30.5M58.4 20.8L69.6 27.2M69.6 20.8L58.4 27.2"
+          stroke="#FFFFFF"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <circle cx="64" cy="24" r="2" fill="#E0F2FE" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * 10 — Jasa Penjualan (Ritel & Gerai)
+ * Charming retail storefront with striped awning & filled shopping basket
+ */
+function RetailSalesIllustration({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 84 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="42" cy="43" r="30" fill="#FFE4E6" fillOpacity="0.6" />
+
+      {/* Storefront Building */}
+      <rect
+        x="15"
+        y="32"
+        width="48"
+        height="32"
+        rx="3"
+        fill="#FFFFFF"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+      />
+
+      {/* Display Window */}
+      <rect
+        x="21"
+        y="41"
+        width="19"
+        height="14"
+        rx="2"
+        fill="#BAE6FD"
+        stroke="#1E293B"
+        strokeWidth="1.7"
+      />
+      <path d="M25 45L28 48M25 50L31 44" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
+
+      {/* Store Door */}
+      <rect
+        x="45"
+        y="41"
+        width="12"
+        height="23"
+        rx="1.5"
+        fill="#FDE68A"
+        stroke="#1E293B"
+        strokeWidth="1.7"
+      />
+      <circle cx="53.5" cy="53" r="1.3" fill="#1E293B" />
+
+      {/* Striped Awning */}
+      <path
+        d="M12 31L16 19H62L66 31H12Z"
+        fill="#FB7185"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      {/* White stripes on awning */}
+      <path d="M25 19L23 31H32L33 19H25Z" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.4" />
+      <path d="M45 19L46 31H55L53 19H45Z" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.4" />
+      {/* Scalloped lower awning trim */}
+      <path
+        d="M12 31C12 34.5 16.5 36.5 21 34.5C23.5 36.5 28.5 36.5 31 34.5C34 36.5 39 36.5 42 34.5C45 36.5 50 36.5 53 34.5C56 36.5 63 36 66 31"
+        stroke="#1E293B"
+        strokeWidth="1.8"
+        fill="#FDA4AF"
+      />
+
+      {/* Shopping Basket (front right) */}
+      <g>
+        {/* Groceries peeking */}
+        <circle cx="59" cy="49" r="3.5" fill="#22C55E" stroke="#1E293B" strokeWidth="1.5" />
+        <rect
+          x="62"
+          y="44"
+          width="6"
+          height="8"
+          rx="1.5"
+          fill="#38BDF8"
+          stroke="#1E293B"
+          strokeWidth="1.5"
+        />
+        {/* Basket body */}
+        <path
+          d="M50 51H73L70.5 64.5C70.2 66 69 67 67.4 67H55.6C54 67 52.8 66 52.5 64.5L50 51Z"
+          fill="#0284C7"
+          stroke="#1E293B"
+          strokeWidth="1.9"
+          strokeLinejoin="round"
+        />
+        {/* Handle */}
+        <path
+          d="M55 51L59 44M68 51L64 44"
+          stroke="#1E293B"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path d="M55 56H68M56 61H67" stroke="#BAE6FD" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * 11 — Jasa Pengolahan (Maklon & Manufaktur)
+ * Clean food processing facility with precision gears & verified quality package
+ */
+function ProcessingManufacturingIllustration({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 84 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="42" cy="43" r="30" fill="#FEF3C7" fillOpacity="0.65" />
+
+      {/* Clean Factory Silhouette */}
+      <path
+        d="M14 62V36L29 44V36L44 44V36L59 44V62H14Z"
+        fill="#FFFFFF"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      {/* Roof accent */}
+      <path
+        d="M14 36L29 44V36L44 44V36L59 44"
+        stroke="#0284C7"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Factory windows */}
+      <rect x="20" y="49" width="7" height="7" rx="1.5" fill="#38BDF8" stroke="#1E293B" strokeWidth="1.5" />
+      <rect x="33" y="49" width="7" height="7" rx="1.5" fill="#38BDF8" stroke="#1E293B" strokeWidth="1.5" />
+      <rect x="46" y="49" width="7" height="7" rx="1.5" fill="#38BDF8" stroke="#1E293B" strokeWidth="1.5" />
+
+      {/* Precision Golden Gear (top left) */}
+      <g>
+        <circle cx="27" cy="24" r="8.5" fill="#FBBF24" stroke="#1E293B" strokeWidth="1.9" />
+        <circle cx="27" cy="24" r="3.2" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.6" />
+        <path
+          d="M27 13V15.5M27 32.5V35M16 24H18.5M35.5 24H38M19.2 16.2L21 18M33 30L34.8 31.8M34.8 16.2L33 18M21 30L19.2 31.8"
+          stroke="#1E293B"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* Precision Sky-Blue Gear (top center-right) */}
+      <g>
+        <circle cx="46" cy="22" r="6.2" fill="#38BDF8" stroke="#1E293B" strokeWidth="1.8" />
+        <circle cx="46" cy="22" r="2.2" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.5" />
+        <path
+          d="M46 13.5V15.8M46 28.2V30.5M37.5 22H39.8M52.2 22H54.5"
+          stroke="#1E293B"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* Conveyor Belt & Verified Output Box (front right) */}
+      <g>
+        <rect
+          x="53"
+          y="46"
+          width="17"
+          height="16"
+          rx="2.5"
+          fill="#34D399"
+          stroke="#1E293B"
+          strokeWidth="1.9"
+        />
+        <path
+          d="M58 54L60.5 56.5L65.5 51.5"
+          stroke="#FFFFFF"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Conveyor Base */}
+      <rect
+        x="11"
+        y="62"
+        width="62"
+        height="5.5"
+        rx="2.75"
+        fill="#334155"
+        stroke="#1E293B"
+        strokeWidth="1.6"
+      />
+      <circle cx="19" cy="64.8" r="1.2" fill="#CBD5E1" />
+      <circle cx="34" cy="64.8" r="1.2" fill="#CBD5E1" />
+      <circle cx="49" cy="64.8" r="1.2" fill="#CBD5E1" />
+      <circle cx="64" cy="64.8" r="1.2" fill="#CBD5E1" />
+    </svg>
+  );
+}
+
+/**
+ * 12 — Seluruh Produk Impor Masuk Pasar Indonesia
+ * Global Earth, cargo flight path, import container & BPJPH halal compliance seal
+ */
+function ImportedProductsIllustration({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 84 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="42" cy="43" r="30" fill="#E0F2FE" fillOpacity="0.65" />
+
+      {/* Dashed Global Trade Orbit Arc */}
+      <path
+        d="M14 34C22 15 52 12 68 25"
+        stroke="#0284C7"
+        strokeWidth="1.8"
+        strokeDasharray="3.5 3"
+        strokeLinecap="round"
+      />
+
+      {/* Earth Globe */}
+      <circle
+        cx="41"
+        cy="43"
+        r="21"
+        fill="#38BDF8"
+        stroke="#1E293B"
+        strokeWidth="1.9"
+      />
+      {/* Stylized Continents */}
+      <path
+        d="M27 33C31 30 37 31 38 35C39 39 34 42 35 46C36 50 32 54 27 52C23 48 22 39 27 33Z"
+        fill="#4ADE80"
+        stroke="#1E293B"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M47 28C53 29 58 34 59 41C55 43 51 42 49 38C47 34 44 31 47 28Z"
+        fill="#4ADE80"
+        stroke="#1E293B"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M46 49C50 47 56 48 58 52C55 57 49 60 44 58C43 55 44 51 46 49Z"
+        fill="#22C55E"
+        stroke="#1E293B"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+
+      {/* Cargo Plane flying top-right */}
+      <g transform="rotate(18 65 23)">
+        <path
+          d="M57 22H72L75 24.5L72 26.5H57L59 24.5L57 22Z"
+          fill="#FFFFFF"
+          stroke="#1E293B"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M64 22L67 16H70L68 22M64 26.5L67 31H70L68 26.5"
+          fill="#FB7185"
+          stroke="#1E293B"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Shipping Container Box (front left) */}
+      <g>
+        <rect
+          x="11"
+          y="49"
+          width="22"
+          height="16"
+          rx="2.5"
+          fill="#F97316"
+          stroke="#1E293B"
+          strokeWidth="1.9"
+        />
+        <path d="M16 52V62M22 52V62M28 52V62" stroke="#FFEDD5" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+
+      {/* Official Import Registration Check Seal (front right) */}
+      <g>
+        <circle
+          cx="62"
+          cy="56"
+          r="10"
+          fill="#10B981"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+        />
+        <circle cx="62" cy="56" r="10" stroke="#1E293B" strokeWidth="1.5" />
+        <path
+          d="M58 56L60.8 58.8L66.2 53.2"
+          stroke="#FFFFFF"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+  );
+}
+
 export function RegulatoryCategoryIllustration({
   categoryId,
   className = "w-16 h-16",
@@ -816,6 +1465,19 @@ export function RegulatoryCategoryIllustration({
     case "barang-gunaan":
       return <ConsumerGoodsIllustration className={className} />;
     case "konsumsi-harian":
+      return <DailyConsumerIllustration className={className} />;
+    case "jasa-pendistribusian":
+      return <LogisticsDistributionIllustration className={className} />;
+    case "jasa-penyembelihan":
+      return <SlaughteringServiceIllustration className={className} />;
+    case "jasa-penyimpanan":
+      return <WarehouseColdStorageIllustration className={className} />;
+    case "jasa-penjualan":
+      return <RetailSalesIllustration className={className} />;
+    case "jasa-pengolahan":
+      return <ProcessingManufacturingIllustration className={className} />;
+    case "produk-impor":
+      return <ImportedProductsIllustration className={className} />;
     default:
       return <DailyConsumerIllustration className={className} />;
   }
