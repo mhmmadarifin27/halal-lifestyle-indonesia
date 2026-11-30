@@ -11,83 +11,123 @@ import {
   ArrowRight,
   Clock,
   CheckCircle2,
+  Copy,
+  Check,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { REGULATORY_CATEGORIES_2026 } from "@/data/categories2026";
-import { COMPANY_CONTACT, buildWhatsAppUrl } from "@/data/siteConfig";
+import {
+  COMPANY_CONTACT,
+  buildConsultationMessage,
+  buildWhatsAppUrl,
+} from "@/data/siteConfig";
 import { CORPORATE_EASE, VIEWPORT_CONFIG, fadeUpVariant } from "@/lib/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
+const SCALE_OPTIONS = [
+  { id: "UMKM", en: "MSME" },
+  { id: "Restoran / Kafe / Katering", en: "Restaurant / Cafe / Catering" },
+  { id: "Perusahaan Besar", en: "Large Enterprise" },
+  { id: "Distributor / Logistik", en: "Distributor / Logistics" },
+  { id: "Importir", en: "Importer" },
+] as const;
+
 export function ConversionSection() {
   const { locale } = useLanguage();
   const [name, setName] = useState("");
-  const [scale, setScale] = useState("UMKM");
-  const [category, setCategory] = useState(REGULATORY_CATEGORIES_2026[0].title.id);
+  const [scaleIdx, setScaleIdx] = useState(0);
+  const [categoryId, setCategoryId] = useState(REGULATORY_CATEGORIES_2026[0].id);
   const [contact, setContact] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<SubmitState>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [waLink, setWaLink] = useState("");
+  const [waMessagePreview, setWaMessagePreview] = useState("");
+  const [copied, setCopied] = useState(false);
 
-  const scaleOptions =
-    locale === "id"
-      ? ["UMKM", "Restoran / Kafe / Katering", "Perusahaan Besar", "Distributor / Logistik", "Importir"]
-      : ["MSME", "Restaurant / Cafe / Catering", "Large Enterprise", "Distributor / Logistics", "Importer"];
+  const selectedScaleLabel = SCALE_OPTIONS[scaleIdx]?.[locale] ?? SCALE_OPTIONS[0][locale];
+  const selectedCategoryObj =
+    REGULATORY_CATEGORIES_2026.find((c) => c.id === categoryId) ??
+    REGULATORY_CATEGORIES_2026[0];
+  const selectedCategoryLabel = selectedCategoryObj.title[locale];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
-    if (!name.trim() || !contact.trim()) {
+    const cleanName = name.trim();
+    const cleanContact = contact.trim();
+
+    if (cleanName.length < 2) {
       setErrorMsg(
         locale === "id"
-          ? "Mohon lengkapi nama/perusahaan dan nomor WhatsApp atau email Anda."
-          : "Please enter your name/company and WhatsApp number or email."
+          ? "Mohon masukkan nama atau nama perusahaan (minimal 2 karakter)."
+          : "Please enter your name or company (at least 2 characters)."
       );
       return;
     }
 
-    setStatus("submitting");
-
-    try {
-      const res = await fetch("/api/konsultasi", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          scale,
-          category,
-          contact: contact.trim(),
-          companyWebsite: honeypot,
-          locale,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Terjadi kesalahan.");
-      }
-
-      const generatedWa =
-        data.whatsappUrl ||
-        buildWhatsAppUrl(
-          `Halo PT Halal Lifestyle Indonesia, saya ${name.trim()} (${scale}). Saya ingin Konsultasi Awal Gratis untuk kategori: ${category}. Kontak saya: ${contact.trim()}.`
-        );
-
-      setWaLink(generatedWa);
-      setStatus("success");
-    } catch (err) {
-      setStatus("error");
+    if (cleanContact.length < 6) {
       setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : locale === "id"
-          ? "Gagal mengirim formulir. Silakan hubungi langsung via WhatsApp."
-          : "Submission failed. Please connect directly via WhatsApp."
+        locale === "id"
+          ? "Mohon masukkan nomor WhatsApp atau email yang valid."
+          : "Please provide a valid WhatsApp number or email address."
       );
+      return;
+    }
+
+    // Build WhatsApp message & URL synchronously inside the user submit gesture
+    // so browsers forward directly to WhatsApp without popup-blocker interference.
+    const message = buildConsultationMessage({
+      name: cleanName,
+      scale: selectedScaleLabel,
+      category: selectedCategoryLabel,
+      contact: cleanContact,
+      locale,
+    });
+    const generatedWa = buildWhatsAppUrl(message);
+
+    setWaMessagePreview(message);
+    setWaLink(generatedWa);
+    setCopied(false);
+
+    // Open WhatsApp immediately in a new tab/app while preserving user gesture
+    const opened = window.open(generatedWa, "_blank", "noopener,noreferrer");
+    if (!opened && typeof window !== "undefined") {
+      // Fallback for strict mobile in-app browsers that block window.open
+      window.location.href = generatedWa;
+    }
+
+    setStatus("success");
+
+    // Non-blocking backend validation/recording request
+    fetch("/api/konsultasi", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: cleanName,
+        scale: selectedScaleLabel,
+        category: selectedCategoryLabel,
+        contact: cleanContact,
+        companyWebsite: honeypot,
+        locale,
+      }),
+    }).catch(() => {
+      // WhatsApp forward already succeeded client-side
+    });
+  };
+
+  const handleCopyMessage = async () => {
+    if (!waMessagePreview) return;
+    try {
+      await navigator.clipboard.writeText(waMessagePreview);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Ignore clipboard permission errors
     }
   };
 
@@ -186,22 +226,55 @@ export function ConversionSection() {
                     <div className="space-y-1.5">
                       <h3 className="text-xl font-bold text-[#1E293B]">
                         {locale === "id"
-                          ? "Permintaan Konsultasi Siap Dikirim!"
-                          : "Consultation Request Ready!"}
+                          ? "Mengarahkan ke WhatsApp Konsultan!"
+                          : "Forwarding to WhatsApp Advisor!"}
                       </h3>
                       <p className="text-sm text-[#64748B] max-w-md mx-auto">
                         {locale === "id"
-                          ? "Data Anda telah tervalidasi. Lanjutkan langsung ke WhatsApp resmi kami agar tim konsultan segera merespons."
-                          : "Your details are validated. Continue directly to our official WhatsApp channel for immediate advisor response."}
+                          ? "Tab WhatsApp sudah dibuka otomatis dengan pesan Anda. Jika belum terbuka, klik tombol di bawah ini."
+                          : "WhatsApp has been opened automatically with your message. If it did not open, click the button below."}
                       </p>
                     </div>
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+
+                    {waMessagePreview && (
+                      <div className="text-left max-w-lg mx-auto rounded-xl bg-white border border-slate-200/90 p-4 shadow-2xs">
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-azure">
+                            {locale === "id" ? "Ringkasan Pesan WhatsApp" : "WhatsApp Message Preview"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={handleCopyMessage}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#475569] hover:text-brand-azure transition-colors cursor-pointer"
+                          >
+                            {copied ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                <span className="text-emerald-600">
+                                  {locale === "id" ? "Tersalin" : "Copied"}
+                                </span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3.5 h-3.5" />
+                                <span>{locale === "id" ? "Salin Pesan" : "Copy Text"}</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <pre className="whitespace-pre-wrap font-sans text-xs text-[#334155] leading-relaxed">
+                          {waMessagePreview}
+                        </pre>
+                      </div>
+                    )}
+
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
                       <a href={waLink} target="_blank" rel="noopener noreferrer">
                         <Button variant="ocean" pill size="lg">
                           <MessageCircle className="w-5 h-5" />
                           <span>
                             {locale === "id"
-                              ? "Lanjutkan ke WhatsApp Konsultan"
+                              ? "Buka WhatsApp Konsultan"
                               : "Open WhatsApp With Advisor"}
                           </span>
                           <ArrowRight className="w-4 h-4" />
@@ -214,6 +287,7 @@ export function ConversionSection() {
                           setStatus("idle");
                           setName("");
                           setContact("");
+                          setWaMessagePreview("");
                         }}
                       >
                         {locale === "id" ? "Isi Ulang Form" : "Submit Another"}
@@ -266,13 +340,13 @@ export function ConversionSection() {
                         </label>
                         <select
                           id="lead-scale"
-                          value={scale}
-                          onChange={(e) => setScale(e.target.value)}
+                          value={scaleIdx}
+                          onChange={(e) => setScaleIdx(Number(e.target.value))}
                           className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         >
-                          {scaleOptions.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
+                          {SCALE_OPTIONS.map((opt, idx) => (
+                            <option key={opt.id} value={idx}>
+                              {opt[locale]}
                             </option>
                           ))}
                         </select>
@@ -291,12 +365,12 @@ export function ConversionSection() {
                         </label>
                         <select
                           id="lead-category"
-                          value={category}
-                          onChange={(e) => setCategory(e.target.value)}
+                          value={categoryId}
+                          onChange={(e) => setCategoryId(e.target.value)}
                           className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         >
                           {REGULATORY_CATEGORIES_2026.map((cat) => (
-                            <option key={cat.id} value={cat.title[locale]}>
+                            <option key={cat.id} value={cat.id}>
                               {cat.number}. {cat.title[locale]}
                             </option>
                           ))}

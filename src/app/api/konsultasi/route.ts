@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { buildWhatsAppUrl } from "@/data/siteConfig";
+import { buildConsultationMessage, buildWhatsAppUrl } from "@/data/siteConfig";
 
 interface ConsultationPayload {
   name?: unknown;
@@ -57,10 +57,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const message =
-      locale === "id"
-        ? `Halo PT Halal Lifestyle Indonesia,\nSaya ingin mengklaim Konsultasi Awal Gratis Sertifikasi Halal 2026:\n\n• Nama / Perusahaan: ${name}\n• Skala Usaha: ${scale}\n• Kategori Produk/Jasa: ${category}\n• Kontak: ${contact}\n\nMohon arahan mengenai langkah kesiapan sertifikasi halal kami.`
-        : `Hello PT Halal Lifestyle Indonesia,\nI would like to claim a Free Initial Consultation for 2026 Halal Certification:\n\n• Name / Company: ${name}\n• Business Scale: ${scale}\n• Category: ${category}\n• Contact: ${contact}\n\nPlease advise on our next readiness steps.`;
+    const message = buildConsultationMessage({
+      name,
+      scale,
+      category,
+      contact,
+      locale,
+    });
 
     const whatsappUrl = buildWhatsAppUrl(message);
 
@@ -68,6 +71,7 @@ export async function POST(request: Request) {
       {
         ok: true,
         receivedAt: new Date().toISOString(),
+        message,
         whatsappUrl,
       },
       { status: 200 }

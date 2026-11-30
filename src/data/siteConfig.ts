@@ -16,7 +16,49 @@ export const COMPANY_CONTACT = {
 };
 
 export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${COMPANY_CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return `https://api.whatsapp.com/send?phone=${COMPANY_CONTACT.whatsappNumber}&text=${encodeURIComponent(message)}`;
+}
+
+export interface ConsultationMessageInput {
+  name: string;
+  scale: string;
+  category: string;
+  contact: string;
+  locale: Locale;
+}
+
+export function buildConsultationMessage({
+  name,
+  scale,
+  category,
+  contact,
+  locale,
+}: ConsultationMessageInput): string {
+  if (locale === "en") {
+    return [
+      "Hello PT Halal Lifestyle Indonesia,",
+      "I would like to request a *Free Initial Consultation for 2026 Halal Certification* with the following details:",
+      "",
+      `- *Name / Company:* ${name}`,
+      `- *Business Scale:* ${scale}`,
+      `- *Category:* ${category}`,
+      `- *Contact:* ${contact}`,
+      "",
+      "Please advise on our next halal certification readiness steps. Thank you.",
+    ].join("\n");
+  }
+
+  return [
+    "Halo PT Halal Lifestyle Indonesia,",
+    "Saya ingin mengajukan *Konsultasi Awal Gratis Sertifikasi Halal 2026* dengan data berikut:",
+    "",
+    `- *Nama / Perusahaan:* ${name}`,
+    `- *Skala Usaha:* ${scale}`,
+    `- *Kategori Produk/Jasa:* ${category}`,
+    `- *Kontak:* ${contact}`,
+    "",
+    "Mohon arahan mengenai langkah kesiapan sertifikasi halal usaha kami. Terima kasih.",
+  ].join("\n");
 }
 
 export interface NavDropdownLink {
