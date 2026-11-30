@@ -27,9 +27,9 @@ export function RegulatoryTeaserSection() {
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_CONFIG}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-end md:pb-10 md:border-b md:border-slate-200"
+          className="md:pb-10 md:border-b md:border-slate-200"
         >
-          <div className="lg:col-span-7 space-y-3">
+          <div className="max-w-3xl space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
               {locale === "id"
                 ? "Kewajiban Regulasi Nasional 2026"
@@ -40,27 +40,6 @@ export function RegulatoryTeaserSection() {
                 ? "Seluruh Produk Wajib Bersertifikat Halal."
                 : "All Products Must Hold Official Halal Certification."}
             </h2>
-          </div>
-
-          <div className="lg:col-span-5 space-y-4 lg:text-right">
-            <p className="text-[14.5px] sm:text-[15px] text-[#475569] leading-relaxed lg:ml-auto max-w-md">
-              {locale === "id"
-                ? "Berlaku untuk 12 kategori produk dan jasa yang diproduksi, diimpor, maupun beredar di Indonesia sesuai UU No. 33 Tahun 2014."
-                : "Applies across 12 product and service categories manufactured, imported, or distributed in Indonesia under Law No. 33/2014."}
-            </p>
-            <div>
-              <Link
-                href="/regulasi"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-brand-azure hover:bg-brand-sky-deep text-white text-sm font-semibold shadow-md transition-all duration-200"
-              >
-                <span>
-                  {locale === "id"
-                    ? "Cek Selengkapnya (12 Kategori)"
-                    : "Explore All 12 Categories"}
-                </span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
           </div>
         </motion.div>
 
