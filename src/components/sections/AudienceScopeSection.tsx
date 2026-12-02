@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { MobilePairedSlider } from "@/components/ui/MobilePairedSlider";
 
 interface ScopeLedgerItem {
   label: string;
@@ -151,7 +152,42 @@ export function AudienceScopeSection() {
                 </p>
               </div>
 
-              <div className="border-t border-slate-200/90 divide-y divide-slate-200/90">
+              {/* Mobile (< sm): 2 Kotak 2 Kotak Auto-Sliding Service Cards */}
+              <MobilePairedSlider
+                items={domesticItems}
+                getKey={(item) => item.label}
+                intervalMs={4000}
+                ariaLabel={
+                  locale === "id"
+                    ? "Layanan Pelaku Usaha Nasional"
+                    : "Indonesian Business Services"
+                }
+                className="sm:hidden"
+                renderCard={(item, idx) => (
+                  <Link
+                    href={item.href}
+                    className="group h-full flex flex-col justify-between gap-2.5 rounded-2xl bg-brand-sky-mist/60 border border-slate-200/90 hover:border-brand-azure/45 p-3.5 shadow-2xs active:scale-[0.985] transition-all"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="inline-flex items-center justify-center text-[11px] font-extrabold tracking-wider text-brand-azure bg-white border border-brand-sky/60 px-2 py-0.5 rounded-md tabular-nums">
+                          0{idx + 1}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-brand-azure shrink-0 opacity-75" />
+                      </div>
+                      <h3 className="mt-2.5 text-[13px] font-bold text-brand-sky-deep leading-[1.28]">
+                        {item.label}
+                      </h3>
+                      <p className="mt-1.5 text-[11.5px] text-[#475569] leading-[1.42]">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </Link>
+                )}
+              />
+
+              {/* Tablet & Desktop (>= sm): Editorial Hairline Ledger */}
+              <div className="hidden sm:block border-t border-slate-200/90 divide-y divide-slate-200/90">
                 {domesticItems.map((item) => (
                   <Link
                     key={item.label}

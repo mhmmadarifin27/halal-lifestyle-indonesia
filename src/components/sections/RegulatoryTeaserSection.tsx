@@ -12,6 +12,7 @@ import {
   RegulatoryCategoryIllustration,
   ThinkingEmojiSvg,
 } from "@/components/sections/RegulatoryCategoryIcons";
+import { MobilePairedSlider } from "@/components/ui/MobilePairedSlider";
 
 /**
  * Animated Speech Bubble ("TAHUKAH KAMU? 🤔") — 100% pure code + SVG
@@ -346,8 +347,49 @@ export function RegulatoryTeaserSection() {
               </h2>
             </div>
 
-            {/* 6 Elevated Illustrated Category Cards (2x3 Grid) */}
-            <div className="mt-6 sm:mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 lg:gap-[16px] xl:gap-[18px]">
+            {/* Mobile (< sm): 2 Kotak 2 Kotak Auto-Sliding Carousel */}
+            <MobilePairedSlider
+              items={previewItems}
+              getKey={(cat) => cat.id}
+              intervalMs={3800}
+              ariaLabel={
+                locale === "id"
+                  ? "Kategori Wajib Sertifikat Halal 2026"
+                  : "2026 Mandatory Halal Categories"
+              }
+              className="sm:hidden mt-6"
+              renderCard={(cat) => (
+                <Link
+                  href="/regulasi"
+                  style={{
+                    boxShadow:
+                      "0 8px 22px -6px var(--reg-card-shadow), 0 2px 6px -1px rgba(15, 23, 42, 0.04)",
+                  }}
+                  className="group relative h-full flex flex-col justify-between rounded-2xl bg-white/95 backdrop-blur-sm border border-white ring-1 ring-slate-200/75 p-3.5 active:scale-[0.985] transition-transform overflow-hidden"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-1.5">
+                      <span className="font-[family-name:var(--font-heading)] text-[18px] font-extrabold text-brand-azure tabular-nums leading-none pt-0.5">
+                        {cat.number}
+                      </span>
+                      <RegulatoryCategoryIllustration
+                        categoryId={cat.id}
+                        className="w-[46px] h-[46px] shrink-0"
+                      />
+                    </div>
+                    <h3 className="mt-2 text-[13px] font-extrabold text-[#0F172A] leading-[1.24] tracking-[-0.015em]">
+                      {cat.title[locale]}
+                    </h3>
+                    <p className="mt-1.5 text-[11px] text-[#475569] leading-[1.42] line-clamp-3">
+                      {cat.subtitle[locale]}
+                    </p>
+                  </div>
+                </Link>
+              )}
+            />
+
+            {/* Tablet & Desktop (>= sm): 6 Elevated Illustrated Category Cards (2x3 Grid) */}
+            <div className="hidden sm:grid sm:grid-cols-2 mt-7 gap-4 lg:gap-[16px] xl:gap-[18px]">
               {previewItems.map((cat, idx) => (
                 <motion.div
                   key={cat.id}

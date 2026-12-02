@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -26,7 +26,11 @@ import { PageHeaderBanner } from "@/components/ui/PageHeaderBanner";
 
 export function TeamProfileContent() {
   const { locale } = useLanguage();
-  const teamScroll = useSmoothAutoScroll({ speed: 0.038 });
+  const teamTrackRef = useRef<HTMLDivElement>(null);
+  const teamFirstGroupRef = useRef<HTMLDivElement>(null);
+  const teamHandlers = useSmoothAutoScroll(teamTrackRef, teamFirstGroupRef, {
+    speed: 0.042,
+  });
 
   const divisions = [
     {
@@ -111,14 +115,14 @@ export function TeamProfileContent() {
           {/* Mobile (< md): Smooth Horizontal Auto-Scrolling & Swipeable Team Carousel */}
           <div className="md:hidden -mx-4 sm:-mx-6 overflow-hidden">
             <div
-              ref={teamScroll.trackRef}
-              {...teamScroll.interactionHandlers}
+              ref={teamTrackRef}
+              {...teamHandlers}
               className="flex overflow-x-auto no-scrollbar py-2 pl-4 sm:pl-6"
             >
               {[0, 1].map((dupIdx) => (
                 <div
                   key={dupIdx}
-                  ref={dupIdx === 0 ? teamScroll.firstGroupRef : undefined}
+                  ref={dupIdx === 0 ? teamFirstGroupRef : undefined}
                   aria-hidden={dupIdx === 1 || undefined}
                   className="flex shrink-0 gap-4 pr-4"
                 >

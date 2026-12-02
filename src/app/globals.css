@@ -165,24 +165,35 @@ h1, h2, h3, h4, h5, h6 {
   transform: scaleX(1);
 }
 
-/* Smooth infinite client logo marquee */
+/* Smooth infinite client logo & benefits marquee */
 @keyframes marquee-scroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll 34s linear infinite;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+.animate-marquee-benefits {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 20s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .animate-marquee:hover,
+  .animate-marquee-benefits:hover {
+    animation-play-state: paused;
+  }
 }
 
 /* Subtle diagonal sheen */
@@ -405,6 +416,7 @@ html[data-theme="purple"] .bg-topo-sky {
   }
 
   .animate-marquee,
+  .animate-marquee-benefits,
   .animate-sheen,
   .reg-steam,
   .reg-bubbles,

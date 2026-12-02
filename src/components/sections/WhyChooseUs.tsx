@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -20,8 +20,13 @@ export function WhyChooseUs() {
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
   const benefits = GLOBAL_BENEFITS[locale];
 
-  const pillarsScroll = useSmoothAutoScroll({ speed: 0.038 });
-  const benefitsScroll = useSmoothAutoScroll({ speed: 0.036 });
+  const pillarsTrackRef = useRef<HTMLDivElement>(null);
+  const pillarsFirstGroupRef = useRef<HTMLDivElement>(null);
+  const pillarsHandlers = useSmoothAutoScroll(
+    pillarsTrackRef,
+    pillarsFirstGroupRef,
+    { speed: 0.042 }
+  );
 
   return (
     <section className="bg-brand-sky-mist bg-topo-sky border-t border-slate-200/80 transition-colors duration-300">
@@ -87,14 +92,14 @@ export function WhyChooseUs() {
           {/* Mobile (< lg): Smooth Horizontal Auto-Scrolling & Swipeable Pillar Cards */}
           <div className="lg:hidden -mx-4 sm:-mx-6 overflow-hidden">
             <div
-              ref={pillarsScroll.trackRef}
-              {...pillarsScroll.interactionHandlers}
+              ref={pillarsTrackRef}
+              {...pillarsHandlers}
               className="flex overflow-x-auto no-scrollbar pb-2 pl-4 sm:pl-6"
             >
               {[0, 1].map((dupIdx) => (
                 <div
                   key={dupIdx}
-                  ref={dupIdx === 0 ? pillarsScroll.firstGroupRef : undefined}
+                  ref={dupIdx === 0 ? pillarsFirstGroupRef : undefined}
                   aria-hidden={dupIdx === 1 || undefined}
                   className="flex shrink-0 gap-4 pr-4"
                 >
@@ -178,19 +183,22 @@ export function WhyChooseUs() {
         </div>
       </div>
 
-      {/* 4-Impact Strip: Smooth Auto-Scrolling Horizontal Track on Mobile, 4-Column Grid on Desktop */}
+      {/* 4-Impact Strip: GPU-Accelerated Seamless Marquee on Mobile, 4-Column Grid on Desktop */}
       <div className="bg-brand-azure bg-topo-blue text-white border-t border-white/15 transition-colors duration-300">
-        {/* Mobile (< lg): Seamless Smooth Auto-Scrolling & Swipeable Benefits Strip */}
-        <div className="lg:hidden overflow-hidden">
+        {/* Mobile (< lg): Seamless Continuous GPU-Accelerated Benefits Marquee */}
+        <div className="lg:hidden relative overflow-hidden py-5">
           <div
-            ref={benefitsScroll.trackRef}
-            {...benefitsScroll.interactionHandlers}
-            className="flex overflow-x-auto no-scrollbar py-5 pl-4 sm:pl-6"
-          >
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-8 z-10 bg-gradient-to-r from-brand-azure to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-8 z-10 bg-gradient-to-l from-brand-azure to-transparent"
+          />
+          <div className="animate-marquee-benefits">
             {[0, 1].map((dupIdx) => (
               <div
                 key={dupIdx}
-                ref={dupIdx === 0 ? benefitsScroll.firstGroupRef : undefined}
                 aria-hidden={dupIdx === 1 || undefined}
                 className="flex shrink-0 gap-3 pr-3"
               >
