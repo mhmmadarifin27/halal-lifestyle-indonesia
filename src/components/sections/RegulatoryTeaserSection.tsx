@@ -307,7 +307,7 @@ export function RegulatoryTeaserSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
                 transition={{ duration: 0.45, ease: CORPORATE_EASE }}
-                className="inline-flex items-center gap-2 text-[11.5px] sm:text-[13px] font-extrabold uppercase tracking-[0.2em] text-brand-azure"
+                className="hidden lg:inline-flex items-center gap-2 text-[11.5px] sm:text-[13px] font-extrabold uppercase tracking-[0.2em] text-brand-azure"
               >
                 <span className="w-2 h-2 rounded-full bg-brand-azure animate-pulse" />
                 <span>

@@ -3,8 +3,10 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ChevronDown, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { CORPORATE_EASE } from "@/lib/motion";
 import { MobilePairedSlider } from "@/components/ui/MobilePairedSlider";
 
 interface ScopeLedgerItem {
@@ -22,6 +24,7 @@ export function AudienceScopeSection() {
   const { locale } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [activeImporterStep, setActiveImporterStep] = useState<number>(0);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const togglePlay = () => {
@@ -127,31 +130,97 @@ export function AudienceScopeSection() {
 
   return (
     <section className="bg-white">
-      {/* Block 1: Usaha Nasional — Editorial Ledger Left, Field Video Right */}
+      {/* Block 1: Usaha Nasional — Mobile: Intro → Video → 2x2 Slider | Desktop: Ledger Left, Video Right */}
       <div
         id="pelaku-usaha-card"
         className="py-12 sm:py-18 lg:py-24 scroll-mt-20 border-b border-slate-200/75"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
-            {/* Left Editorial Content & Hairline Ledger */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-3">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
-                  {locale === "id" ? "Usaha Nasional" : "Domestic Business"}
-                </p>
-                <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-y-6 lg:gap-y-6 lg:gap-x-14 items-start">
+            {/* 1. Editorial Intro (Top on Mobile, Top-Left on Desktop) */}
+            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
+                {locale === "id" ? "Usaha Nasional" : "Domestic Business"}
+              </p>
+              <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
+                {locale === "id"
+                  ? "Untuk Pelaku Usaha Nasional."
+                  : "For Indonesian Businesses."}
+              </h2>
+              <p className="text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
+                {locale === "id"
+                  ? "Pendampingan menyeluruh bagi UMKM, restoran, distributor, hingga perusahaan skala besar di seluruh Indonesia sampai Sertifikat Halal BPJPH terbit."
+                  : "End-to-end guidance for MSMEs, restaurants, distributors, and major corporations nationwide until official BPJPH certification is granted."}
+              </p>
+            </div>
+
+            {/* 2. Continuous Field Video Player (Directly below intro on Mobile, Right Column on Desktop) */}
+            <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center flex flex-col items-center lg:items-end py-1 lg:py-0">
+              <div className="w-full max-w-[300px] sm:max-w-[330px]">
+                <div className="relative rounded-2xl overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_18px_44px_rgba(2,132,199,0.18)] ring-1 ring-slate-200">
+                  <video
+                    ref={videoRef}
+                    src="/videos/halal-lifestyle-full.mp4"
+                    poster="/videos/video-thumb-1.jpg"
+                    preload="none"
+                    playsInline
+                    muted={isMuted}
+                    controls={isPlaying}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    onEnded={() => setIsPlaying(false)}
+                    className="w-full h-full object-cover"
+                  />
+
+                  {!isPlaying && (
+                    <button
+                      type="button"
+                      onClick={togglePlay}
+                      aria-label={locale === "id" ? "Putar video pendampingan" : "Play advisory video"}
+                      className="group absolute inset-0 bg-slate-950/20 hover:bg-slate-950/30 flex items-center justify-center cursor-pointer transition-colors"
+                    >
+                      <span className="w-16 h-16 rounded-full bg-white text-brand-azure flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.3)] group-hover:scale-108 transition-transform duration-200">
+                        <Play className="w-6 h-6 fill-current ml-0.5" />
+                      </span>
+                    </button>
+                  )}
+
+                  {isPlaying && (
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        aria-label={isMuted ? "Unmute" : "Mute"}
+                        className="w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xs cursor-pointer"
+                      >
+                        {isMuted ? (
+                          <VolumeX className="w-4 h-4" />
+                        ) : (
+                          <Volume2 className="w-4 h-4" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        aria-label="Pause"
+                        className="w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xs cursor-pointer"
+                      >
+                        <Pause className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <p className="mt-3 text-xs text-[#64748B] text-center leading-relaxed">
                   {locale === "id"
-                    ? "Untuk Pelaku Usaha Nasional."
-                    : "For Indonesian Businesses."}
-                </h2>
-                <p className="text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
-                  {locale === "id"
-                    ? "Pendampingan menyeluruh bagi UMKM, restoran, distributor, hingga perusahaan skala besar di seluruh Indonesia sampai Sertifikat Halal BPJPH terbit."
-                    : "End-to-end guidance for MSMEs, restaurants, distributors, and major corporations nationwide until official BPJPH certification is granted."}
+                    ? "Dokumentasi video pendampingan SJPH dan audit lapangan tim PT Halal Lifestyle Indonesia."
+                    : "On-site SJPH and LPH field audit video documentation by PT Halal Lifestyle Indonesia."}
                 </p>
               </div>
+            </div>
 
+            {/* 3. Mobile 2x2 Auto-Slider + Desktop Hairline Ledger + Detail CTA */}
+            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-6">
               {/* Mobile (< sm): 2 Kotak 2 Kotak Auto-Sliding Service Cards */}
               <MobilePairedSlider
                 items={domesticItems}
@@ -217,71 +286,6 @@ export function AudienceScopeSection() {
                   </span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-              </div>
-            </div>
-
-            {/* Right Continuous Field Video Player */}
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
-              <div className="w-full max-w-[300px] sm:max-w-[330px]">
-                <div className="relative rounded-2xl overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_18px_44px_rgba(2,132,199,0.18)] ring-1 ring-slate-200">
-                  <video
-                    ref={videoRef}
-                    src="/videos/halal-lifestyle-full.mp4"
-                    poster="/videos/video-thumb-1.jpg"
-                    preload="none"
-                    playsInline
-                    muted={isMuted}
-                    controls={isPlaying}
-                    onPlay={() => setIsPlaying(true)}
-                    onPause={() => setIsPlaying(false)}
-                    onEnded={() => setIsPlaying(false)}
-                    className="w-full h-full object-cover"
-                  />
-
-                  {!isPlaying && (
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      aria-label={locale === "id" ? "Putar video pendampingan" : "Play advisory video"}
-                      className="group absolute inset-0 bg-slate-950/20 hover:bg-slate-950/30 flex items-center justify-center cursor-pointer transition-colors"
-                    >
-                      <span className="w-16 h-16 rounded-full bg-white text-brand-azure flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.3)] group-hover:scale-108 transition-transform duration-200">
-                        <Play className="w-6 h-6 fill-current ml-0.5" />
-                      </span>
-                    </button>
-                  )}
-
-                  {isPlaying && (
-                    <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
-                      <button
-                        type="button"
-                        onClick={toggleMute}
-                        aria-label={isMuted ? "Unmute" : "Mute"}
-                        className="w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xs cursor-pointer"
-                      >
-                        {isMuted ? (
-                          <VolumeX className="w-4 h-4" />
-                        ) : (
-                          <Volume2 className="w-4 h-4" />
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={togglePlay}
-                        aria-label="Pause"
-                        className="w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-xs cursor-pointer"
-                      >
-                        <Pause className="w-4 h-4" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                <p className="mt-3 text-xs text-[#64748B] text-center leading-relaxed">
-                  {locale === "id"
-                    ? "Dokumentasi video pendampingan SJPH dan audit lapangan tim PT Halal Lifestyle Indonesia."
-                    : "On-site SJPH and LPH field audit video documentation by PT Halal Lifestyle Indonesia."}
-                </p>
               </div>
             </div>
           </div>
@@ -350,8 +354,89 @@ export function AudienceScopeSection() {
             </div>
           </div>
 
-          {/* 3-Column Interactive Scope Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          {/* Mobile (< md): Non-Boxy Interactive Vertical Timeline Stepper */}
+          <div className="md:hidden relative pl-1">
+            {/* Continuous vertical timeline rail */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[18px] top-5 bottom-5 w-[2px] bg-gradient-to-b from-brand-azure via-brand-sky to-brand-sky/25 rounded-full"
+            />
+
+            <div className="divide-y divide-slate-200/80">
+              {importerItems.map((item, idx) => {
+                const isOpen = activeImporterStep === idx;
+                return (
+                  <div key={item.label} className="relative pl-12 py-3.5 first:pt-1 last:pb-1">
+                    {/* Numbered circular milestone node */}
+                    <button
+                      type="button"
+                      onClick={() => setActiveImporterStep(idx)}
+                      aria-expanded={isOpen}
+                      className={`absolute left-0 ${
+                        idx === 0 ? "top-1" : "top-3.5"
+                      } w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold tabular-nums transition-all duration-300 cursor-pointer ${
+                        isOpen
+                          ? "bg-brand-azure text-white ring-4 ring-brand-sky-soft shadow-sm scale-105"
+                          : "bg-white text-brand-azure border-2 border-brand-sky hover:border-brand-azure"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveImporterStep(idx)}
+                      aria-expanded={isOpen}
+                      className="w-full text-left flex items-center justify-between gap-3 py-1 cursor-pointer"
+                    >
+                      <h3
+                        className={`text-[15.5px] font-bold leading-snug transition-colors ${
+                          isOpen ? "text-brand-sky-deep" : "text-[#1E293B]"
+                        }`}
+                      >
+                        {item.label}
+                      </h3>
+                      <ChevronDown
+                        className={`w-4 h-4 text-brand-azure shrink-0 transition-transform duration-250 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: CORPORATE_EASE }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pt-2 pb-1 space-y-2.5">
+                            <p className="text-[13.5px] text-[#475569] leading-relaxed">
+                              {item.desc}
+                            </p>
+                            <Link
+                              href={item.href}
+                              className="group inline-flex items-center gap-1.5 text-xs font-bold text-brand-azure hover:text-brand-sky-deep"
+                            >
+                              <span className="link-underline">
+                                {locale === "id" ? "Pelajari Selengkapnya" : "Learn more"}
+                              </span>
+                              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Tablet & Desktop (>= md): 3-Column Interactive Scope Cards */}
+          <div className="hidden md:grid md:grid-cols-3 gap-4 sm:gap-6">
             {importerItems.map((item, idx) => (
               <Link
                 key={item.label}

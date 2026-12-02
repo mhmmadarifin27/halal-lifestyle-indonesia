@@ -98,9 +98,9 @@ export function HeroGateway() {
 
       {/* Brand 2026 Urgency Strip with Subtle Contour Texture */}
       <div className="bg-brand-azure bg-topo-blue text-white transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3">
-            <span className="mt-0.5 sm:mt-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-sky/20 text-brand-sky shrink-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-5 flex flex-col md:flex-row items-center justify-between gap-3.5 md:gap-4 text-center md:text-left">
+          <div className="flex flex-col md:flex-row items-center gap-2.5 md:gap-3 max-w-md md:max-w-none">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-sky/20 text-brand-sky shrink-0">
               <AlertTriangle className="w-4 h-4" strokeWidth={2} />
             </span>
             <p className="text-sm sm:text-[15px] font-medium text-brand-tint-50 leading-snug">
@@ -110,7 +110,7 @@ export function HeroGateway() {
             </p>
           </div>
           <Link href="/regulasi" className="shrink-0">
-            <Button variant="outlineLight" pill size="sm" className="w-full md:w-auto">
+            <Button variant="outlineLight" pill size="sm" className="px-5">
               <span>{locale === "id" ? "Pelajari Regulasi 2026" : "View 2026 Mandate"}</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
             </Button>

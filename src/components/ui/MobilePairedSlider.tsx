@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface MobilePairedSliderProps<T> {
   items: T[];
@@ -86,13 +85,6 @@ export function MobilePairedSlider<T>({
     return () => clearResumeTimer();
   }, [clearResumeTimer]);
 
-  const goToSlide = (nextIdx: number) => {
-    const normalized = ((nextIdx % totalSlides) + totalSlides) % totalSlides;
-    setActiveSlide(normalized);
-    setIsPaused(true);
-    scheduleResume(3200);
-  };
-
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     const touch = e.touches[0];
     if (!touch) return;
@@ -163,53 +155,6 @@ export function MobilePairedSlider<T>({
           ))}
         </div>
       </div>
-
-      {/* Compact Interactive Controls & Slide Indicators */}
-      {totalSlides > 1 && (
-        <div className="mt-3.5 flex items-center justify-between gap-3 px-0.5">
-          <div className="flex items-center gap-1.5">
-            {slides.map((_, idx) => {
-              const active = idx === safeSlide;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => goToSlide(idx)}
-                  aria-label={`Slide ${idx + 1} / ${totalSlides}`}
-                  aria-current={active ? "true" : undefined}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    active
-                      ? "w-6 bg-brand-azure"
-                      : "w-1.5 bg-slate-300/90 hover:bg-slate-400"
-                  }`}
-                />
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-bold tabular-nums text-[#64748B] mr-1">
-              {safeSlide + 1}/{totalSlides}
-            </span>
-            <button
-              type="button"
-              onClick={() => goToSlide(safeSlide - 1)}
-              aria-label="Slide sebelumnya"
-              className="w-7 h-7 rounded-full border border-slate-200 bg-white/90 text-[#334155] active:scale-95 flex items-center justify-center shadow-2xs cursor-pointer"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goToSlide(safeSlide + 1)}
-              aria-label="Slide berikutnya"
-              className="w-7 h-7 rounded-full border border-slate-200 bg-white/90 text-[#334155] active:scale-95 flex items-center justify-center shadow-2xs cursor-pointer"
-            >
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
