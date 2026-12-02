@@ -1,32 +1,111 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { useSmoothAutoScroll } from "@/hooks/useSmoothAutoScroll";
 import { GLOBAL_BENEFITS, VALUE_PILLARS } from "@/data/companyData";
-import { CORPORATE_EASE, VIEWPORT_CONFIG, fadeUpVariant } from "@/lib/motion";
+import {
+  CORPORATE_EASE,
+  TAB_SPRING,
+  VIEWPORT_CONFIG,
+  fadeUpVariant,
+} from "@/lib/motion";
+import { ValuePillarIllustration } from "@/components/sections/WhyChooseUsIcons";
+
+const PILLAR_AUTO_MS = 4500;
 
 /**
  * Editorial Sticky-Split Value Manifesto — "Mengapa Memilih PT Halal Lifestyle Indonesia?"
  * Desktop: Sticky left intro + vertical hairline pillar manifesto & 4-column impact bar.
- * Mobile: Smooth horizontal auto-scrolling & swipeable pillar carousel + auto-scrolling benefits strip.
+ * Mobile: Open non-boxy editorial number-tab spotlight (01–05) with swipe & auto-progress + seamless GPU benefits marquee.
  */
 export function WhyChooseUs() {
   const { locale } = useLanguage();
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
-  const benefits = GLOBAL_BENEFITS[locale];
+  const [mobileIdx, setMobileIdx] = useState<number>(0);
+  const [mobilePaused, setMobilePaused] = useState<boolean>(false);
 
-  const pillarsTrackRef = useRef<HTMLDivElement>(null);
-  const pillarsFirstGroupRef = useRef<HTMLDivElement>(null);
-  const pillarsHandlers = useSmoothAutoScroll(
-    pillarsTrackRef,
-    pillarsFirstGroupRef,
-    { speed: 0.042 }
-  );
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const benefits = GLOBAL_BENEFITS[locale];
+  const activePillar = VALUE_PILLARS[mobileIdx];
+
+  const scheduleResume = useCallback((delay = 4200) => {
+    if (resumeTimerRef.current) {
+      clearTimeout(resumeTimerRef.current);
+    }
+    resumeTimerRef.current = setTimeout(() => {
+      setMobilePaused(false);
+      resumeTimerRef.current = null;
+    }, delay);
+  }, []);
+
+  useEffect(() => {
+    if (mobilePaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setMobileIdx((prev) => (prev + 1) % VALUE_PILLARS.length);
+    }, PILLAR_AUTO_MS);
+
+    return () => clearInterval(timer);
+  }, [mobilePaused]);
+
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current) {
+        clearTimeout(resumeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const selectMobilePillar = (idx: number) => {
+    setMobileIdx(idx);
+    setMobilePaused(true);
+    scheduleResume(4800);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartX.current = touch.clientX;
+    touchStartY.current = touch.clientY;
+    setMobilePaused(true);
+    scheduleResume(4200);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartX.current;
+    const startY = touchStartY.current;
+    touchStartX.current = null;
+    touchStartY.current = null;
+
+    const touch = e.changedTouches[0];
+    if (startX !== null && startY !== null && touch) {
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+        if (dx < 0) {
+          setMobileIdx((prev) => (prev + 1) % VALUE_PILLARS.length);
+        } else {
+          setMobileIdx(
+            (prev) => (prev - 1 + VALUE_PILLARS.length) % VALUE_PILLARS.length
+          );
+        }
+      }
+    }
+    scheduleResume(3600);
+  };
 
   return (
     <section className="bg-brand-sky-mist bg-topo-sky border-t border-slate-200/80 transition-colors duration-300">
@@ -89,44 +168,115 @@ export function WhyChooseUs() {
             </div>
           </motion.div>
 
-          {/* Mobile (< lg): Smooth Horizontal Auto-Scrolling & Swipeable Pillar Cards */}
-          <div className="lg:hidden -mx-4 sm:-mx-6 overflow-hidden">
+          {/* Mobile (< lg): Open Non-Boxy Editorial Illustration-Tab Spotlight */}
+          <div className="lg:hidden pt-1">
+            {/* Illustrated Selector Rail */}
             <div
-              ref={pillarsTrackRef}
-              {...pillarsHandlers}
-              className="flex overflow-x-auto no-scrollbar pb-2 pl-4 sm:pl-6"
+              role="tablist"
+              aria-label={locale === "id" ? "5 Keunggulan Kami" : "Our 5 Core Pillars"}
+              className="grid grid-cols-5 border-b border-slate-300/80"
             >
-              {[0, 1].map((dupIdx) => (
-                <div
-                  key={dupIdx}
-                  ref={dupIdx === 0 ? pillarsFirstGroupRef : undefined}
-                  aria-hidden={dupIdx === 1 || undefined}
-                  className="flex shrink-0 gap-4 pr-4"
+              {VALUE_PILLARS.map((pillar, idx) => {
+                const isActive = idx === mobileIdx;
+                return (
+                  <button
+                    key={pillar.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={pillar.title[locale]}
+                    onClick={() => selectMobilePillar(idx)}
+                    className="relative py-2.5 flex items-center justify-center cursor-pointer"
+                  >
+                    <ValuePillarIllustration
+                      pillarId={pillar.id}
+                      className={`w-10 h-10 sm:w-11 sm:h-11 transition-all duration-300 ease-out ${
+                        isActive
+                          ? "scale-115 opacity-100 drop-shadow-[0_4px_10px_rgba(2,132,199,0.2)]"
+                          : "scale-90 opacity-50 hover:opacity-80"
+                      }`}
+                    />
+                    {isActive && (
+                      <motion.span
+                        layoutId="whyMobileTabLine"
+                        transition={TAB_SPRING}
+                        className="absolute bottom-[-1px] inset-x-1.5 h-[2.5px] rounded-full bg-brand-azure"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Open Typographic Spotlight Stage (Zero Card Box — Swipeable Left/Right) */}
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={() => scheduleResume(3200)}
+              className="relative overflow-hidden pt-6 pb-5 min-h-[178px] flex flex-col justify-between"
+            >
+              {/* Subtle Translucent Watermark Illustration in Background */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`wm-${activePillar.id}`}
+                  aria-hidden="true"
+                  initial={{ opacity: 0, scale: 0.88, rotate: -6 }}
+                  animate={{ opacity: 0.14, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, rotate: 6 }}
+                  transition={{ duration: 0.34, ease: CORPORATE_EASE }}
+                  className="pointer-events-none select-none absolute -right-2 top-3"
                 >
-                  {VALUE_PILLARS.map((pillar) => (
-                    <article
-                      key={`${pillar.id}-${dupIdx}`}
-                      className="shrink-0 w-[82vw] max-w-[310px] rounded-2xl bg-white border border-slate-200/85 p-5 shadow-xs flex flex-col justify-between space-y-3"
-                    >
-                      <div className="space-y-2.5">
-                        <span className="inline-block text-[26px] font-extrabold leading-none tracking-[-0.04em] text-brand-azure font-[family-name:var(--font-heading)]">
-                          {pillar.number}
-                        </span>
-                        <h3 className="text-[17px] font-bold text-[#1E293B] leading-snug">
-                          {pillar.title[locale]}
-                        </h3>
-                        <p className="text-[13.5px] text-[#475569] leading-relaxed">
-                          {pillar.description[locale]}
-                        </p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ))}
+                  <ValuePillarIllustration
+                    pillarId={activePillar.id}
+                    className="w-28 h-28 sm:w-32 sm:h-32"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Active Pillar Editorial Copy with Left Accent Hairline */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activePillar.id}
+                  initial={{ opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -18 }}
+                  transition={{ duration: 0.32, ease: CORPORATE_EASE }}
+                  className="relative z-10 border-l-[3px] border-brand-azure pl-4 pr-2 space-y-2.5"
+                >
+                  <div className="flex items-center gap-3">
+                    <ValuePillarIllustration
+                      pillarId={activePillar.id}
+                      className="w-11 h-11 shrink-0"
+                    />
+                    <h3 className="text-[19px] sm:text-[21px] font-extrabold text-[#0F172A] leading-snug tracking-[-0.02em]">
+                      {activePillar.title[locale]}
+                    </h3>
+                  </div>
+                  <p className="text-[14px] sm:text-[15px] text-[#334155] leading-relaxed">
+                    {activePillar.description[locale]}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Hairline Auto-Advance Progress Indicator */}
+              <div className="relative z-10 mt-6 h-[2px] w-full bg-slate-300/50 rounded-full overflow-hidden">
+                {!mobilePaused && (
+                  <motion.div
+                    key={`bar-${mobileIdx}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{
+                      duration: PILLAR_AUTO_MS / 1000,
+                      ease: "linear",
+                    }}
+                    className="h-full w-full origin-left bg-brand-azure/80"
+                  />
+                )}
+              </div>
             </div>
           </div>
 
-          {/* Desktop (>= lg): Typographic Vertical Hairline Manifesto */}
+          {/* Desktop (>= lg): Illustrated Vertical Hairline Manifesto */}
           <div className="hidden lg:block lg:col-span-7 divide-y divide-slate-300/75 border-t border-b border-slate-300/75">
             {VALUE_PILLARS.map((pillar, idx) => {
               const isFocused = hoveredIdx === idx;
@@ -154,16 +304,17 @@ export function WhyChooseUs() {
                     className="absolute left-0 top-0 bottom-0 w-[3px] bg-brand-azure origin-top"
                   />
 
-                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
-                    <span
-                      className={`text-[30px] sm:text-[36px] font-extrabold leading-none tracking-[-0.04em] font-[family-name:var(--font-heading)] transition-colors duration-200 shrink-0 ${
-                        isFocused ? "text-brand-azure" : "text-brand-sky"
-                      }`}
-                    >
-                      {pillar.number}
-                    </span>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                    <div className="shrink-0">
+                      <ValuePillarIllustration
+                        pillarId={pillar.id}
+                        className={`w-14 h-14 sm:w-16 sm:h-16 transition-transform duration-300 ease-out ${
+                          isFocused ? "scale-110 -rotate-3" : "opacity-90"
+                        }`}
+                      />
+                    </div>
 
-                    <div className="space-y-2 flex-1">
+                    <div className="space-y-1.5 flex-1">
                       <h3
                         className={`text-[19px] sm:text-[21px] font-bold text-[#1E293B] transition-transform duration-200 ${
                           isFocused ? "translate-x-1" : ""
