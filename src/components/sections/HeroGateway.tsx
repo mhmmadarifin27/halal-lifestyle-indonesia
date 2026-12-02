@@ -93,26 +93,58 @@ export function HeroGateway() {
         </div>
       </div>
 
-      {/* Brand 2026 Urgency Strip with Subtle Contour Texture */}
+      {/* Slim Single-Row 2026 Regulatory Notice Strip */}
       <div className="bg-brand-azure bg-topo-blue text-white transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-5 flex flex-col md:flex-row items-center justify-between gap-3.5 md:gap-4 text-center md:text-left">
-          <div className="flex flex-col md:flex-row items-center gap-2.5 md:gap-3 max-w-md md:max-w-none">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/15 text-white shrink-0">
-              <AlertTriangle className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            </span>
-            <p className="text-sm sm:text-[15px] font-medium text-white leading-snug">
-              {locale === "id"
-                ? "Mulai 2026, seluruh produk yang beredar, diproduksi, diimpor, atau diperdagangkan di Indonesia WAJIB bersertifikat halal."
-                : "Starting 2026, all products distributed, manufactured, imported, or traded in Indonesia MUST hold official halal certification."}
-            </p>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Mobile (< sm): Ultra-clean single-line clickable notice */}
           <Link
             href="/regulasi"
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 text-xs font-semibold tracking-tight px-5 py-2.5 rounded-full border border-white/80 bg-white/10 text-white hover:bg-white hover:text-brand-sky-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-azure transition-all duration-200 active:scale-[0.985]"
+            className="sm:hidden group py-2.5 flex items-center justify-center gap-2 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
           >
-            <span>{locale === "id" ? "Pelajari Regulasi 2026" : "View 2026 Mandate"}</span>
-            <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-white" strokeWidth={2.2} aria-hidden="true" />
+            <span className="text-[12px] leading-none text-white truncate">
+              <strong className="font-bold">
+                {locale === "id" ? "Wajib Halal 2026" : "2026 Mandate"}
+              </strong>
+              <span className="mx-1.5 opacity-60" aria-hidden="true">·</span>
+              <span className="font-medium text-brand-tint-50">
+                {locale === "id"
+                  ? "Seluruh produk wajib bersertifikat"
+                  : "All products require certification"}
+              </span>
+            </span>
+            <ArrowRight
+              className="w-3.5 h-3.5 shrink-0 text-white transition-transform duration-200 group-hover:translate-x-0.5"
+              strokeWidth={2.2}
+              aria-hidden="true"
+            />
           </Link>
+
+          {/* Tablet & Desktop (>= sm): Full slim single-row strip */}
+          <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-3 text-center">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 bg-white/15 text-white shrink-0">
+              <AlertTriangle className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
+              <span>{locale === "id" ? "Wajib Halal 2026" : "2026 Mandate"}</span>
+            </span>
+
+            <p className="text-[13.5px] font-medium text-white leading-snug">
+              {locale === "id"
+                ? "Seluruh produk beredar, diproduksi, maupun impor di Indonesia wajib bersertifikat halal."
+                : "All products distributed, manufactured, or imported in Indonesia must be halal-certified."}
+            </p>
+
+            <Link
+              href="/regulasi"
+              className="group inline-flex items-center gap-1 text-[13px] font-bold text-white underline underline-offset-4 decoration-white/60 hover:decoration-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-azure rounded-xs shrink-0 transition-colors"
+            >
+              <span>{locale === "id" ? "Pelajari Regulasi" : "View Mandate"}</span>
+              <ArrowRight
+                className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </div>
       </div>
 
