@@ -17,8 +17,8 @@ interface MobilePairedSliderProps<T> {
 /**
  * Mobile 2-Card-Per-Slide Auto-Sliding Carousel ("2 kotak 2 kotak")
  * - GPU-accelerated translate3d track (100% immune to scrollLeft stalls)
- * - Auto-advances smoothly on a timer, pauses cleanly on finger touch, resumes after swipe
- * - Supports horizontal finger swipe left/right + clickable pill indicators & prev/next controls
+ * - Auto-advances smoothly only when visible in viewport via IntersectionObserver
+ * - Marks off-screen slides with `inert` + `aria-hidden` so focus never enters hidden links
  */
 export function MobilePairedSlider<T>({
   items,
@@ -41,7 +41,9 @@ export function MobilePairedSlider<T>({
   const totalSlides = slides.length;
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
+  const containerRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -64,9 +66,24 @@ export function MobilePairedSlider<T>({
     [clearResumeTimer]
   );
 
+  // Only advance when visible on screen to save mobile CPU during initial load
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(Boolean(entry?.isIntersecting)),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   // Automatic slide advancement
   useEffect(() => {
-    if (totalSlides <= 1 || isPaused) return;
+    if (totalSlides <= 1 || isPaused || !isVisible) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -79,7 +96,7 @@ export function MobilePairedSlider<T>({
     }, intervalMs);
 
     return () => clearInterval(timer);
-  }, [totalSlides, isPaused, intervalMs]);
+  }, [totalSlides, isPaused, isVisible, intervalMs]);
 
   useEffect(() => {
     return () => clearResumeTimer();
@@ -91,7 +108,6 @@ export function MobilePairedSlider<T>({
     touchStartX.current = touch.clientX;
     touchStartY.current = touch.clientY;
     setIsPaused(true);
-    // Safety auto-resume in case the OS cancels touch during vertical page scroll
     scheduleResume(3500);
   };
 
@@ -105,7 +121,6 @@ export function MobilePairedSlider<T>({
     if (startX !== null && startY !== null && touch) {
       const dx = touch.clientX - startX;
       const dy = touch.clientY - startY;
-      // Only trigger slide change on intentional horizontal swipe
       if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
         if (dx < 0) {
           setActiveSlide((prev) => (prev + 1) % totalSlides);
@@ -122,6 +137,7 @@ export function MobilePairedSlider<T>({
 
   return (
     <div
+      ref={containerRef}
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
@@ -140,19 +156,23 @@ export function MobilePairedSlider<T>({
           }}
           className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
         >
-          {slides.map((pair, slideIdx) => (
-            <div
-              key={slideIdx}
-              aria-hidden={slideIdx !== safeSlide}
-              className="w-full shrink-0 grid grid-cols-2 gap-2.5 px-0.5 items-stretch"
-            >
-              {pair.map(({ item, globalIndex }) => (
-                <div key={getKey(item)} className="h-full min-w-0">
-                  {renderCard(item, globalIndex)}
-                </div>
-              ))}
-            </div>
-          ))}
+          {slides.map((pair, slideIdx) => {
+            const isHidden = slideIdx !== safeSlide;
+            return (
+              <div
+                key={slideIdx}
+                aria-hidden={isHidden}
+                inert={isHidden}
+                className="w-full shrink-0 grid grid-cols-2 gap-2.5 px-0.5 items-stretch"
+              >
+                {pair.map(({ item, globalIndex }) => (
+                  <div key={getKey(item)} className="h-full min-w-0">
+                    {renderCard(item, globalIndex)}
+                  </div>
+                ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

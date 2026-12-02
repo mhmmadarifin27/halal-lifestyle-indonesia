@@ -190,11 +190,14 @@ export function ConversionSection() {
               </div>
 
               <div className="pt-3">
-                <a href={directWa} target="_blank" rel="noopener noreferrer">
-                  <Button variant="outline" pill size="md">
-                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-                    <span>WhatsApp: {COMPANY_CONTACT.whatsappDisplay}</span>
-                  </Button>
+                <a
+                  href={directWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-tight px-5 py-2.5 rounded-full border border-brand-azure/35 bg-white text-brand-sky-deep hover:border-brand-azure hover:text-brand-azure hover:bg-brand-sky-mist focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-azure focus-visible:ring-offset-2 transition-all duration-200 active:scale-[0.985]"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-[#15803D]" />
+                  <span>WhatsApp: {COMPANY_CONTACT.whatsappDisplay}</span>
                 </a>
               </div>
             </div>
@@ -229,7 +232,7 @@ export function ConversionSection() {
                           ? "Mengarahkan ke WhatsApp Konsultan!"
                           : "Forwarding to WhatsApp Advisor!"}
                       </h3>
-                      <p className="text-sm text-[#64748B] max-w-md mx-auto">
+                      <p className="text-sm text-[#475569] max-w-md mx-auto">
                         {locale === "id"
                           ? "Tab WhatsApp sudah dibuka otomatis dengan pesan Anda. Jika belum terbuka, klik tombol di bawah ini."
                           : "WhatsApp has been opened automatically with your message. If it did not open, click the button below."}
@@ -269,16 +272,19 @@ export function ConversionSection() {
                     )}
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-                      <a href={waLink} target="_blank" rel="noopener noreferrer">
-                        <Button variant="ocean" pill size="lg">
-                          <WhatsAppIcon className="w-5 h-5" />
-                          <span>
-                            {locale === "id"
-                              ? "Buka WhatsApp Konsultan"
-                              : "Open WhatsApp With Advisor"}
-                          </span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Button>
+                      <a
+                        href={waLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2.5 text-[15px] font-semibold tracking-tight px-6 py-3.5 rounded-full bg-brand-sky-deep text-white hover:bg-brand-azure active:bg-brand-sky-darker shadow-xs hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-azure focus-visible:ring-offset-2 transition-all duration-200 active:scale-[0.985]"
+                      >
+                        <WhatsAppIcon className="w-5 h-5" />
+                        <span>
+                          {locale === "id"
+                            ? "Buka WhatsApp Konsultan"
+                            : "Open WhatsApp With Advisor"}
+                        </span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </a>
                       <Button
                         type="button"

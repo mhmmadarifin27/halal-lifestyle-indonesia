@@ -6,17 +6,19 @@ interface BrandLogoProps {
   inverted?: boolean;
   transparentHero?: boolean;
   compact?: boolean;
+  eager?: boolean;
   className?: string;
 }
 
 /**
  * Pure typography "Halal Lifestyle Indonesia" paired with crisp HL monogram
- * Pure Logo Sky-Blue (#98D4E4 / #0284C7) + White identity (zero dark navy)
+ * Pure Logo Sky-Blue (#98D4E4 / #0370A9) + White identity (zero dark navy)
  */
 export function BrandLogo({
   inverted = false,
   transparentHero = false,
   compact = false,
+  eager = false,
   className,
 }: BrandLogoProps) {
   const isLightText = transparentHero || inverted;
@@ -29,8 +31,7 @@ export function BrandLogo({
             src="/images/brand/logo-white.png"
             alt="Logo HL"
             fill
-            unoptimized
-            priority
+            loading={eager ? "eager" : "lazy"}
             sizes="40px"
             className="object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.28)]"
           />
@@ -50,8 +51,7 @@ export function BrandLogo({
               src="/images/brand/logo-white.png"
               alt="Logo HL"
               fill
-              unoptimized
-              priority
+              loading={eager ? "eager" : "lazy"}
               sizes="28px"
               className="object-contain"
             />

@@ -51,7 +51,7 @@ export function FloatingContactTab() {
         transition={{ duration: 0.6, delay: 0.85, ease: CORPORATE_EASE }}
         whileHover={{ x: -3 }}
         aria-label={ariaLabel}
-        className="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden sm:flex items-center justify-center bg-brand-tab hover:bg-brand-azure text-white font-semibold text-xs tracking-wider py-5 px-2.5 rounded-l-xl shadow-lg transition-colors duration-200 cursor-pointer"
+        className="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden sm:flex items-center justify-center bg-brand-sky-deep hover:bg-brand-sky-darker text-white font-semibold text-xs tracking-wider py-5 px-2.5 rounded-l-xl shadow-lg transition-colors duration-200 cursor-pointer"
         style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
       >
         <span>{label}</span>
@@ -68,9 +68,9 @@ export function FloatingContactTab() {
         whileTap={{ scale: 0.93 }}
         aria-label={ariaLabel}
         style={{
-          background: "linear-gradient(135deg, #25D366 0%, #16A34A 100%)",
+          background: "linear-gradient(135deg, #15803D 0%, #166534 100%)",
         }}
-        className="fixed bottom-4 right-4 z-40 flex sm:hidden items-center h-12 rounded-full text-white shadow-[0_10px_26px_-4px_rgba(22,163,74,0.55)] ring-2 ring-white/95 cursor-pointer overflow-hidden px-3"
+        className="fixed bottom-4 right-4 z-40 flex sm:hidden items-center h-12 rounded-full text-white shadow-[0_10px_26px_-4px_rgba(21,128,61,0.55)] ring-2 ring-white/95 cursor-pointer overflow-hidden px-3"
       >
         <motion.span
           animate={{

@@ -31,7 +31,7 @@ export function ThemeToggle({
           aria-pressed={theme === "blue"}
           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
             theme === "blue"
-              ? "bg-[#0284C7] text-white shadow-2xs"
+              ? "bg-[#0370A9] text-white shadow-2xs"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
@@ -82,7 +82,7 @@ export function ThemeToggle({
       className={`w-9 h-9 rounded-full flex items-center justify-center text-white transition-all duration-200 active:scale-95 cursor-pointer ${
         isPurple
           ? "bg-[#7C3AED] hover:bg-[#5B21B6]"
-          : "bg-[#0284C7] hover:bg-[#0369A1]"
+          : "bg-[#0370A9] hover:bg-[#0369A1]"
       } ${
         transparentHero
           ? "ring-2 ring-white/40 shadow-[0_2px_10px_rgba(0,0,0,0.22)]"

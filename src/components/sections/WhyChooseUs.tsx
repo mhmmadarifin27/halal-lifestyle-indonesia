@@ -30,7 +30,9 @@ export function WhyChooseUs() {
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
   const [mobileIdx, setMobileIdx] = useState<number>(0);
   const [mobilePaused, setMobilePaused] = useState<boolean>(false);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,7 +69,21 @@ export function WhyChooseUs() {
   }, []);
 
   useEffect(() => {
-    if (mobilePaused) return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(Boolean(entry?.isIntersecting)),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (mobilePaused || !isVisible) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -80,7 +96,7 @@ export function WhyChooseUs() {
     }, PILLAR_AUTO_MS);
 
     return () => clearInterval(timer);
-  }, [mobilePaused]);
+  }, [mobilePaused, isVisible]);
 
   useEffect(() => {
     return () => {
@@ -129,7 +145,10 @@ export function WhyChooseUs() {
   };
 
   return (
-    <section className="bg-brand-sky-mist bg-topo-sky border-t border-slate-200/80 transition-colors duration-300">
+    <section
+      ref={sectionRef}
+      className="bg-brand-sky-mist bg-topo-sky border-t border-slate-200/80 transition-colors duration-300"
+    >
       {/* Main Sticky-Split Architectural Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
@@ -202,9 +221,11 @@ export function WhyChooseUs() {
                 return (
                   <button
                     key={pillar.id}
+                    id={`why-tab-${pillar.id}`}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    aria-controls="why-pillar-panel"
                     aria-label={pillar.title[locale]}
                     onClick={() => selectMobilePillar(idx)}
                     className="relative py-2.5 flex items-center justify-center cursor-pointer"
@@ -231,6 +252,9 @@ export function WhyChooseUs() {
 
             {/* Open Typographic Spotlight Stage (Zero Card Box — Swipeable Left/Right) */}
             <div
+              id="why-pillar-panel"
+              role="tabpanel"
+              aria-labelledby={`why-tab-${activePillar.id}`}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
               onTouchCancel={() => scheduleResume(3200)}

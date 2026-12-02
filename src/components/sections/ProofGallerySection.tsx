@@ -18,7 +18,10 @@ import { CORPORATE_EASE, VIEWPORT_CONFIG, fadeUpVariant } from "@/lib/motion";
  */
 export function ProofGallerySection() {
   const { locale } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const halfWidthRef = useRef(0);
+  const visibleRef = useRef(false);
   const pausedRef = useRef(false);
   const draggingRef = useRef(false);
   const dragMovedRef = useRef(false);
@@ -32,21 +35,30 @@ export function ProofGallerySection() {
   const activeLightbox =
     lightboxIdx !== null ? PROOF_GALLERY[lightboxIdx] ?? null : null;
 
-  // Smooth continuous auto-scroll to the left (pauses on hover, drag, touch, or lightbox open)
+  // Smooth continuous auto-scroll ONLY while visible in viewport (zero off-screen forced reflows)
   useEffect(() => {
+    const section = sectionRef.current;
     const el = trackRef.current;
-    if (!el) return;
+    if (!section || !el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
     let lastTime = performance.now();
 
+    const measure = () => {
+      halfWidthRef.current = el.scrollWidth / 2;
+    };
+
     const step = (now: number) => {
+      if (!visibleRef.current) {
+        rafId = 0;
+        return;
+      }
       const dt = Math.min(now - lastTime, 50);
       lastTime = now;
 
       if (!pausedRef.current && !draggingRef.current && lightboxIdx === null) {
-        const halfWidth = el.scrollWidth / 2;
+        const halfWidth = halfWidthRef.current;
         if (halfWidth > 0) {
           el.scrollLeft += dt * 0.045;
           if (el.scrollLeft >= halfWidth) {
@@ -57,8 +69,43 @@ export function ProofGallerySection() {
       rafId = requestAnimationFrame(step);
     };
 
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
+    const startLoop = () => {
+      if (!rafId) {
+        measure();
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = Boolean(entry?.isIntersecting);
+        if (visibleRef.current) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "120px" }
+    );
+    observer.observe(section);
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    resizeObserver?.observe(el);
+
+    return () => {
+      observer.disconnect();
+      resizeObserver?.disconnect();
+      stopLoop();
+    };
   }, [lightboxIdx]);
 
   // Keyboard support inside Lightbox
@@ -117,7 +164,7 @@ export function ProofGallerySection() {
   };
 
   return (
-    <section className="py-12 sm:py-16 lg:py-22 bg-white overflow-hidden">
+    <section ref={sectionRef} className="py-12 sm:py-16 lg:py-22 bg-white overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Clean Brand Sky-Cerulean Split Container matching reference structure */}
         <div className="rounded-none bg-topo-blue-gradient py-10 sm:py-16 lg:py-20 pl-5 sm:pl-10 lg:pl-14 pr-0 overflow-hidden shadow-[0_20px_50px_rgba(2,132,199,0.18)]">
@@ -130,7 +177,7 @@ export function ProofGallerySection() {
               viewport={VIEWPORT_CONFIG}
               className="lg:col-span-4 pr-5 sm:pr-10 lg:pr-4 space-y-4 sm:space-y-5 text-white"
             >
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-sky-soft">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-tint-50">
                 {locale === "id" ? "Portofolio & Dokumentasi" : "Portfolio & Proof"}
               </p>
 
@@ -140,7 +187,7 @@ export function ProofGallerySection() {
                   : "Certificate Handovers & Field Audits"}
               </h2>
 
-              <p className="text-sm sm:text-[15.5px] text-white/90 leading-relaxed">
+              <p className="text-sm sm:text-[15.5px] text-white/95 leading-relaxed">
                 {locale === "id"
                   ? "Dokumentasi nyata pendampingan sertifikasi halal BPJPH, inspeksi fasilitas, hingga penyerahan sertifikat resmi bersama berbagai pelaku usaha dan institusi."
                   : "Real documentation of BPJPH halal accompaniment, facility inspections, and official certificate handovers across enterprises and institutions."}
@@ -183,21 +230,31 @@ export function ProofGallerySection() {
               >
                 {loopedItems.map((item, idx) => {
                   const realIndex = idx % PROOF_GALLERY.length;
+                  const isDuplicate = idx >= PROOF_GALLERY.length;
                   return (
                     <article
                       key={`${item.id}-${idx}`}
+                      role={isDuplicate ? undefined : "button"}
+                      tabIndex={isDuplicate ? -1 : 0}
+                      aria-hidden={isDuplicate || undefined}
                       onClick={() => {
                         if (!dragMovedRef.current) {
                           setLightboxIdx(realIndex);
                         }
                       }}
-                      className="group shrink-0 w-[250px] sm:w-[305px] bg-white rounded-none overflow-hidden shadow-[0_12px_30px_rgba(3,105,161,0.22)] hover:-translate-y-1 transition-transform duration-200 flex flex-col cursor-pointer"
+                      onKeyDown={(e) => {
+                        if (!isDuplicate && (e.key === "Enter" || e.key === " ")) {
+                          e.preventDefault();
+                          setLightboxIdx(realIndex);
+                        }
+                      }}
+                      className="group shrink-0 w-[250px] sm:w-[305px] bg-white rounded-none overflow-hidden shadow-[0_12px_30px_rgba(3,105,161,0.22)] hover:-translate-y-1 transition-transform duration-200 flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       {/* Clean Pure Photo on Top — ZERO text covering the photo */}
                       <div className="relative w-full aspect-[4/3.1] bg-brand-sky-mist overflow-hidden">
                         <Image
                           src={item.src}
-                          alt={item.title[locale]}
+                          alt={isDuplicate ? "" : item.title[locale]}
                           fill
                           draggable={false}
                           sizes="305px"
@@ -216,7 +273,7 @@ export function ProofGallerySection() {
                         <h3 className="text-[16px] font-bold text-[#1E293B] mt-1.5 leading-snug line-clamp-2">
                           {item.title[locale]}
                         </h3>
-                        <p className="text-xs text-[#64748B] mt-2 leading-relaxed line-clamp-2">
+                        <p className="text-xs text-[#475569] mt-2 leading-relaxed line-clamp-2">
                           {item.caption[locale]}
                         </p>
                       </div>
@@ -313,13 +370,13 @@ export function ProofGallerySection() {
 
               <div className="p-5 sm:p-6 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#0284C7]">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-brand-azure">
                     {categoryLabel(activeLightbox.category)}
                   </span>
-                  <h4 className="text-base sm:text-lg font-bold text-[#1E293B] mt-0.5">
+                  <h3 className="text-base sm:text-lg font-bold text-[#1E293B] mt-0.5">
                     {activeLightbox.title[locale]}
-                  </h4>
-                  <p className="text-sm text-[#64748B] mt-0.5">
+                  </h3>
+                  <p className="text-sm text-[#475569] mt-0.5">
                     {activeLightbox.caption[locale]}
                   </p>
                 </div>

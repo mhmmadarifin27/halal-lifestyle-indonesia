@@ -26,12 +26,18 @@ interface ScopeLedgerItem {
  */
 export function AudienceScopeSection() {
   const { locale } = useLanguage();
+  const [hasStartedVideo, setHasStartedVideo] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [activeImporterStep, setActiveImporterStep] = useState<number>(0);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const togglePlay = () => {
+    if (!hasStartedVideo) {
+      setHasStartedVideo(true);
+      setIsPlaying(true);
+      return;
+    }
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
       videoRef.current.play().catch(() => {});
@@ -231,21 +237,34 @@ export function AudienceScopeSection() {
                   className="pointer-events-none absolute -inset-2 translate-x-2 translate-y-2 rounded-none opacity-18"
                 />
 
-                {/* Clean Full-Bleed Vertical Video Frame */}
+                {/* Clean Full-Bleed Vertical Video Frame (Optimized Image Facade until Play) */}
                 <div className="relative rounded-none overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_22px_48px_-12px_rgba(2,132,199,0.25)] ring-1 ring-slate-200">
-                  <video
-                    ref={videoRef}
-                    src="/videos/halal-lifestyle-full.mp4"
-                    poster="/videos/video-thumb-1.jpg"
-                    preload="none"
-                    playsInline
-                    muted={isMuted}
-                    controls={isPlaying}
-                    onPlay={() => setIsPlaying(true)}
-                    onPause={() => setIsPlaying(false)}
-                    onEnded={() => setIsPlaying(false)}
-                    className="w-full h-full object-cover"
-                  />
+                  {hasStartedVideo ? (
+                    <video
+                      ref={videoRef}
+                      src="/videos/halal-lifestyle-full.mp4"
+                      autoPlay
+                      playsInline
+                      muted={isMuted}
+                      controls={isPlaying}
+                      onPlay={() => setIsPlaying(true)}
+                      onPause={() => setIsPlaying(false)}
+                      onEnded={() => setIsPlaying(false)}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <Image
+                      src="/videos/video-thumb-1.jpg"
+                      alt={
+                        locale === "id"
+                          ? "Cuplikan video pendampingan lapangan PT Halal Lifestyle Indonesia"
+                          : "Preview of PT Halal Lifestyle Indonesia on-site advisory video"
+                      }
+                      fill
+                      sizes="(max-width: 640px) 308px, 345px"
+                      className="object-cover"
+                    />
+                  )}
 
                   {!isPlaying && (
                     <button
@@ -501,32 +520,29 @@ export function AudienceScopeSection() {
                 const isOpen = activeImporterStep === idx;
                 return (
                   <div key={item.label} className="relative pl-14 py-4 first:pt-1 last:pb-1">
-                    {/* Illustrated circular milestone node */}
-                    <button
-                      type="button"
-                      onClick={() => setActiveImporterStep(idx)}
-                      aria-expanded={isOpen}
-                      aria-label={item.label}
-                      className={`absolute left-0 ${
-                        idx === 0 ? "top-0.5" : "top-3.5"
-                      } w-11 h-11 rounded-full bg-white flex items-center justify-center transition-all duration-300 cursor-pointer ${
-                        isOpen
-                          ? "ring-2 ring-brand-azure shadow-md scale-105"
-                          : "ring-1 ring-slate-200/90 opacity-85 hover:opacity-100"
-                      }`}
-                    >
-                      <ImporterScopeIllustration
-                        scopeId={item.id ?? ""}
-                        className="w-9 h-9"
-                      />
-                    </button>
-
                     <button
                       type="button"
                       onClick={() => setActiveImporterStep(idx)}
                       aria-expanded={isOpen}
                       className="w-full text-left flex items-center justify-between gap-3 py-1.5 cursor-pointer"
                     >
+                      {/* Illustrated circular milestone node */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute left-0 ${
+                          idx === 0 ? "top-0.5" : "top-3.5"
+                        } w-11 h-11 rounded-full bg-white flex items-center justify-center transition-all duration-300 ${
+                          isOpen
+                            ? "ring-2 ring-brand-azure shadow-md scale-105"
+                            : "ring-1 ring-slate-200/90 opacity-85"
+                        }`}
+                      >
+                        <ImporterScopeIllustration
+                          scopeId={item.id ?? ""}
+                          className="w-9 h-9"
+                        />
+                      </span>
+
                       <h3
                         className={`text-[15.5px] font-bold leading-snug transition-colors ${
                           isOpen ? "text-brand-sky-deep" : "text-[#1E293B]"
@@ -535,6 +551,7 @@ export function AudienceScopeSection() {
                         {item.label}
                       </h3>
                       <ChevronDown
+                        aria-hidden="true"
                         className={`w-4 h-4 text-brand-azure shrink-0 transition-transform duration-250 ${
                           isOpen ? "rotate-180" : ""
                         }`}

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ChevronDown, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,18 +12,40 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
-import {
-  CurvedHamburgerButton,
-  CurvedMobileMenu,
-} from "@/components/ui/curved-menu";
-import { ConsultationActionDrawer } from "@/components/layout/NavbarModals";
+import { CurvedHamburgerButton } from "@/components/ui/CurvedHamburgerButton";
+
+const ConsultationActionDrawer = dynamic(
+  () =>
+    import("@/components/layout/NavbarModals").then(
+      (mod) => mod.ConsultationActionDrawer
+    ),
+  { ssr: false }
+);
+
+const CurvedMobileMenu = dynamic(
+  () =>
+    import("@/components/ui/curved-menu").then((mod) => mod.CurvedMobileMenu),
+  { ssr: false }
+);
 
 export function Navbar() {
   const { locale } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [hasLoadedDrawer, setHasLoadedDrawer] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hasLoadedMobile, setHasLoadedMobile] = useState(false);
+
+  const openConsultationDrawer = () => {
+    setHasLoadedDrawer(true);
+    setDrawerOpen(true);
+  };
+
+  const toggleMobileMenu = () => {
+    setHasLoadedMobile(true);
+    setMobileOpen((prev) => !prev);
+  };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -41,7 +64,10 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const openDrawer = () => setDrawerOpen(true);
+    const openDrawer = () => {
+      setHasLoadedDrawer(true);
+      setDrawerOpen(true);
+    };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveMenuId(null);
@@ -71,9 +97,9 @@ export function Navbar() {
           <Link
             href="/"
             onClick={() => setActiveMenuId(null)}
-            className="group shrink-0 focus:outline-none"
+            className="group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-azure rounded-lg"
           >
-            <BrandLogo transparentHero={!scrolled} compact={scrolled} />
+            <BrandLogo transparentHero={!scrolled} compact={scrolled} eager />
           </Link>
 
           <div className="flex items-center gap-1.5 sm:gap-3">
@@ -174,14 +200,14 @@ export function Navbar() {
             <Button
               pill
               size="sm"
-              variant={scrolled ? "primary" : "sky"}
+              variant={scrolled ? "primary" : "ocean"}
               onClick={() => {
                 setActiveMenuId(null);
-                setDrawerOpen(true);
+                openConsultationDrawer();
               }}
               className={`hidden sm:inline-flex px-5 py-2.5 text-[13px] ${
                 !scrolled
-                  ? "bg-brand-tab text-white hover:bg-brand-tab-hover shadow-md"
+                  ? "bg-brand-sky-deep text-white hover:bg-brand-sky-darker shadow-md ring-1 ring-white/25"
                   : ""
               }`}
             >
@@ -190,7 +216,7 @@ export function Navbar() {
 
             <CurvedHamburgerButton
               isOpen={mobileOpen}
-              onToggle={() => setMobileOpen((prev) => !prev)}
+              onToggle={toggleMobileMenu}
               darkBars={scrolled}
             />
           </div>
@@ -202,12 +228,16 @@ export function Navbar() {
         />
       </header>
 
-      <ConsultationActionDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-      <CurvedMobileMenu
-        open={mobileOpen}
-        onClose={() => setMobileOpen(false)}
-        onOpenConsult={() => setDrawerOpen(true)}
-      />
+      {hasLoadedDrawer && (
+        <ConsultationActionDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      )}
+      {hasLoadedMobile && (
+        <CurvedMobileMenu
+          open={mobileOpen}
+          onClose={() => setMobileOpen(false)}
+          onOpenConsult={openConsultationDrawer}
+        />
+      )}
     </>
   );
 }

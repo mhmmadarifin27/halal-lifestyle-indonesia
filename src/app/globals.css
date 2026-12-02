@@ -51,9 +51,9 @@ html[data-theme="blue"] {
   --reg-arch-back-end: #0369A1;
   --reg-arch-front-start: #2DD4BF;
   --reg-arch-front-end: #0EA5E9;
-  --reg-bubble-start: #22C1C3;
-  --reg-bubble-mid: #0EA5E9;
-  --reg-bubble-end: #0284C7;
+  --reg-bubble-start: #0E9AA7;
+  --reg-bubble-mid: #0284C7;
+  --reg-bubble-end: #0369A1;
   --reg-card-shadow: rgba(14, 116, 144, 0.11);
 }
 

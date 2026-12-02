@@ -256,8 +256,7 @@ export function RegulatoryTeaserSection() {
                   width={790}
                   height={1005}
                   loading="eager"
-                  fetchPriority="high"
-                  unoptimized
+                  quality={82}
                   sizes="(max-width: 640px) 360px, (max-width: 1024px) 420px, 520px"
                   className="w-[88%] sm:w-[86%] lg:w-full h-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)] select-none pointer-events-none"
                 />
