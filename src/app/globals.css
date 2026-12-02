@@ -175,6 +175,15 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
@@ -186,12 +195,20 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-scroll 20s linear infinite;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee-benefits-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-reverse 34s linear infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .animate-marquee:hover,
-  .animate-marquee-benefits:hover {
+  .animate-marquee-benefits:hover,
+  .animate-marquee-benefits-reverse:hover {
     animation-play-state: paused;
   }
 }
@@ -417,6 +434,7 @@ html[data-theme="purple"] .bg-topo-sky {
 
   .animate-marquee,
   .animate-marquee-benefits,
+  .animate-marquee-benefits-reverse,
   .animate-sheen,
   .reg-steam,
   .reg-bubbles,

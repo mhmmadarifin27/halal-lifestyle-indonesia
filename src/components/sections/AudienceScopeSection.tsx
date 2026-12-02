@@ -6,12 +6,14 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { CORPORATE_EASE } from "@/lib/motion";
+import { CORPORATE_EASE, VIEWPORT_CONFIG } from "@/lib/motion";
 import { MobilePairedSlider } from "@/components/ui/MobilePairedSlider";
 import { ImporterScopeIllustration } from "@/components/sections/ImporterScopeIcons";
 
 interface ScopeLedgerItem {
   id?: string;
+  image?: string;
+  imagePosition?: string;
   label: string;
   desc: string;
   href: string;
@@ -50,21 +52,33 @@ export function AudienceScopeSection() {
     locale === "id"
       ? [
           {
+            id: "sihalal",
+            image: "/images/documentation/gedung-bpjph.jpg",
+            imagePosition: "object-[center_35%]",
             label: "Pendampingan SIHALAL BPJPH",
             desc: "Pendaftaran akun, verifikasi legalitas & bahan baku, hingga sertifikat resmi terbit.",
             href: "/layanan/sihalal",
           },
           {
+            id: "sjph",
+            image: "/images/documentation/konsultasi-sjph.jpg",
+            imagePosition: "object-[center_55%]",
             label: "Penyusunan SJPH Terintegrasi",
             desc: "Manual SJPH, daftar bahan tersertifikasi, dan SOP produksi yang siap diaudit.",
             href: "/layanan/sjph-audit",
           },
           {
+            id: "pelatihan",
+            image: "/images/documentation/pendampingan-umkm.jpg",
+            imagePosition: "object-[center_35%]",
             label: "Pelatihan Halal Tim & Karyawan",
             desc: "Pembekalan penyelia halal serta staf produksi agar standar halal terjaga konsisten.",
             href: "/layanan/sjph-audit",
           },
           {
+            id: "audit",
+            image: "/images/documentation/audit-resto-kayu-manis.jpg",
+            imagePosition: "object-[center_55%]",
             label: "Audit Internal & Perpanjangan",
             desc: "Simulasi pemeriksaan lapangan LPH sekaligus pemeliharaan sertifikat berkala.",
             href: "/layanan/usaha-nasional",
@@ -72,21 +86,33 @@ export function AudienceScopeSection() {
         ]
       : [
           {
+            id: "sihalal",
+            image: "/images/documentation/gedung-bpjph.jpg",
+            imagePosition: "object-[center_35%]",
             label: "SIHALAL BPJPH Accompaniment",
             desc: "Account registration, legality & ingredient checks through official certificate issuance.",
             href: "/layanan/sihalal",
           },
           {
+            id: "sjph",
+            image: "/images/documentation/konsultasi-sjph.jpg",
+            imagePosition: "object-[center_55%]",
             label: "Integrated SJPH Design",
             desc: "SJPH Manual, verified ingredient matrices, and audit-ready production SOPs.",
             href: "/layanan/sjph-audit",
           },
           {
+            id: "pelatihan",
+            image: "/images/documentation/pendampingan-umkm.jpg",
+            imagePosition: "object-[center_35%]",
             label: "Team & Staff Halal Training",
             desc: "Halal supervisor and operational staff training for consistent compliance.",
             href: "/layanan/sjph-audit",
           },
           {
+            id: "audit",
+            image: "/images/documentation/audit-resto-kayu-manis.jpg",
+            imagePosition: "object-[center_55%]",
             label: "Internal Audit & Renewal",
             desc: "LPH pre-audit simulation and ongoing certificate renewal management.",
             href: "/layanan/usaha-nasional",
@@ -138,34 +164,75 @@ export function AudienceScopeSection() {
 
   return (
     <section className="bg-white">
-      {/* Block 1: Usaha Nasional — Mobile: Intro → Video → 2x2 Slider | Desktop: Ledger Left, Video Right */}
+      {/* Block 1: Usaha Nasional — Real-Photo Editorial Showcase + Clean Field Video */}
       <div
         id="pelaku-usaha-card"
-        className="py-12 sm:py-18 lg:py-24 scroll-mt-20 border-b border-slate-200/75"
+        className="relative overflow-hidden py-14 sm:py-20 lg:py-24 scroll-mt-20 border-b border-slate-200/75 bg-white"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-y-6 lg:gap-y-6 lg:gap-x-14 items-start">
-            {/* 1. Editorial Intro (Top on Mobile, Top-Left on Desktop) */}
-            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-azure">
-                {locale === "id" ? "Usaha Nasional" : "Domestic Business"}
-              </p>
-              <h2 className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#1E293B] leading-[1.12] tracking-[-0.025em]">
-                {locale === "id"
-                  ? "Untuk Pelaku Usaha Nasional."
-                  : "For Indonesian Businesses."}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-y-7 lg:gap-y-7 lg:gap-x-12 xl:gap-x-14 items-start">
+            {/* 1. Clean Editorial Headline & Intro */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.48, ease: CORPORATE_EASE }}
+              className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-3"
+            >
+              <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#0F172A] leading-[1.1] tracking-[-0.03em]">
+                {locale === "id" ? (
+                  <>
+                    Untuk Pelaku{" "}
+                    <span className="relative inline-block">
+                      <span className="relative z-10">Usaha Nasional.</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 right-0 bottom-1 h-2.5 bg-brand-sky/45 -z-0 rounded-sm"
+                      />
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    For Indonesian{" "}
+                    <span className="relative inline-block">
+                      <span className="relative z-10">Businesses.</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 right-0 bottom-1 h-2.5 bg-brand-sky/45 -z-0 rounded-sm"
+                      />
+                    </span>
+                  </>
+                )}
               </h2>
-              <p className="text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
+
+              <p className="text-[15px] sm:text-[15.5px] text-[#475569] leading-relaxed max-w-2xl">
                 {locale === "id"
                   ? "Pendampingan menyeluruh bagi UMKM, restoran, distributor, hingga perusahaan skala besar di seluruh Indonesia sampai Sertifikat Halal BPJPH terbit."
                   : "End-to-end guidance for MSMEs, restaurants, distributors, and major corporations nationwide until official BPJPH certification is granted."}
               </p>
-            </div>
+            </motion.div>
 
-            {/* 2. Continuous Field Video Player (Directly below intro on Mobile, Right Column on Desktop) */}
-            <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center flex flex-col items-center lg:items-end py-1 lg:py-0">
-              <div className="w-full max-w-[300px] sm:max-w-[330px]">
-                <div className="relative rounded-2xl overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_18px_44px_rgba(2,132,199,0.18)] ring-1 ring-slate-200">
+            {/* 2. Pure Clean Field Video Stage (Directly below intro on Mobile, Right Column on Desktop) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.56, ease: CORPORATE_EASE }}
+              className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center flex flex-col items-center lg:items-end py-1 lg:py-0"
+            >
+              <div className="relative w-full max-w-[308px] sm:max-w-[345px]">
+                {/* Subtle Architectural Offset Frame Behind Video */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "linear-gradient(145deg, var(--reg-arch-back-start) 0%, var(--reg-arch-front-start) 100%)",
+                  }}
+                  className="pointer-events-none absolute -inset-2 translate-x-2 translate-y-2 rounded-[24px] opacity-18"
+                />
+
+                {/* Clean Full-Bleed Vertical Video Frame */}
+                <div className="relative rounded-[22px] overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_22px_48px_-12px_rgba(2,132,199,0.25)] ring-1 ring-slate-200">
                   <video
                     ref={videoRef}
                     src="/videos/halal-lifestyle-full.mp4"
@@ -185,10 +252,13 @@ export function AudienceScopeSection() {
                       type="button"
                       onClick={togglePlay}
                       aria-label={locale === "id" ? "Putar video pendampingan" : "Play advisory video"}
-                      className="group absolute inset-0 bg-slate-950/20 hover:bg-slate-950/30 flex items-center justify-center cursor-pointer transition-colors"
+                      className="group absolute inset-0 bg-slate-950/15 hover:bg-slate-950/25 flex items-center justify-center cursor-pointer transition-colors"
                     >
-                      <span className="w-16 h-16 rounded-full bg-white text-brand-azure flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.3)] group-hover:scale-108 transition-transform duration-200">
-                        <Play className="w-6 h-6 fill-current ml-0.5" />
+                      <span className="relative flex items-center justify-center">
+                        <span className="absolute -inset-3 rounded-full bg-white/25 group-hover:scale-115 transition-transform duration-300" />
+                        <span className="relative w-16 h-16 rounded-full bg-white text-brand-azure flex items-center justify-center shadow-[0_14px_34px_rgba(0,0,0,0.32)] group-hover:scale-108 transition-transform duration-200">
+                          <Play className="w-6 h-6 fill-current ml-0.5" />
+                        </span>
                       </span>
                     </button>
                   )}
@@ -218,22 +288,16 @@ export function AudienceScopeSection() {
                     </div>
                   )}
                 </div>
-
-                <p className="mt-3 text-xs text-[#64748B] text-center leading-relaxed">
-                  {locale === "id"
-                    ? "Dokumentasi video pendampingan SJPH dan audit lapangan tim PT Halal Lifestyle Indonesia."
-                    : "On-site SJPH and LPH field audit video documentation by PT Halal Lifestyle Indonesia."}
-                </p>
               </div>
-            </div>
+            </motion.div>
 
-            {/* 3. Mobile 2x2 Auto-Slider + Desktop Hairline Ledger + Detail CTA */}
+            {/* 3. Authentic Real-Photography 4-Stage Editorial Grid (Zero Emojis!) */}
             <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-6">
-              {/* Mobile (< sm): 2 Kotak 2 Kotak Auto-Sliding Service Cards */}
+              {/* Mobile (< sm): 2 Kotak 2 Kotak Real-Photo Auto-Slider */}
               <MobilePairedSlider
                 items={domesticItems}
                 getKey={(item) => item.label}
-                intervalMs={4000}
+                intervalMs={4200}
                 ariaLabel={
                   locale === "id"
                     ? "Layanan Pelaku Usaha Nasional"
@@ -243,56 +307,118 @@ export function AudienceScopeSection() {
                 renderCard={(item, idx) => (
                   <Link
                     href={item.href}
-                    className="group h-full flex flex-col justify-between gap-2.5 rounded-2xl bg-brand-sky-mist/60 border border-slate-200/90 hover:border-brand-azure/45 p-3.5 shadow-2xs active:scale-[0.985] transition-all"
+                    className="group h-full flex flex-col rounded-2xl bg-white border border-slate-200/85 shadow-xs overflow-hidden active:scale-[0.985] transition-transform"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-1.5">
-                        <span className="inline-flex items-center justify-center text-[11px] font-extrabold tracking-wider text-brand-azure bg-white border border-brand-sky/60 px-2 py-0.5 rounded-md tabular-nums">
-                          0{idx + 1}
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-brand-azure shrink-0 opacity-75" />
+                    <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden shrink-0">
+                      {item.image && (
+                        <Image
+                          src={item.image}
+                          alt={item.label}
+                          fill
+                          sizes="180px"
+                          className={`object-cover ${item.imagePosition ?? "object-center"}`}
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
+                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-slate-950/65 backdrop-blur-xs text-[10px] font-extrabold text-white tabular-nums">
+                        0{idx + 1}
+                      </span>
+                    </div>
+
+                    <div className="p-3 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-[12.5px] font-extrabold text-[#0F172A] leading-[1.26]">
+                          {item.label}
+                        </h3>
+                        <p className="mt-1 text-[11px] text-[#475569] leading-[1.4] line-clamp-3">
+                          {item.desc}
+                        </p>
                       </div>
-                      <h3 className="mt-2.5 text-[13px] font-bold text-brand-sky-deep leading-[1.28]">
-                        {item.label}
-                      </h3>
-                      <p className="mt-1.5 text-[11.5px] text-[#475569] leading-[1.42]">
-                        {item.desc}
-                      </p>
                     </div>
                   </Link>
                 )}
               />
 
-              {/* Tablet & Desktop (>= sm): Editorial Hairline Ledger */}
-              <div className="hidden sm:block border-t border-slate-200/90 divide-y divide-slate-200/90">
-                {domesticItems.map((item) => (
-                  <Link
+              {/* Tablet & Desktop (>= sm): 2x2 Real-Photography Editorial Cards */}
+              <div className="hidden sm:grid sm:grid-cols-2 gap-4">
+                {domesticItems.map((item, idx) => (
+                  <motion.div
                     key={item.label}
-                    href={item.href}
-                    className="group py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline hover:bg-brand-sky-mist/70 transition-colors -mx-3 px-3 rounded-lg"
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT_CONFIG}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.06 * idx,
+                      ease: CORPORATE_EASE,
+                    }}
+                    whileHover={{
+                      y: -4,
+                      transition: { type: "spring", stiffness: 360, damping: 24 },
+                    }}
                   >
-                    <span className="sm:col-span-5 text-[14.5px] font-bold text-brand-sky-deep group-hover:text-brand-azure flex items-center gap-1.5">
-                      <span>{item.label}</span>
-                    </span>
-                    <span className="sm:col-span-7 text-[14px] text-[#475569] leading-relaxed flex items-center justify-between gap-3">
-                      <span>{item.desc}</span>
-                      <ArrowRight className="w-4 h-4 text-brand-azure shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                    </span>
-                  </Link>
+                    <Link
+                      href={item.href}
+                      className="group h-full flex flex-col rounded-2xl bg-white border border-slate-200/85 hover:border-brand-azure/45 shadow-2xs hover:shadow-[0_16px_34px_-10px_var(--reg-card-shadow)] transition-all duration-300 overflow-hidden"
+                    >
+                      {/* Authentic Field Documentation Photo Header */}
+                      <div className="relative aspect-[16/9] w-full bg-slate-100 overflow-hidden shrink-0">
+                        {item.image && (
+                          <Image
+                            src={item.image}
+                            alt={item.label}
+                            fill
+                            sizes="(max-width: 1024px) 50vw, 340px"
+                            className={`object-cover ${item.imagePosition ?? "object-center"} transition-transform duration-500 ease-out group-hover:scale-106`}
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/65 backdrop-blur-xs text-[11px] font-extrabold text-white tabular-nums tracking-wider">
+                          0{idx + 1}
+                        </span>
+                      </div>
+
+                      {/* Clean Editorial Copy */}
+                      <div className="p-4.5 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                          <h3 className="text-[15.5px] font-extrabold text-[#0F172A] group-hover:text-brand-sky-deep leading-snug transition-colors">
+                            {item.label}
+                          </h3>
+                          <p className="mt-1.5 text-[13px] text-[#475569] leading-relaxed">
+                            {item.desc}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center justify-between text-xs font-bold text-brand-azure group-hover:text-brand-sky-deep">
+                          <span>{locale === "id" ? "Selengkapnya" : "Learn more"}</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.div>
                 ))}
               </div>
 
-              <div className="pt-1">
+              {/* Clean Pill CTA */}
+              <div className="pt-1 flex justify-center sm:justify-start">
                 <Link
                   href="/layanan/usaha-nasional"
-                  className="group inline-flex items-center gap-2 text-sm font-bold text-brand-azure hover:text-brand-sky-deep transition-colors"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, var(--brand-grad-mid) 0%, var(--brand-grad-end) 100%)",
+                  }}
+                  className="group relative inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 rounded-full text-white text-sm font-bold tracking-tight shadow-[0_10px_24px_-6px_rgba(2,132,199,0.45)] hover:shadow-[0_14px_28px_-6px_rgba(2,132,199,0.58)] hover:-translate-y-0.5 active:scale-[0.985] transition-all duration-200 overflow-hidden"
                 >
-                  <span className="link-underline">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"
+                  />
+                  <span className="relative z-10">
                     {locale === "id"
                       ? "Lihat Detail Layanan Usaha Nasional"
                       : "Explore Domestic Business Services"}
                   </span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>

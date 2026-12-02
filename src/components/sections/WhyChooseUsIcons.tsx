@@ -444,3 +444,114 @@ export function ValuePillarIllustration({
       return <GlobalNationalReachIcon className={className} />;
   }
 }
+
+/**
+ * 4 Vibrant Mini Editorial Badges for the Kinetic Benefits Ticker
+ * 0: Export & Market Expansion | 1: Consumer Trust | 2: Global Competitiveness | 3: 2026 Compliance
+ */
+export function BenefitTickerIcon({
+  index,
+  className = "w-8 h-8",
+}: {
+  index: number;
+  className?: string;
+}) {
+  switch (index % 4) {
+    case 0:
+      // Export & National Market Growth (Globe + Rising Growth Arrow)
+      return (
+        <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+          <circle cx="19" cy="21" r="13" fill="#38BDF8" stroke="#FFFFFF" strokeWidth="1.8" />
+          <path
+            d="M11 17C14 14.5 18 15.5 18.5 18.5C19 21 16 23 16.5 26C17 28.5 14 30 11 28C8.5 25 8.5 19.5 11 17Z"
+            fill="#4ADE80"
+          />
+          <path
+            d="M23 13C27 14 30 17.5 30 22C27.5 23 25 21.5 24 19C23 16.5 21.5 14 23 13Z"
+            fill="#4ADE80"
+          />
+          <path
+            d="M22 14L33 6M33 6H26.5M33 6V12.5"
+            stroke="#FDE047"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 1:
+      // Consumer Trust (Emerald Shield + Heart/Check Glow)
+      return (
+        <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M20 5L33 9.8V19.2C33 26.8 27.5 32.8 20 35.2C12.5 32.8 7 26.8 7 19.2V9.8L20 5Z"
+            fill="#10B981"
+            stroke="#FFFFFF"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M14.5 19.8L18.4 23.7L26.2 15.6"
+            stroke="#FFFFFF"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="31.5" cy="9" r="3" fill="#FDE047" />
+        </svg>
+      );
+    case 2:
+      // Global Competitiveness (Gleaming Golden Trophy Star)
+      return (
+        <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M11 11H29V19C29 24 25 28 20 28C15 28 11 24 11 19V11Z"
+            fill="#FACC15"
+            stroke="#FFFFFF"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M11 13.5C7 13.5 6 18 8.5 20.5C9.5 21.5 11 21.8 12 21.8"
+            stroke="#FDE68A"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M29 13.5C33 13.5 34 18 31.5 20.5C30.5 21.5 29 21.8 28 21.8"
+            stroke="#FDE68A"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path d="M17.5 28H22.5V33H17.5V28Z" fill="#F59E0B" />
+          <rect x="13" y="32" width="14" height="3.5" rx="1.5" fill="#FFFFFF" />
+          <path
+            d="M20 14.2L21.3 17L24.4 17.4L22.1 19.4L22.7 22.4L20 20.8L17.3 22.4L17.9 19.4L15.6 17.4L18.7 17L20 14.2Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      );
+    case 3:
+    default:
+      // 2026 Regulatory Compliance (Official Starburst Seal)
+      return (
+        <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M20 4L24.2 7.5L29.6 7.4L31.4 12.6L36 15.6L34.5 20.8L36 26L31.4 29L29.6 34.2L24.2 34.1L20 37.6L15.8 34.1L10.4 34.2L8.6 29L4 26L5.5 20.8L4 15.6L8.6 12.6L10.4 7.4L15.8 7.5L20 4Z"
+            fill="#38BDF8"
+            stroke="#FFFFFF"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <circle cx="20" cy="20.8" r="9.5" fill="#0369A1" />
+          <path
+            d="M15.6 20.8L18.6 23.8L24.8 17.6"
+            stroke="#FDE047"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+  }
+}

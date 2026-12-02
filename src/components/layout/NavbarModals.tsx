@@ -23,6 +23,7 @@ import { CORPORATE_EASE, TAB_SPRING } from "@/lib/motion";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { LanguageToggle } from "@/components/ui/LanguageToggle";
 
 interface SearchModalProps {
   open: boolean;
@@ -329,7 +330,7 @@ interface MobileDrawerProps {
 }
 
 export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerProps) {
-  const { locale, setLocale } = useLanguage();
+  const { locale } = useLanguage();
   const [expandedId, setExpandedId] = useState<string | null>("layanan");
   const items = NAV_ITEMS[locale];
 
@@ -432,26 +433,7 @@ export function MobileNavDrawer({ open, onClose, onOpenConsult }: MobileDrawerPr
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                   {locale === "id" ? "Bahasa" : "Language"}
                 </span>
-                <div className="inline-flex rounded-full border border-slate-200 p-0.5 bg-slate-50">
-                  <button
-                    type="button"
-                    onClick={() => setLocale("id")}
-                    className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                      locale === "id" ? "bg-brand-azure text-white" : "text-slate-600"
-                    }`}
-                  >
-                    ID
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLocale("en")}
-                    className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                      locale === "en" ? "bg-brand-azure text-white" : "text-slate-600"
-                    }`}
-                  >
-                    EN
-                  </button>
-                </div>
+                <LanguageToggle fullLabel />
               </div>
             </div>
 

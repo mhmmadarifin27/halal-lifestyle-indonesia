@@ -3,20 +3,22 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ChevronDown, Menu, ArrowRight, Globe } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { NAV_ITEMS } from "@/data/siteConfig";
 import { CORPORATE_EASE } from "@/lib/motion";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import {
-  ConsultationActionDrawer,
-  MobileNavDrawer,
-} from "@/components/layout/NavbarModals";
+  CurvedHamburgerButton,
+  CurvedMobileMenu,
+} from "@/components/ui/curved-menu";
+import { ConsultationActionDrawer } from "@/components/layout/NavbarModals";
 
 export function Navbar() {
-  const { locale, setLocale } = useLanguage();
+  const { locale } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -163,54 +165,11 @@ export function Navbar() {
               })}
             </nav>
 
-            <ThemeToggle transparentHero={!scrolled} />
-
-            <div
-              role="group"
-              aria-label="Language switcher"
-              className={`hidden sm:inline-flex items-center rounded-full border p-0.5 text-xs font-bold transition-colors ${
-                scrolled
-                  ? "border-slate-200 bg-slate-50"
-                  : "border-white/30 bg-black/20 backdrop-blur-xs"
-              }`}
-            >
-              <Globe
-                className={`w-3.5 h-3.5 ml-2 mr-1 ${
-                  scrolled ? "text-brand-azure" : "text-brand-sky"
-                }`}
-                strokeWidth={1.75}
-              />
-              <button
-                type="button"
-                onClick={() => setLocale("id")}
-                className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
-                  locale === "id"
-                    ? scrolled
-                      ? "bg-brand-azure text-white"
-                      : "bg-white text-[#1E293B]"
-                    : scrolled
-                    ? "text-[#64748B] hover:text-[#0F172A]"
-                    : "text-white/85 hover:text-white"
-                }`}
-              >
-                ID
-              </button>
-              <button
-                type="button"
-                onClick={() => setLocale("en")}
-                className={`px-2 py-1 rounded-full transition-colors cursor-pointer ${
-                  locale === "en"
-                    ? scrolled
-                      ? "bg-brand-azure text-white"
-                      : "bg-white text-[#1E293B]"
-                    : scrolled
-                    ? "text-[#64748B] hover:text-[#0F172A]"
-                    : "text-white/85 hover:text-white"
-                }`}
-              >
-                EN
-              </button>
+            <div className="hidden lg:inline-flex">
+              <ThemeToggle transparentHero={!scrolled} />
             </div>
+
+            <LanguageToggle transparentHero={!scrolled} />
 
             <Button
               pill
@@ -229,18 +188,11 @@ export function Navbar() {
               <span>{locale === "id" ? "Konsultasi Gratis" : "Free Consultation"}</span>
             </Button>
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
-              className={`lg:hidden p-2 rounded-lg transition-colors cursor-pointer ${
-                scrolled
-                  ? "text-[#1E293B] hover:bg-brand-sky-mist"
-                  : "text-white hover:bg-white/15 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]"
-              }`}
-            >
-              <Menu className="w-6 h-6" strokeWidth={2} />
-            </button>
+            <CurvedHamburgerButton
+              isOpen={mobileOpen}
+              onToggle={() => setMobileOpen((prev) => !prev)}
+              darkBars={scrolled}
+            />
           </div>
         </div>
 
@@ -251,7 +203,7 @@ export function Navbar() {
       </header>
 
       <ConsultationActionDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-      <MobileNavDrawer
+      <CurvedMobileMenu
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
         onOpenConsult={() => setDrawerOpen(true)}

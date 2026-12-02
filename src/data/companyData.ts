@@ -167,6 +167,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
 ];
 
+export interface TrustedClientLogo {
+  id: string;
+  client: string;
+  logo: string;
+}
+
 export interface ClientTestimonial {
   id: string;
   client: string;
@@ -245,6 +251,19 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
       id: "Tim Halal Lifestyle Indonesia mendampingi proses Sertifikasi Halal kami dengan sangat baik hingga Sertifikat Halal BPJPH diterbitkan. Arahan yang jelas dan edukatif memudahkan penerapan standar halal dalam operasional dapur sehari-hari.",
       en: "Excellent guidance through official BPJPH Halal certification. Clear, educational instructions made daily halal kitchen compliance straightforward to sustain.",
     },
+  },
+];
+
+/**
+ * Trusted Client Logos displayed in the Hero "Dipercaya oleh" marquee.
+ * Includes all testimonial clients plus additional verified institutional/hospital clients.
+ */
+export const TRUSTED_CLIENT_LOGOS: TrustedClientLogo[] = [
+  ...CLIENT_TESTIMONIALS.map(({ id, client, logo }) => ({ id, client, logo })),
+  {
+    id: "rsia-prima-qonita",
+    client: "RSIA Prima Qonita",
+    logo: "/images/clients/rsia-prima-qonita.png",
   },
 ];
 

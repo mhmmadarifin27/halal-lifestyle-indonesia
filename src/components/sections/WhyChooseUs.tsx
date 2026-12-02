@@ -13,7 +13,10 @@ import {
   VIEWPORT_CONFIG,
   fadeUpVariant,
 } from "@/lib/motion";
-import { ValuePillarIllustration } from "@/components/sections/WhyChooseUsIcons";
+import {
+  BenefitTickerIcon,
+  ValuePillarIllustration,
+} from "@/components/sections/WhyChooseUsIcons";
 
 const PILLAR_AUTO_MS = 4500;
 
@@ -33,6 +36,24 @@ export function WhyChooseUs() {
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const benefits = GLOBAL_BENEFITS[locale];
+  const echoTags =
+    locale === "id"
+      ? [
+          "PASAR NASIONAL & EKSPOR",
+          "KEPERCAYAAN KONSUMEN",
+          "DAYA SAING GLOBAL",
+          "REGULASI WAJIB HALAL 2026",
+          "STANDAR RESMI BPJPH",
+          "AMAN · HALAL · GLOBAL",
+        ]
+      : [
+          "DOMESTIC & EXPORT GROWTH",
+          "CONSUMER TRUST",
+          "GLOBAL COMPETITIVENESS",
+          "2026 MANDATORY HALAL",
+          "OFFICIAL BPJPH STANDARDS",
+          "SAFE · HALAL · GLOBAL",
+        ];
   const activePillar = VALUE_PILLARS[mobileIdx];
 
   const scheduleResume = useCallback((delay = 4200) => {
@@ -349,81 +370,101 @@ export function WhyChooseUs() {
         </div>
       </div>
 
-      {/* 4-Impact Strip: GPU-Accelerated Seamless Marquee on Mobile, 4-Column Grid on Desktop */}
-      <div className="bg-brand-azure bg-topo-blue text-white border-t border-white/15 transition-colors duration-300">
-        {/* Mobile (< lg): Seamless Continuous GPU-Accelerated Benefits Marquee */}
-        <div className="lg:hidden relative overflow-hidden py-5">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-8 z-10 bg-gradient-to-r from-brand-azure to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-8 z-10 bg-gradient-to-l from-brand-azure to-transparent"
-          />
+      {/* Dual-Track Kinetic Editorial Ticker (Zero Boxes — Mobile & Desktop) */}
+      <div className="relative bg-topo-blue-gradient text-white border-t border-white/15 overflow-hidden py-7 sm:py-9 lg:py-10 transition-colors duration-300">
+        {/* Top & Bottom Luminous Hairline Accents */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        />
+
+        {/* Ambient Soft Center Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[160px] rounded-full bg-white/10 blur-3xl"
+        />
+
+        {/* Smooth Left & Right Edge Vignettes */}
+        <div
+          aria-hidden="true"
+          style={{
+            background:
+              "linear-gradient(to right, var(--brand-grad-start) 0%, transparent 100%)",
+          }}
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 lg:w-32 z-10"
+        />
+        <div
+          aria-hidden="true"
+          style={{
+            background:
+              "linear-gradient(to left, var(--brand-grad-end) 0%, transparent 100%)",
+          }}
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 lg:w-32 z-10"
+        />
+
+        <div className="relative z-0 space-y-3.5 sm:space-y-4">
+          {/* Row 1: Primary Bold Editorial Typography + Bespoke Colorful Icons (Gliding Left) */}
           <div className="animate-marquee-benefits">
             {[0, 1].map((dupIdx) => (
               <div
-                key={dupIdx}
+                key={`primary-${dupIdx}`}
                 aria-hidden={dupIdx === 1 || undefined}
-                className="flex shrink-0 gap-3 pr-3"
+                className="flex shrink-0 items-center"
               >
-                {benefits.map((benefit) => (
+                {benefits.map((benefit, idx) => (
                   <div
                     key={`${benefit}-${dupIdx}`}
-                    className="shrink-0 w-[245px] sm:w-[265px] bg-white/10 border border-white/15 rounded-xl px-4 py-3.5 flex items-center gap-3"
+                    className="flex items-center shrink-0"
                   >
-                    <span className="w-7 h-7 rounded-full border border-brand-sky/55 flex items-center justify-center shrink-0">
-                      <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5">
-                        <path
-                          d="M5 13l4 4L19 7"
-                          style={{ stroke: "var(--brand-sky)" }}
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                    <div className="flex items-center gap-3 sm:gap-3.5 px-4 sm:px-6">
+                      <span className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/12 ring-1 ring-white/25 backdrop-blur-xs shrink-0 shadow-[0_4px_14px_rgba(0,0,0,0.12)]">
+                        <BenefitTickerIcon
+                          index={idx}
+                          className="w-6 h-6 sm:w-7 sm:h-7"
                         />
-                      </svg>
-                    </span>
-                    <span className="text-[13.5px] font-semibold text-white leading-snug">
-                      {benefit}
-                    </span>
+                      </span>
+                      <span className="font-[family-name:var(--font-heading)] text-[18px] sm:text-[23px] lg:text-[26px] font-extrabold tracking-[-0.02em] text-white whitespace-nowrap drop-shadow-[0_2px_10px_rgba(3,105,161,0.3)]">
+                        {benefit}
+                      </span>
+                    </div>
+
+                    {/* Twinkling Brand Sparkle Separator */}
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      className="w-4 h-4 sm:w-5 sm:h-5 text-brand-sky/90 mx-1 sm:mx-2 shrink-0"
+                    >
+                      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                    </svg>
                   </div>
                 ))}
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Desktop (>= lg): 4-Column Architectural Grid */}
-        <div className="hidden lg:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 divide-x divide-white/15">
-            {benefits.map((benefit, idx) => (
+          {/* Row 2: Counter-Flowing Translucent Editorial Keyword Echo (Gliding Right) */}
+          <div aria-hidden="true" className="animate-marquee-benefits-reverse">
+            {[0, 1].map((dupIdx) => (
               <div
-                key={benefit}
-                className="py-7 px-6 first:pl-0 last:pr-0 flex items-center gap-3"
+                key={`echo-${dupIdx}`}
+                className="flex shrink-0 items-center"
               >
-                <span className="w-7 h-7 rounded-full border border-brand-sky/55 flex items-center justify-center shrink-0">
-                  <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5">
-                    <motion.path
-                      d="M5 13l4 4L19 7"
-                      style={{ stroke: "var(--brand-sky)" }}
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      whileInView={{ pathLength: 1, opacity: 1 }}
-                      viewport={VIEWPORT_CONFIG}
-                      transition={{
-                        duration: 0.45,
-                        delay: 0.08 * idx,
-                        ease: CORPORATE_EASE,
-                      }}
-                    />
-                  </svg>
-                </span>
-                <span className="text-sm font-semibold text-white leading-snug">
-                  {benefit}
-                </span>
+                {echoTags.map((tag) => (
+                  <div
+                    key={`${tag}-${dupIdx}`}
+                    className="flex items-center shrink-0"
+                  >
+                    <span className="px-4 sm:px-5 text-[10.5px] sm:text-[12px] font-bold uppercase tracking-[0.26em] text-white/60 whitespace-nowrap">
+                      {tag}
+                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-sky/75 shrink-0" />
+                  </div>
+                ))}
               </div>
             ))}
           </div>

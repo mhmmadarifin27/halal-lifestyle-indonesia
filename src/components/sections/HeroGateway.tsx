@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, AlertTriangle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { CLIENT_TESTIMONIALS } from "@/data/companyData";
+import { TRUSTED_CLIENT_LOGOS } from "@/data/companyData";
 import { Button } from "@/components/ui/button";
 import { HeroBlueWaves, HeroMobileWaves } from "@/components/sections/HeroBlueWaves";
 
@@ -20,7 +20,7 @@ export function HeroGateway() {
   });
   const bgY = useTransform(scrollYProgress, [0, 1], [0, 56]);
 
-  const marqueeHalf = [...CLIENT_TESTIMONIALS, ...CLIENT_TESTIMONIALS];
+  const marqueeHalf = [...TRUSTED_CLIENT_LOGOS, ...TRUSTED_CLIENT_LOGOS];
   const marqueeClients = [...marqueeHalf, ...marqueeHalf];
 
   const headlineLines =
