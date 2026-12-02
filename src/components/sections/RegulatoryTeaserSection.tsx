@@ -301,23 +301,8 @@ export function RegulatoryTeaserSection() {
 
           {/* RIGHT COLUMN: Editorial Masthead + 2x3 Illustrated Card Grid + CTA Bar */}
           <div className="lg:col-span-7 xl:col-span-7 lg:pb-14 xl:pb-18">
-            {/* Eyebrow & Crisp Multi-Line Headline */}
-            <div className="space-y-2.5 text-center lg:text-left">
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.45, ease: CORPORATE_EASE }}
-                className="hidden lg:inline-flex items-center gap-2 text-[11.5px] sm:text-[13px] font-extrabold uppercase tracking-[0.2em] text-brand-azure"
-              >
-                <span className="w-2 h-2 rounded-full bg-brand-azure animate-pulse" />
-                <span>
-                  {locale === "id"
-                    ? "Kewajiban Regulasi Nasional 2026"
-                    : "2026 National Halal Mandate"}
-                </span>
-              </motion.p>
-
+            {/* Crisp Multi-Line Headline */}
+            <div className="text-center lg:text-left">
               <h2 className="text-[28px] sm:text-[36px] lg:text-[40px] xl:text-[46px] font-extrabold text-[#0F172A] leading-[1.09] tracking-[-0.03em]">
                 <span className="block overflow-hidden pb-0.5">
                   <motion.span

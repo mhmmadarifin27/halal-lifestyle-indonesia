@@ -1,19 +1,34 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { buildWhatsAppUrl } from "@/data/siteConfig";
 import { CORPORATE_EASE } from "@/lib/motion";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 /**
  * Floating "Hubungi Kami" direct WhatsApp button.
  * - Desktop & Tablet (>= sm): vertical side tab pinned cleanly to the right edge.
- * - Mobile (< sm): compact thumb-friendly floating pill pinned at bottom-right so it stays always accessible without covering card text.
+ * - Mobile (< sm): official WhatsApp green floating pill that smoothly expands ("Hubungi Kami")
+ *   and collapses (compact circular WA logo) in a clean automatic rhythm.
  */
 export function FloatingContactTab() {
   const { locale } = useLanguage();
+  const [expanded, setExpanded] = useState(true);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Rhythmically alternate between expanded ("Hubungi Kami") and compact circular WA icon
+    const timer = setInterval(() => {
+      setExpanded((prev) => !prev);
+    }, 3400);
+
+    return () => clearInterval(timer);
+  }, []);
+
   const waHref = buildWhatsAppUrl(
     locale === "id"
       ? "Halo PT Halal Lifestyle Indonesia, saya ingin konsultasi sertifikasi halal BPJPH."
@@ -42,28 +57,45 @@ export function FloatingContactTab() {
         <span>{label}</span>
       </motion.a>
 
-      {/* Mobile (< sm): Thumb-Friendly Floating Pill Button (Bottom-Right) */}
+      {/* Mobile (< sm): Auto Expand/Collapse Official WhatsApp Floating Button */}
       <motion.a
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
-        initial={{ y: 40, opacity: 0, scale: 0.92 }}
+        initial={{ y: 40, opacity: 0, scale: 0.9 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.6, ease: CORPORATE_EASE }}
-        whileTap={{ scale: 0.95 }}
+        transition={{ duration: 0.5, delay: 0.5, ease: CORPORATE_EASE }}
+        whileTap={{ scale: 0.93 }}
         aria-label={ariaLabel}
         style={{
-          background:
-            "linear-gradient(135deg, var(--brand-grad-mid) 0%, var(--brand-grad-end) 100%)",
+          background: "linear-gradient(135deg, #25D366 0%, #16A34A 100%)",
         }}
-        className="fixed bottom-4 right-4 z-40 flex sm:hidden items-center gap-2 px-4 py-2.5 rounded-full text-white text-xs font-bold tracking-tight shadow-[0_10px_24px_-4px_rgba(2,132,199,0.5)] ring-2 ring-white/85 active:scale-95 transition-transform cursor-pointer"
+        className="fixed bottom-4 right-4 z-40 flex sm:hidden items-center h-12 rounded-full text-white shadow-[0_10px_26px_-4px_rgba(22,163,74,0.55)] ring-2 ring-white/95 cursor-pointer overflow-hidden px-3"
       >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
-        </span>
-        <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2.2} />
-        <span>{label}</span>
+        <motion.span
+          animate={{
+            rotate: expanded ? [0, -12, 10, 0] : 0,
+            scale: expanded ? 1 : 1.08,
+          }}
+          transition={{ duration: 0.45, ease: CORPORATE_EASE }}
+          className="inline-flex items-center justify-center shrink-0"
+        >
+          <WhatsAppIcon className="w-6 h-6 shrink-0" />
+        </motion.span>
+
+        <motion.span
+          initial={false}
+          animate={{
+            width: expanded ? "auto" : 0,
+            opacity: expanded ? 1 : 0,
+            marginLeft: expanded ? 8 : 0,
+            marginRight: expanded ? 4 : 0,
+          }}
+          transition={{ duration: 0.48, ease: CORPORATE_EASE }}
+          className="overflow-hidden whitespace-nowrap text-xs font-bold tracking-tight inline-block"
+        >
+          {label}
+        </motion.span>
       </motion.a>
     </>
   );

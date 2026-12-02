@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { ArrowRight, ChevronDown, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   COMPANY_CONTACT,
@@ -16,6 +16,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 const CURVE_EASE = [0.76, 0, 0.24, 1] as const;
 
@@ -429,7 +430,7 @@ export function CurvedMobileMenu({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-brand-azure transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-brand-azure" />
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                   <span>WhatsApp</span>
                 </a>
                 <a

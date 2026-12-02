@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import {
   PhoneCall,
   Loader2,
-  MessageCircle,
   ShieldCheck,
   ArrowRight,
   Clock,
@@ -24,6 +23,7 @@ import {
 import { CORPORATE_EASE, VIEWPORT_CONFIG, fadeUpVariant } from "@/lib/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
@@ -192,7 +192,7 @@ export function ConversionSection() {
               <div className="pt-3">
                 <a href={directWa} target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" pill size="md">
-                    <MessageCircle className="w-4 h-4 text-brand-azure" />
+                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                     <span>WhatsApp: {COMPANY_CONTACT.whatsappDisplay}</span>
                   </Button>
                 </a>
@@ -271,7 +271,7 @@ export function ConversionSection() {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
                       <a href={waLink} target="_blank" rel="noopener noreferrer">
                         <Button variant="ocean" pill size="lg">
-                          <MessageCircle className="w-5 h-5" />
+                          <WhatsAppIcon className="w-5 h-5" />
                           <span>
                             {locale === "id"
                               ? "Buka WhatsApp Konsultan"
