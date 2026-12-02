@@ -101,7 +101,7 @@ export function HeroGateway() {
             href="/regulasi"
             className="sm:hidden group py-2.5 flex items-center justify-center gap-2 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
           >
-            <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-white" strokeWidth={2.2} aria-hidden="true" />
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-[#FDE047]" strokeWidth={2.2} aria-hidden="true" />
             <span className="text-[12px] leading-none text-white truncate">
               <strong className="font-bold">
                 {locale === "id" ? "Wajib Halal 2026" : "2026 Mandate"}
@@ -123,7 +123,7 @@ export function HeroGateway() {
           {/* Tablet & Desktop (>= sm): Full slim single-row strip */}
           <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-3 text-center">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 bg-white/15 text-white shrink-0">
-              <AlertTriangle className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
+              <AlertTriangle className="w-3.5 h-3.5 text-[#FDE047]" strokeWidth={2.2} aria-hidden="true" />
               <span>{locale === "id" ? "Wajib Halal 2026" : "2026 Mandate"}</span>
             </span>
 
