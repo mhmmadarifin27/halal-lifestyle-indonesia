@@ -8,8 +8,10 @@ import { ArrowRight, ChevronDown, Play, Pause, Volume2, VolumeX } from "lucide-r
 import { useLanguage } from "@/context/LanguageContext";
 import { CORPORATE_EASE } from "@/lib/motion";
 import { MobilePairedSlider } from "@/components/ui/MobilePairedSlider";
+import { ImporterScopeIllustration } from "@/components/sections/ImporterScopeIcons";
 
 interface ScopeLedgerItem {
+  id?: string;
   label: string;
   desc: string;
   href: string;
@@ -95,16 +97,19 @@ export function AudienceScopeSection() {
     locale === "id"
       ? [
           {
+            id: "review-bahan-fasilitas",
             label: "Review Bahan Baku & Fasilitas",
             desc: "Evaluasi komposisi, dokumen pemasok luar negeri, dan standar fasilitas pabrik asal.",
             href: "/layanan/importir-global",
           },
           {
+            id: "supply-chain-risiko",
             label: "Analisis Risiko & Supply Chain",
             desc: "Pemetaan titik kritis rantai pasok, penyimpanan gudang importir, hingga distribusi.",
             href: "/layanan/importir-global",
           },
           {
+            id: "kategori-impor-2026",
             label: "Kategori Produk Impor Wajib 2026",
             desc: "Pemetaan kewajiban sertifikasi & registrasi sertifikat halal luar negeri di BPJPH.",
             href: "/regulasi",
@@ -112,16 +117,19 @@ export function AudienceScopeSection() {
         ]
       : [
           {
+            id: "review-bahan-fasilitas",
             label: "Material & Facility Review",
             desc: "Screening of ingredients, overseas supplier certificates, and origin plant standards.",
             href: "/layanan/importir-global",
           },
           {
+            id: "supply-chain-risiko",
             label: "Supply Chain Risk Analysis",
             desc: "Mapping critical control points across cross-border shipping, storage, and logistics.",
             href: "/layanan/importir-global",
           },
           {
+            id: "kategori-impor-2026",
             label: "2026 Mandatory Import Scope",
             desc: "Mapping mandatory product categories and overseas halal certificate registration.",
             href: "/regulasi",
@@ -354,40 +362,44 @@ export function AudienceScopeSection() {
             </div>
           </div>
 
-          {/* Mobile (< md): Non-Boxy Interactive Vertical Timeline Stepper */}
+          {/* Mobile (< md): Non-Boxy Interactive Vertical Timeline Stepper with Illustrations */}
           <div className="md:hidden relative pl-1">
             {/* Continuous vertical timeline rail */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-[18px] top-5 bottom-5 w-[2px] bg-gradient-to-b from-brand-azure via-brand-sky to-brand-sky/25 rounded-full"
+              className="pointer-events-none absolute left-[22px] top-6 bottom-6 w-[2px] bg-gradient-to-b from-brand-azure via-brand-sky to-brand-sky/25 rounded-full"
             />
 
             <div className="divide-y divide-slate-200/80">
               {importerItems.map((item, idx) => {
                 const isOpen = activeImporterStep === idx;
                 return (
-                  <div key={item.label} className="relative pl-12 py-3.5 first:pt-1 last:pb-1">
-                    {/* Numbered circular milestone node */}
+                  <div key={item.label} className="relative pl-14 py-4 first:pt-1 last:pb-1">
+                    {/* Illustrated circular milestone node */}
                     <button
                       type="button"
                       onClick={() => setActiveImporterStep(idx)}
                       aria-expanded={isOpen}
+                      aria-label={item.label}
                       className={`absolute left-0 ${
-                        idx === 0 ? "top-1" : "top-3.5"
-                      } w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold tabular-nums transition-all duration-300 cursor-pointer ${
+                        idx === 0 ? "top-0.5" : "top-3.5"
+                      } w-11 h-11 rounded-full bg-white flex items-center justify-center transition-all duration-300 cursor-pointer ${
                         isOpen
-                          ? "bg-brand-azure text-white ring-4 ring-brand-sky-soft shadow-sm scale-105"
-                          : "bg-white text-brand-azure border-2 border-brand-sky hover:border-brand-azure"
+                          ? "ring-2 ring-brand-azure shadow-md scale-105"
+                          : "ring-1 ring-slate-200/90 opacity-85 hover:opacity-100"
                       }`}
                     >
-                      0{idx + 1}
+                      <ImporterScopeIllustration
+                        scopeId={item.id ?? ""}
+                        className="w-9 h-9"
+                      />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setActiveImporterStep(idx)}
                       aria-expanded={isOpen}
-                      className="w-full text-left flex items-center justify-between gap-3 py-1 cursor-pointer"
+                      className="w-full text-left flex items-center justify-between gap-3 py-1.5 cursor-pointer"
                     >
                       <h3
                         className={`text-[15.5px] font-bold leading-snug transition-colors ${
@@ -435,18 +447,19 @@ export function AudienceScopeSection() {
             </div>
           </div>
 
-          {/* Tablet & Desktop (>= md): 3-Column Interactive Scope Cards */}
+          {/* Tablet & Desktop (>= md): 3-Column Illustrated Scope Cards */}
           <div className="hidden md:grid md:grid-cols-3 gap-4 sm:gap-6">
-            {importerItems.map((item, idx) => (
+            {importerItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
                 className="group rounded-2xl bg-white border border-slate-200/85 hover:border-brand-azure/40 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4"
               >
-                <div className="space-y-2.5">
-                  <span className="inline-block text-xs font-extrabold tracking-widest text-brand-azure bg-brand-sky-soft px-2.5 py-1 rounded-md tabular-nums">
-                    0{idx + 1}
-                  </span>
+                <div className="space-y-3">
+                  <ImporterScopeIllustration
+                    scopeId={item.id ?? ""}
+                    className="w-14 h-14 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3"
+                  />
                   <h3 className="text-[16px] font-bold text-brand-sky-deep group-hover:text-brand-azure transition-colors leading-snug">
                     {item.label}
                   </h3>
