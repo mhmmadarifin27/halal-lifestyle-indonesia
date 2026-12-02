@@ -75,7 +75,7 @@ export function FieldVideoSection() {
           transition={{ duration: 0.55, ease: CORPORATE_EASE }}
           className="w-full max-w-[290px] sm:max-w-[330px] md:max-w-[350px] mx-auto"
         >
-          <div className="relative rounded-[26px] overflow-hidden bg-slate-950 aspect-[9/15] shadow-[0_28px_64px_rgba(3,105,161,0.52)] ring-4 ring-white/25">
+          <div className="relative rounded-none overflow-hidden bg-slate-950 aspect-[9/15] shadow-[0_28px_64px_rgba(3,105,161,0.52)] ring-4 ring-white/25">
             <video
               ref={videoRef}
               src="/videos/halal-lifestyle-full.mp4"

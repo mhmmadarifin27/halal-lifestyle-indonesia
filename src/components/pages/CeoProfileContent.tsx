@@ -94,7 +94,7 @@ export function CeoProfileContent() {
               animate="visible"
               className="lg:col-span-5"
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(2,132,199,0.14)] border border-slate-200 aspect-[4/4.5] bg-[#0284C7]">
+              <div className="relative rounded-none overflow-hidden shadow-[0_20px_50px_rgba(2,132,199,0.14)] border border-slate-200 aspect-[4/4.5] bg-[#0284C7]">
                 <Image
                   src={CEO_BIOGRAPHY.editorialImage}
                   alt={CEO_BIOGRAPHY.name}
@@ -185,9 +185,9 @@ export function CeoProfileContent() {
                     key={item.title.id}
                     variants={cardRevealVariant}
                     whileHover={{ y: -4 }}
-                    className="rounded-2xl bg-brand-sky-mist border border-brand-sky/50 p-6 space-y-3 transition-colors duration-300"
+                    className="rounded-none bg-brand-sky-mist border border-brand-sky/50 p-6 space-y-3 transition-colors duration-300"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-brand-azure text-brand-sky flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-none bg-brand-azure text-brand-sky flex items-center justify-center">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </div>
                     <h4 className="text-[16px] font-bold text-[#1E293B] leading-snug">

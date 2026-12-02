@@ -78,10 +78,10 @@ export function ServicesHubContent() {
                 <Link
                   key={card.href}
                   href={card.href}
-                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-brand-azure p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-5"
+                  className="group rounded-none bg-white border border-slate-200/90 hover:border-brand-azure p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-5"
                 >
                   <div className="space-y-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-none bg-brand-sky-soft text-brand-azure flex items-center justify-center">
                       <Icon className="w-5 h-5" strokeWidth={1.85} />
                     </div>
                     <h2 className="text-[18px] font-bold text-[#1E293B] group-hover:text-brand-azure transition-colors">

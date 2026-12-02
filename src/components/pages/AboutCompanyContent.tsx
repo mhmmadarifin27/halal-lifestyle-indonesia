@@ -61,7 +61,7 @@ export function AboutCompanyContent() {
               animate="visible"
               className="relative lg:col-span-6"
             >
-              <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(2,132,199,0.14)] border border-slate-200/80 aspect-[4/3.6]">
+              <div className="relative rounded-none overflow-hidden shadow-[0_20px_50px_rgba(2,132,199,0.14)] border border-slate-200/80 aspect-[4/3.6]">
                 <motion.div style={{ y: imageY }} className="relative w-full h-[112%] -top-[6%]">
                   <Image
                     src="/images/documentation/gedung-bpjph.jpg"
@@ -74,7 +74,7 @@ export function AboutCompanyContent() {
                 </motion.div>
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-sky-deep/82 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5">
-                  <div className="bg-white/95 backdrop-blur-sm rounded-xl px-4 py-3.5 shadow-md max-w-sm border border-brand-sky/50">
+                  <div className="bg-white/95 backdrop-blur-sm rounded-none px-4 py-3.5 shadow-md max-w-sm border border-brand-sky/50">
                     <div className="flex items-center gap-2 text-brand-azure text-xs font-bold uppercase tracking-wider">
                       <ShieldCheck className="w-4 h-4" strokeWidth={2} />
                       <span>BPJPH RI • Ekosistem Halal</span>

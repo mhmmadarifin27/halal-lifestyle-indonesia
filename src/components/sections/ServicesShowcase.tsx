@@ -125,7 +125,7 @@ export function ServicesShowcase() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.35, ease: CORPORATE_EASE }}
-                className="rounded-2xl bg-white border border-brand-sky/65 overflow-hidden shadow-md"
+                className="rounded-none bg-white border border-brand-sky/65 overflow-hidden shadow-md"
               >
                 {/* 100% Clean Photo — ZERO text or dark gradient covering the image */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-sky-mist">
@@ -225,7 +225,7 @@ export function ServicesShowcase() {
                       className="w-full text-left px-5 py-5 flex items-center gap-4 cursor-pointer"
                     >
                       <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 ${
+                        className={`w-10 h-10 rounded-none flex items-center justify-center shrink-0 transition-all duration-200 ${
                           isOpen
                             ? "bg-brand-azure text-white scale-105 shadow-xs"
                             : "bg-brand-sky-soft text-brand-sky-deep"

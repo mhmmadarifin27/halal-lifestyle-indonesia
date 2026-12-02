@@ -210,12 +210,12 @@ export function RegulatoryMatrix() {
                   boxShadow:
                     "0 10px 26px -6px var(--reg-card-shadow), 0 2px 6px -1px rgba(15, 23, 42, 0.04)",
                 }}
-                className="group relative flex items-center justify-between gap-3.5 sm:gap-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-white ring-1 ring-slate-200/75 hover:ring-brand-azure/45 p-4.5 sm:p-5.5 transition-all duration-300 overflow-hidden"
+                className="group relative flex items-center justify-between gap-3.5 sm:gap-4 rounded-none bg-white/95 backdrop-blur-sm border border-slate-200/85 hover:border-brand-azure/60 p-4.5 sm:p-5.5 transition-all duration-300 overflow-hidden"
               >
                 {/* Animated Left Accent Bar on Hover */}
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-3.5 bottom-3.5 w-[3px] rounded-r-full bg-brand-azure scale-y-0 group-hover:scale-y-100 origin-center transition-transform duration-300 ease-out"
+                  className="absolute left-0 top-0 bottom-0 w-[3px] bg-brand-azure scale-y-0 group-hover:scale-y-100 origin-center transition-transform duration-300 ease-out"
                 />
 
                 {/* Subtle Diagonal Gloss Sweep on Hover */}

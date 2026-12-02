@@ -120,7 +120,7 @@ export function ProofGallerySection() {
     <section className="py-12 sm:py-16 lg:py-22 bg-white overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Clean Brand Sky-Cerulean Split Container matching reference structure */}
-        <div className="rounded-2xl sm:rounded-3xl bg-topo-blue-gradient py-10 sm:py-16 lg:py-20 pl-5 sm:pl-10 lg:pl-14 pr-0 overflow-hidden shadow-[0_20px_50px_rgba(2,132,199,0.18)]">
+        <div className="rounded-none bg-topo-blue-gradient py-10 sm:py-16 lg:py-20 pl-5 sm:pl-10 lg:pl-14 pr-0 overflow-hidden shadow-[0_20px_50px_rgba(2,132,199,0.18)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Editorial Intro Column */}
             <motion.div
@@ -191,7 +191,7 @@ export function ProofGallerySection() {
                           setLightboxIdx(realIndex);
                         }
                       }}
-                      className="group shrink-0 w-[250px] sm:w-[305px] bg-white rounded-xl overflow-hidden shadow-[0_12px_30px_rgba(3,105,161,0.22)] hover:-translate-y-1 transition-transform duration-200 flex flex-col cursor-pointer"
+                      className="group shrink-0 w-[250px] sm:w-[305px] bg-white rounded-none overflow-hidden shadow-[0_12px_30px_rgba(3,105,161,0.22)] hover:-translate-y-1 transition-transform duration-200 flex flex-col cursor-pointer"
                     >
                       {/* Clean Pure Photo on Top — ZERO text covering the photo */}
                       <div className="relative w-full aspect-[4/3.1] bg-brand-sky-mist overflow-hidden">
@@ -265,7 +265,7 @@ export function ProofGallerySection() {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.24, ease: CORPORATE_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
+              className="relative max-w-4xl w-full bg-white rounded-none overflow-hidden shadow-2xl"
             >
               <button
                 type="button"

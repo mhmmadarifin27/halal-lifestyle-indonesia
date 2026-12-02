@@ -44,7 +44,7 @@ export function ServiceDetailTemplate({ serviceKey }: ServiceDetailTemplateProps
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-brand-sky-mist shadow-md">
+                <div className="relative aspect-[4/3] w-full rounded-none overflow-hidden bg-brand-sky-mist shadow-md">
                   <Image
                     src={data.featuredImage}
                     alt={data.featuredCaption[locale]}
@@ -104,7 +104,7 @@ export function ServiceDetailTemplate({ serviceKey }: ServiceDetailTemplateProps
               {data.processSteps.map((item) => (
                 <div
                   key={item.step}
-                  className="rounded-2xl bg-white border border-slate-200/85 p-6 shadow-xs space-y-3"
+                  className="rounded-none bg-white border border-slate-200/85 p-6 shadow-xs space-y-3"
                 >
                   <span className="inline-block text-xs font-extrabold tracking-widest text-brand-azure bg-brand-sky-soft px-2.5 py-1 rounded-md">
                     {item.step}
@@ -120,7 +120,7 @@ export function ServiceDetailTemplate({ serviceKey }: ServiceDetailTemplateProps
             </div>
 
             {/* Deliverables & Cross-Links */}
-            <div className="rounded-2xl bg-white border border-slate-200/85 p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="rounded-none bg-white border border-slate-200/85 p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7 space-y-4">
                 <h3 className="text-lg font-bold text-[#1E293B]">
                   {locale === "id" ? "Hasil Utama Pendampingan" : "Key Deliverables"}

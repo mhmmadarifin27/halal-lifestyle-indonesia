@@ -129,7 +129,7 @@ export function TeamProfileContent() {
                   {TEAM_MEMBERS.map((member) => (
                     <article
                       key={`${member.id}-${dupIdx}`}
-                      className="group relative shrink-0 w-[76vw] max-w-[285px] bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs flex flex-col"
+                      className="group relative shrink-0 w-[76vw] max-w-[285px] bg-white rounded-none border border-slate-200/90 overflow-hidden shadow-xs flex flex-col"
                     >
                       <div className="relative aspect-[4/4.3] bg-slate-100 overflow-hidden">
                         <Image
@@ -171,7 +171,7 @@ export function TeamProfileContent() {
                 key={member.id}
                 variants={cardRevealVariant}
                 whileHover={{ y: -5 }}
-                className="group relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-lg hover:border-brand-azure/50 transition-all flex flex-col"
+                className="group relative bg-white rounded-none border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-lg hover:border-brand-azure/50 transition-all flex flex-col"
               >
                 <div className="relative aspect-[4/4.3] bg-slate-100 overflow-hidden">
                   <Image
@@ -216,9 +216,9 @@ export function TeamProfileContent() {
                   <motion.div
                     key={div.title.id}
                     variants={cardRevealVariant}
-                    className="rounded-2xl bg-white border border-slate-200/90 p-6 space-y-3 shadow-2xs"
+                    className="rounded-none bg-white border border-slate-200/90 p-6 space-y-3 shadow-2xs"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-none bg-brand-sky-soft text-brand-azure flex items-center justify-center">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </div>
                     <h4 className="text-[17px] font-bold text-[#1E293B]">

@@ -147,7 +147,7 @@ export function ConversionSection() {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_CONFIG}
-            className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center shadow-lg"
+            className="rounded-none bg-white border border-slate-200/90 p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center shadow-lg"
           >
             {/* Left Copy & Direct Contact */}
             <div className="lg:col-span-5 space-y-5">
@@ -201,7 +201,7 @@ export function ConversionSection() {
 
             {/* Right Interactive Lead Capture Form */}
             <div className="lg:col-span-7">
-              <div className="bg-brand-sky-mist/65 rounded-2xl border border-brand-sky/55 p-6 sm:p-8 transition-colors duration-300">
+              <div className="bg-brand-sky-mist/65 rounded-none border border-brand-sky/55 p-6 sm:p-8 transition-colors duration-300">
                 {status === "success" ? (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.96 }}
@@ -237,7 +237,7 @@ export function ConversionSection() {
                     </div>
 
                     {waMessagePreview && (
-                      <div className="text-left max-w-lg mx-auto rounded-xl bg-white border border-slate-200/90 p-4 shadow-2xs">
+                      <div className="text-left max-w-lg mx-auto rounded-none bg-white border border-slate-200/90 p-4 shadow-2xs">
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <span className="text-[11px] font-bold uppercase tracking-wider text-brand-azure">
                             {locale === "id" ? "Ringkasan Pesan WhatsApp" : "WhatsApp Message Preview"}
@@ -327,7 +327,7 @@ export function ConversionSection() {
                               ? "cth. Budi Santoso / PT Maju Kuliner"
                               : "e.g. Budi Santoso / PT Global Foods"
                           }
-                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
+                          className="w-full rounded-none bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         />
                       </div>
 
@@ -342,7 +342,7 @@ export function ConversionSection() {
                           id="lead-scale"
                           value={scaleIdx}
                           onChange={(e) => setScaleIdx(Number(e.target.value))}
-                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
+                          className="w-full rounded-none bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         >
                           {SCALE_OPTIONS.map((opt, idx) => (
                             <option key={opt.id} value={idx}>
@@ -367,7 +367,7 @@ export function ConversionSection() {
                           id="lead-category"
                           value={categoryId}
                           onChange={(e) => setCategoryId(e.target.value)}
-                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
+                          className="w-full rounded-none bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         >
                           {REGULATORY_CATEGORIES_2026.map((cat) => (
                             <option key={cat.id} value={cat.id}>
@@ -393,7 +393,7 @@ export function ConversionSection() {
                           value={contact}
                           onChange={(e) => setContact(e.target.value)}
                           placeholder="08xx-xxxx-xxxx / email@perusahaan.com"
-                          className="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
+                          className="w-full rounded-none bg-white border border-slate-200 px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-brand-azure focus:ring-3 focus:ring-brand-sky/45 transition-all"
                         />
                       </div>
                     </div>

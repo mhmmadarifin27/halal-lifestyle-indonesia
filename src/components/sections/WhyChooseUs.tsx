@@ -158,7 +158,7 @@ export function WhyChooseUs() {
             </p>
 
             {/* Clean Editorial Photo Anchor */}
-            <div className="relative aspect-[3/2] w-full rounded-xl overflow-hidden shadow-md">
+            <div className="relative aspect-[3/2] w-full rounded-none overflow-hidden shadow-md">
               <Image
                 src="/images/certificates/workshop-bpjph.jpg"
                 alt="Workshop Halal Lifestyle Untuk Umat — PT Halal Lifestyle Indonesia"

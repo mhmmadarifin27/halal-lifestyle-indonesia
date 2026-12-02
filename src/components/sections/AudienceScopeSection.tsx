@@ -228,11 +228,11 @@ export function AudienceScopeSection() {
                     background:
                       "linear-gradient(145deg, var(--reg-arch-back-start) 0%, var(--reg-arch-front-start) 100%)",
                   }}
-                  className="pointer-events-none absolute -inset-2 translate-x-2 translate-y-2 rounded-[24px] opacity-18"
+                  className="pointer-events-none absolute -inset-2 translate-x-2 translate-y-2 rounded-none opacity-18"
                 />
 
                 {/* Clean Full-Bleed Vertical Video Frame */}
-                <div className="relative rounded-[22px] overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_22px_48px_-12px_rgba(2,132,199,0.25)] ring-1 ring-slate-200">
+                <div className="relative rounded-none overflow-hidden bg-slate-950 aspect-[9/14.5] shadow-[0_22px_48px_-12px_rgba(2,132,199,0.25)] ring-1 ring-slate-200">
                   <video
                     ref={videoRef}
                     src="/videos/halal-lifestyle-full.mp4"
@@ -307,7 +307,7 @@ export function AudienceScopeSection() {
                 renderCard={(item, idx) => (
                   <Link
                     href={item.href}
-                    className="group h-full flex flex-col rounded-2xl bg-white border border-slate-200/85 shadow-xs overflow-hidden active:scale-[0.985] transition-transform"
+                    className="group h-full flex flex-col rounded-none bg-white border border-slate-200/90 shadow-xs overflow-hidden active:scale-[0.985] transition-transform"
                   >
                     <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden shrink-0">
                       {item.image && (
@@ -320,7 +320,7 @@ export function AudienceScopeSection() {
                         />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
-                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-slate-950/65 backdrop-blur-xs text-[10px] font-extrabold text-white tabular-nums">
+                      <span className="absolute top-0 left-0 px-2 py-0.5 bg-slate-950/75 backdrop-blur-xs text-[10px] font-extrabold text-white tabular-nums">
                         0{idx + 1}
                       </span>
                     </div>
@@ -359,7 +359,7 @@ export function AudienceScopeSection() {
                   >
                     <Link
                       href={item.href}
-                      className="group h-full flex flex-col rounded-2xl bg-white border border-slate-200/85 hover:border-brand-azure/45 shadow-2xs hover:shadow-[0_16px_34px_-10px_var(--reg-card-shadow)] transition-all duration-300 overflow-hidden"
+                      className="group h-full flex flex-col rounded-none bg-white border border-slate-200/90 hover:border-brand-azure/60 shadow-2xs hover:shadow-[0_16px_34px_-10px_var(--reg-card-shadow)] transition-all duration-300 overflow-hidden"
                     >
                       {/* Authentic Field Documentation Photo Header */}
                       <div className="relative aspect-[16/9] w-full bg-slate-100 overflow-hidden shrink-0">
@@ -373,7 +373,7 @@ export function AudienceScopeSection() {
                           />
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
-                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/65 backdrop-blur-xs text-[11px] font-extrabold text-white tabular-nums tracking-wider">
+                        <span className="absolute top-0 left-0 px-2.5 py-1 bg-slate-950/75 backdrop-blur-xs text-[11px] font-extrabold text-white tabular-nums tracking-wider">
                           0{idx + 1}
                         </span>
                       </div>
@@ -467,7 +467,7 @@ export function AudienceScopeSection() {
 
           {/* Full-Section Documentation Photo Showcase */}
           <div className="-mx-4 sm:mx-0">
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] xl:aspect-[2/1] sm:rounded-2xl lg:rounded-3xl overflow-hidden bg-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/80">
+            <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] xl:aspect-[2/1] rounded-none overflow-hidden bg-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/80">
               <Image
                 src="/images/certificates/lapas-banyuasin.jpg"
                 alt={
@@ -579,7 +579,7 @@ export function AudienceScopeSection() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="group rounded-2xl bg-white border border-slate-200/85 hover:border-brand-azure/40 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4"
+                className="group rounded-none bg-white border border-slate-200/90 hover:border-brand-azure/60 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <ImporterScopeIllustration

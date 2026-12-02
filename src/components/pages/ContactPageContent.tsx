@@ -98,9 +98,9 @@ export function ContactPageContent() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group py-4 flex items-start gap-4 hover:bg-brand-sky-mist -mx-3 px-3 rounded-xl transition-colors"
+                  className="group py-4 flex items-start gap-4 hover:bg-brand-sky-mist -mx-3 px-3 rounded-none transition-colors"
                 >
-                  <span className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
+                  <span className="w-11 h-11 rounded-none bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" strokeWidth={1.85} />
                   </span>
                   <div className="min-w-0">
@@ -118,9 +118,9 @@ export function ContactPageContent() {
 
                 <a
                   href={`mailto:${COMPANY_CONTACT.email}`}
-                  className="group py-4 flex items-start gap-4 hover:bg-brand-sky-mist -mx-3 px-3 rounded-xl transition-colors"
+                  className="group py-4 flex items-start gap-4 hover:bg-brand-sky-mist -mx-3 px-3 rounded-none transition-colors"
                 >
-                  <span className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
+                  <span className="w-11 h-11 rounded-none bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" strokeWidth={1.85} />
                   </span>
                   <div className="min-w-0">
@@ -137,9 +137,9 @@ export function ContactPageContent() {
                   href={COMPANY_CONTACT.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group py-4 flex items-start gap-4 hover:bg-brand-sky-mist -mx-3 px-3 rounded-xl transition-colors"
+                  className="group py-4 flex items-start gap-4 hover:bg-brand-sky-mist -mx-3 px-3 rounded-none transition-colors"
                 >
-                  <span className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
+                  <span className="w-11 h-11 rounded-none bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
                     <InstagramIcon className="w-5 h-5" />
                   </span>
                   <div className="min-w-0">
@@ -153,7 +153,7 @@ export function ContactPageContent() {
                 </a>
 
                 <div className="py-4 flex items-start gap-4">
-                  <span className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
+                  <span className="w-11 h-11 rounded-none bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5" strokeWidth={1.85} />
                   </span>
                   <div className="min-w-0">
@@ -167,7 +167,7 @@ export function ContactPageContent() {
                 </div>
 
                 <div className="py-4 flex items-start gap-4">
-                  <span className="w-11 h-11 rounded-xl bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
+                  <span className="w-11 h-11 rounded-none bg-brand-sky-soft text-brand-azure flex items-center justify-center shrink-0">
                     <Clock className="w-5 h-5" strokeWidth={1.85} />
                   </span>
                   <div className="min-w-0">
@@ -210,7 +210,7 @@ export function ContactPageContent() {
               transition={{ duration: 0.55, ease: CORPORATE_EASE }}
               className="lg:col-span-7 space-y-4"
             >
-              <div className="rounded-2xl overflow-hidden border border-slate-200/90 shadow-md bg-brand-sky-mist">
+              <div className="rounded-none overflow-hidden border border-slate-200/90 shadow-md bg-brand-sky-mist">
                 <div className="relative w-full h-[320px] sm:h-[420px] lg:h-[470px]">
                   <iframe
                     title="Lokasi Kantor PT Halal Lifestyle Indonesia Palembang"

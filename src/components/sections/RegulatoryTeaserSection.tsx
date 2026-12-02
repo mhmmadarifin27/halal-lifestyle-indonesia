@@ -366,7 +366,7 @@ export function RegulatoryTeaserSection() {
                     boxShadow:
                       "0 8px 22px -6px var(--reg-card-shadow), 0 2px 6px -1px rgba(15, 23, 42, 0.04)",
                   }}
-                  className="group relative h-full flex flex-col justify-between rounded-2xl bg-white/95 backdrop-blur-sm border border-white ring-1 ring-slate-200/75 p-3.5 active:scale-[0.985] transition-transform overflow-hidden"
+                  className="group relative h-full flex flex-col justify-between rounded-none bg-white/95 backdrop-blur-sm border border-slate-200/85 p-3.5 active:scale-[0.985] transition-transform overflow-hidden"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-1.5">
@@ -413,12 +413,12 @@ export function RegulatoryTeaserSection() {
                       boxShadow:
                         "0 10px 26px -6px var(--reg-card-shadow), 0 2px 6px -1px rgba(15, 23, 42, 0.04)",
                     }}
-                    className="group relative h-full flex items-center justify-between gap-2.5 sm:gap-3 lg:gap-2 xl:gap-3 rounded-2xl bg-white/95 backdrop-blur-sm border border-white ring-1 ring-slate-200/70 hover:ring-brand-azure/45 px-4 py-4 sm:px-4.5 sm:py-4.5 lg:px-3.5 lg:py-3.5 xl:px-4.5 xl:py-4.5 transition-all duration-300 overflow-hidden"
+                    className="group relative h-full flex items-center justify-between gap-2.5 sm:gap-3 lg:gap-2 xl:gap-3 rounded-none bg-white/95 backdrop-blur-sm border border-slate-200/85 hover:border-brand-azure/60 px-4 py-4 sm:px-4.5 sm:py-4.5 lg:px-3.5 lg:py-3.5 xl:px-4.5 xl:py-4.5 transition-all duration-300 overflow-hidden"
                   >
                     {/* Animated Left Accent Bar on Hover */}
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full bg-brand-azure scale-y-0 group-hover:scale-y-100 origin-center transition-transform duration-300 ease-out"
+                      className="absolute left-0 top-0 bottom-0 w-[3px] bg-brand-azure scale-y-0 group-hover:scale-y-100 origin-center transition-transform duration-300 ease-out"
                     />
 
                     {/* Subtle Diagonal Gloss Sweep on Hover */}

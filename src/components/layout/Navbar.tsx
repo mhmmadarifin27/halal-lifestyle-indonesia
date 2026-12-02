@@ -144,13 +144,13 @@ export function Navbar() {
                           transition={{ duration: 0.2, ease: CORPORATE_EASE }}
                           className="absolute left-0 top-full pt-2 w-60 z-50"
                         >
-                          <div className="rounded-xl bg-white border border-slate-200/90 shadow-lg p-1.5 space-y-0.5">
+                          <div className="rounded-none bg-white border border-slate-200/90 shadow-lg p-1.5 space-y-0.5">
                             {item.children.map((link) => (
                               <Link
                                 key={link.label}
                                 href={link.href}
                                 onClick={() => setActiveMenuId(null)}
-                                className="group flex items-center justify-between px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155] hover:text-[#1E293B] hover:bg-brand-sky-mist transition-colors"
+                                className="group flex items-center justify-between px-3.5 py-2.5 rounded-none text-[13.5px] font-medium text-[#334155] hover:text-[#1E293B] hover:bg-brand-sky-mist transition-colors"
                               >
                                 <span>{link.label}</span>
                                 <ArrowRight className="w-3.5 h-3.5 text-brand-azure opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />

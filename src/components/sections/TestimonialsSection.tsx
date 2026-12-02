@@ -122,7 +122,7 @@ export function TestimonialsSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Featured Active Quote Box */}
-          <div className="lg:col-span-7 rounded-2xl bg-brand-azure bg-topo-blue text-white p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[280px] sm:min-h-[320px] transition-colors duration-300">
+          <div className="lg:col-span-7 rounded-none bg-brand-azure bg-topo-blue text-white p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[280px] sm:min-h-[320px] transition-colors duration-300">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brand-sky/15 blur-2xl"
@@ -143,7 +143,7 @@ export function TestimonialsSection() {
                 </p>
                 <div className="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-none bg-white p-1.5 flex items-center justify-center shrink-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={featured.logo}
@@ -185,14 +185,14 @@ export function TestimonialsSection() {
                     }}
                     type="button"
                     onClick={() => setFeaturedIdx(idx)}
-                    className={`shrink-0 w-[86%] sm:w-[70%] snap-center text-left px-4 py-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
+                    className={`shrink-0 w-[86%] sm:w-[70%] snap-center text-left px-4 py-3.5 rounded-none border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
                       isActive
                         ? "bg-brand-sky-mist border-brand-azure shadow-xs"
                         : "bg-white border-slate-200/85"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-lg bg-white border border-slate-100 p-1 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-none bg-white border border-slate-100 p-1 flex items-center justify-center shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.logo}
@@ -251,14 +251,14 @@ export function TestimonialsSection() {
                     }}
                     type="button"
                     onClick={() => setFeaturedIdx(idx)}
-                    className={`w-full text-left px-4 py-3.5 rounded-xl border transition-all duration-250 flex items-center justify-between gap-3 cursor-pointer ${
+                    className={`w-full text-left px-4 py-3.5 rounded-none border transition-all duration-250 flex items-center justify-between gap-3 cursor-pointer ${
                       isActive
                         ? "bg-brand-sky-mist border-brand-azure shadow-2xs ring-1 ring-brand-azure/20"
                         : "bg-white border-slate-200/80 hover:border-brand-sky hover:bg-brand-sky-mist/40"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-lg bg-white border border-slate-100 p-1 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-none bg-white border border-slate-100 p-1 flex items-center justify-center shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.logo}

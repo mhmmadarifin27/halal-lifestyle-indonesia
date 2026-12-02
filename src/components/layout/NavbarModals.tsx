@@ -226,10 +226,10 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
               <Link
                 href="/#konsultasi"
                 onClick={onClose}
-                className="group block p-4 rounded-xl border border-slate-200 hover:border-brand-azure hover:bg-brand-sky-mist transition-all"
+                className="group block p-4 rounded-none border border-slate-200 hover:border-brand-azure hover:bg-brand-sky-mist transition-all"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-brand-azure text-white flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-none bg-brand-azure text-white flex items-center justify-center shrink-0">
                     <CalendarCheck2 className="w-5 h-5" strokeWidth={1.75} />
                   </div>
                   <div className="flex-1">
@@ -254,10 +254,10 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block p-4 rounded-xl border border-brand-sky bg-brand-sky-mist hover:border-brand-azure hover:shadow-sm transition-all"
+                className="group block p-4 rounded-none border border-brand-sky bg-brand-sky-mist hover:border-brand-azure hover:shadow-sm transition-all"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-brand-azure text-white flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-none bg-brand-azure text-white flex items-center justify-center shrink-0">
                     <MessageCircle className="w-5 h-5" strokeWidth={1.75} />
                   </div>
                   <div className="flex-1">
@@ -277,10 +277,10 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
               <Link
                 href="/regulasi"
                 onClick={onClose}
-                className="group block p-4 rounded-xl border border-amber-200 bg-[#FFFBEB]/80 hover:border-[#D97706] transition-all"
+                className="group block p-4 rounded-none border border-amber-200 bg-[#FFFBEB]/80 hover:border-[#D97706] transition-all"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-[#D97706] text-white flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-none bg-[#D97706] text-white flex items-center justify-center shrink-0">
                     <ClipboardList className="w-5 h-5" strokeWidth={1.75} />
                   </div>
                   <div className="flex-1">
