@@ -234,22 +234,32 @@ export function ProofGallerySection() {
                   return (
                     <article
                       key={`${item.id}-${idx}`}
-                      role={isDuplicate ? undefined : "button"}
-                      tabIndex={isDuplicate ? -1 : 0}
                       aria-hidden={isDuplicate || undefined}
-                      onClick={() => {
-                        if (!dragMovedRef.current) {
-                          setLightboxIdx(realIndex);
-                        }
-                      }}
-                      onKeyDown={(e) => {
-                        if (!isDuplicate && (e.key === "Enter" || e.key === " ")) {
-                          e.preventDefault();
-                          setLightboxIdx(realIndex);
-                        }
-                      }}
-                      className="group shrink-0 w-[250px] sm:w-[305px] bg-white rounded-none overflow-hidden shadow-[0_12px_30px_rgba(3,105,161,0.22)] hover:-translate-y-1 transition-transform duration-200 flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      onClick={
+                        isDuplicate
+                          ? () => {
+                              if (!dragMovedRef.current) {
+                                setLightboxIdx(realIndex);
+                              }
+                            }
+                          : undefined
+                      }
+                      className="group relative shrink-0 w-[250px] sm:w-[305px] bg-white rounded-none overflow-hidden shadow-[0_12px_30px_rgba(3,105,161,0.22)] hover:-translate-y-1 transition-transform duration-200 flex flex-col cursor-pointer"
                     >
+                      {!isDuplicate && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!dragMovedRef.current) {
+                              setLightboxIdx(realIndex);
+                            }
+                          }}
+                          aria-label={`${
+                            locale === "id" ? "Lihat dokumentasi" : "View documentation"
+                          }: ${item.title[locale]}`}
+                          className="absolute inset-0 z-10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-azure"
+                        />
+                      )}
                       {/* Clean Pure Photo on Top — ZERO text covering the photo */}
                       <div className="relative w-full aspect-[4/3.1] bg-brand-sky-mist overflow-hidden">
                         <Image
