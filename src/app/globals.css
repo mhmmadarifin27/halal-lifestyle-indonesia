@@ -7,7 +7,7 @@ html[data-theme="blue"] {
   --brand-sky-bright: #5BC0DE;
   --brand-sky-deep: #0369A1;
   --brand-sky-darker: #075985;
-  --brand-azure: #0284C7;
+  --brand-azure: #0370A9;
   --brand-sky-soft: #E5F5FA;
   --brand-sky-mist: #F2FAFC;
   --brand-tab: #8CD4EC;
@@ -15,9 +15,9 @@ html[data-theme="blue"] {
   --brand-tint-50: #F0F9FF;
   --brand-tint-100: #E0F2FE;
   --brand-tint-200: #BAE6FD;
-  --brand-grad-start: #0369A1;
-  --brand-grad-mid: #0284C7;
-  --brand-grad-end: #0EA5E9;
+  --brand-grad-start: #075985;
+  --brand-grad-mid: #0369A1;
+  --brand-grad-end: #0277B5;
   --wave-ice-start: #9EDAF0;
   --wave-ice-end: #3DA9DB;
   --wave-wing-start: #B8E7F7;
@@ -72,8 +72,8 @@ html[data-theme="purple"] {
   --brand-tint-100: #EDE9FE;
   --brand-tint-200: #DDD6FE;
   --brand-grad-start: #4C1D95;
-  --brand-grad-mid: #6D28D9;
-  --brand-grad-end: #8B5CF6;
+  --brand-grad-mid: #5B21B6;
+  --brand-grad-end: #7C3AED;
   --wave-ice-start: #DDD6FE;
   --wave-ice-end: #8B5CF6;
   --wave-wing-start: #EDE9FE;
@@ -241,8 +241,8 @@ h1, h2, h3, h4, h5, h6 {
 
 @keyframes hero-mask-up {
   0% {
-    opacity: 0;
-    transform: translate3d(0, 100%, 0);
+    opacity: 1;
+    transform: translate3d(0, 18%, 0);
   }
   100% {
     opacity: 1;
@@ -252,8 +252,8 @@ h1, h2, h3, h4, h5, h6 {
 
 @keyframes hero-fade-up {
   0% {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    opacity: 1;
+    transform: translate3d(0, 10px, 0);
   }
   100% {
     opacity: 1;
