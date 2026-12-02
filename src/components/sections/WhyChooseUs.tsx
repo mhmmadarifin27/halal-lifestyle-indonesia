@@ -153,7 +153,7 @@ export function WhyChooseUs() {
               </p>
             </div>
 
-            <div className="pt-1">
+            <div className="hidden lg:block pt-1">
               <Link
                 href="/profil/tentang"
                 className="group inline-flex items-center gap-2 text-sm font-bold text-[#1E293B] hover:text-brand-azure transition-colors"
@@ -273,6 +273,21 @@ export function WhyChooseUs() {
                   />
                 )}
               </div>
+            </div>
+
+            {/* Mobile CTA Link placed cleanly below the illustrated pillars */}
+            <div className="pt-2">
+              <Link
+                href="/profil/tentang"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#1E293B] hover:text-brand-azure transition-colors"
+              >
+                <span className="link-underline">
+                  {locale === "id"
+                    ? "Baca Profil Lengkap Tentang Kami"
+                    : "Read Full About Us Profile"}
+                </span>
+                <ArrowRight className="w-4 h-4 text-brand-azure transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
           </div>
 
