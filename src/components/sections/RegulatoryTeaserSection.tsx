@@ -7,7 +7,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { REGULATORY_CATEGORIES_2026 } from "@/data/categories2026";
-import { CORPORATE_EASE, VIEWPORT_CONFIG } from "@/lib/motion";
 import {
   RegulatoryCategoryIllustration,
   ThinkingEmojiSvg,
@@ -16,22 +15,11 @@ import { MobilePairedSlider } from "@/components/ui/MobilePairedSlider";
 
 /**
  * Animated Speech Bubble ("TAHUKAH KAMU? 🤔") — 100% pure code + SVG
+ * Visible immediately on first paint (zero SSR opacity:0 blank delay), with continuous bob & hover spring.
  */
 function DidYouKnowBubble({ locale }: { locale: "id" | "en" }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.45, x: -24, y: 18, rotate: -14 }}
-      whileInView={{ opacity: 1, scale: 1, x: 0, y: 0, rotate: -4 }}
-      viewport={VIEWPORT_CONFIG}
-      transition={{
-        type: "spring",
-        stiffness: 260,
-        damping: 17,
-        delay: 0.24,
-      }}
-      className="relative select-none"
-    >
-      {/* Continuous subtle floating bob + interactive hover bounce */}
+    <div className="relative select-none -rotate-[4deg]">
       <motion.div
         animate={{ y: [0, -7, 0], rotate: [0, 2.2, 0] }}
         transition={{
@@ -66,7 +54,6 @@ function DidYouKnowBubble({ locale }: { locale: "id" | "en" }) {
             </linearGradient>
           </defs>
 
-          {/* Outer White Border + Gradient Speech Bubble Shape */}
           <path
             d="M 108 16
                C 158 16, 198 55, 198 104
@@ -82,7 +69,6 @@ function DidYouKnowBubble({ locale }: { locale: "id" | "en" }) {
             strokeLinejoin="round"
           />
 
-          {/* Subtle curved inner glossy sheen */}
           <ellipse
             cx="94"
             cy="52"
@@ -136,15 +122,15 @@ function DidYouKnowBubble({ locale }: { locale: "id" | "en" }) {
           <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
         </svg>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
 /**
- * Redesigned Interactive 2026 Mandatory Halal Teaser Section
- * - Left: Hero consultant cutout portrait anchored over animated layered brand arches + floating speech bubble
- * - Right: Editorial headline + 6 illustrated elevated category cards + vibrant pill CTA to /regulasi
- * - Fully code-built (zero raster cards/icons), theme-aware (Sky-Blue & Royal Purple), bilingual (ID / EN)
+ * Interactive 2026 Mandatory Halal Teaser Section
+ * - Instant first-paint visibility on SSR/refresh (zero opacity:0 hydration blank delay)
+ * - Direct unoptimized WebP delivery + eager high-priority loading for instant portrait paint
+ * - Smooth scroll parallax, continuous floating bubble, and tactile hover micro-interactions
  */
 export function RegulatoryTeaserSection() {
   const { locale } = useLanguage();
@@ -157,10 +143,10 @@ export function RegulatoryTeaserSection() {
   });
 
   // Gentle depth parallax (bottom-anchored elements stay grounded flush at bottom edge)
-  const orbY = useTransform(scrollYProgress, [0, 1], [-20, 24]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [16, 0]);
-  const archBackY = useTransform(scrollYProgress, [0, 1], [22, 0]);
-  const archFrontY = useTransform(scrollYProgress, [0, 1], [30, 0]);
+  const orbY = useTransform(scrollYProgress, [0, 1], [-18, 22]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [12, 0]);
+  const archBackY = useTransform(scrollYProgress, [0, 1], [18, 0]);
+  const archFrontY = useTransform(scrollYProgress, [0, 1], [26, 0]);
 
   return (
     <section
@@ -182,7 +168,7 @@ export function RegulatoryTeaserSection() {
         className="pointer-events-none absolute inset-0 z-0"
       />
 
-      {/* Top-Right Layered Geometric Gradient Orb & Concentric Ring (100% SVG/Code) */}
+      {/* Top-Right Layered Geometric Gradient Orb & Concentric Ring */}
       <motion.div
         style={{ y: orbY }}
         aria-hidden="true"
@@ -200,7 +186,6 @@ export function RegulatoryTeaserSection() {
               <stop offset="100%" style={{ stopColor: "var(--reg-orb-end)" }} />
             </linearGradient>
           </defs>
-          {/* Outer soft translucent ring */}
           <circle
             cx="195"
             cy="155"
@@ -209,7 +194,6 @@ export function RegulatoryTeaserSection() {
             strokeWidth="22"
             fill="none"
           />
-          {/* Inner vivid gradient orb */}
           <circle cx="204" cy="146" r="112" fill="url(#regTopOrbGrad)" opacity="0.92" />
         </svg>
       </motion.div>
@@ -217,7 +201,7 @@ export function RegulatoryTeaserSection() {
       {/* Main Responsive Layout Container */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-18 pb-12 sm:pb-16 lg:pb-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 xl:gap-8 items-end">
-          {/* LEFT STAGE: Hero Consultant Portrait + Animated Arches + Floating Speech Bubble */}
+          {/* LEFT STAGE: Hero Consultant Portrait + Layered Arches + Floating Speech Bubble */}
           <div className="lg:col-span-5 xl:col-span-5 relative flex items-end justify-center lg:justify-start self-end">
             <div className="relative w-full max-w-[355px] sm:max-w-[415px] lg:max-w-none lg:w-[110%] lg:-ml-6 xl:w-[106%] xl:-ml-5 pt-4 sm:pt-6 lg:pt-4">
               {/* Two Layered Architectural Vertical Arches Behind Consultant */}
@@ -225,13 +209,8 @@ export function RegulatoryTeaserSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] z-0 overflow-hidden"
               >
-                {/* Back Taller Ocean-Blue Rounded Arch */}
                 <motion.div
                   style={{ y: archBackY }}
-                  initial={{ opacity: 0, y: 70, scaleY: 0.85 }}
-                  whileInView={{ opacity: 1, y: 0, scaleY: 1 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.72, ease: CORPORATE_EASE }}
                   className="absolute -bottom-6 left-[3%] sm:left-[4%] lg:left-[1%] w-[44%] h-[82%] origin-bottom"
                 >
                   <div
@@ -243,13 +222,8 @@ export function RegulatoryTeaserSection() {
                   />
                 </motion.div>
 
-                {/* Front Overlapping Bright Cyan-Teal Rounded Arch */}
                 <motion.div
                   style={{ y: archFrontY }}
-                  initial={{ opacity: 0, y: 80, scaleY: 0.82 }}
-                  whileInView={{ opacity: 1, y: 0, scaleY: 1 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{ duration: 0.78, delay: 0.1, ease: CORPORATE_EASE }}
                   className="absolute -bottom-6 left-[34%] sm:left-[35%] lg:left-[32%] w-[37%] h-[66%] origin-bottom"
                 >
                   <div
@@ -262,18 +236,14 @@ export function RegulatoryTeaserSection() {
                 </motion.div>
               </div>
 
-              {/* Floating "TAHUKAH KAMU? 🤔" Speech Bubble nestled cleanly beside her head & above her hand */}
+              {/* Floating "TAHUKAH KAMU? 🤔" Speech Bubble */}
               <div className="absolute top-[1%] left-[48%] sm:top-[2%] sm:left-[49%] lg:top-[1%] lg:left-[46%] xl:top-[2%] xl:left-[47%] z-20">
                 <DidYouKnowBubble locale={locale} />
               </div>
 
-              {/* Hero Consultant Transparent Cutout Portrait (same model as HeroGateway) */}
+              {/* Hero Consultant Transparent Cutout Portrait (Instant Paint) */}
               <motion.div
                 style={{ y: portraitY }}
-                initial={{ opacity: 0, y: 36, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.68, ease: CORPORATE_EASE }}
                 className="relative z-10 w-full flex justify-center lg:justify-start -mb-0.5"
               >
                 <Image
@@ -286,6 +256,8 @@ export function RegulatoryTeaserSection() {
                   width={790}
                   height={1005}
                   loading="eager"
+                  fetchPriority="high"
+                  unoptimized
                   sizes="(max-width: 640px) 360px, (max-width: 1024px) 420px, 520px"
                   className="w-[88%] sm:w-[86%] lg:w-full h-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)] select-none pointer-events-none"
                 />
@@ -299,36 +271,20 @@ export function RegulatoryTeaserSection() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Editorial Masthead + 2x3 Illustrated Card Grid + CTA Bar */}
+          {/* RIGHT COLUMN: Headline + 2x3 Illustrated Sharp Cards + CTA Bar */}
           <div className="lg:col-span-7 xl:col-span-7 lg:pb-14 xl:pb-18">
-            {/* Crisp Multi-Line Headline */}
+            {/* Crisp Multi-Line Headline (Immediate First Paint) */}
             <div className="text-center lg:text-left">
               <h2 className="text-[28px] sm:text-[36px] lg:text-[40px] xl:text-[46px] font-extrabold text-[#0F172A] leading-[1.09] tracking-[-0.03em]">
-                <span className="block overflow-hidden pb-0.5">
-                  <motion.span
-                    initial={{ y: "100%", opacity: 0 }}
-                    whileInView={{ y: "0%", opacity: 1 }}
-                    viewport={VIEWPORT_CONFIG}
-                    transition={{ duration: 0.54, delay: 0.06, ease: CORPORATE_EASE }}
-                    className="block"
-                  >
-                    {locale === "id"
-                      ? "Seluruh Produk Wajib"
-                      : "All Products Must Hold"}
-                  </motion.span>
+                <span className="block pb-0.5">
+                  {locale === "id"
+                    ? "Seluruh Produk Wajib"
+                    : "All Products Must Hold"}
                 </span>
-                <span className="block overflow-hidden pb-1">
-                  <motion.span
-                    initial={{ y: "100%", opacity: 0 }}
-                    whileInView={{ y: "0%", opacity: 1 }}
-                    viewport={VIEWPORT_CONFIG}
-                    transition={{ duration: 0.56, delay: 0.14, ease: CORPORATE_EASE }}
-                    className="block"
-                  >
-                    {locale === "id"
-                      ? "Bersertifikat Halal!"
-                      : "Official Halal Certification!"}
-                  </motion.span>
+                <span className="block pb-1">
+                  {locale === "id"
+                    ? "Bersertifikat Halal!"
+                    : "Official Halal Certification!"}
                 </span>
               </h2>
             </div>
@@ -374,19 +330,11 @@ export function RegulatoryTeaserSection() {
               )}
             />
 
-            {/* Tablet & Desktop (>= sm): 6 Elevated Illustrated Category Cards (2x3 Grid) */}
+            {/* Tablet & Desktop (>= sm): 6 Elevated Illustrated Sharp Cards (2x3 Grid) */}
             <div className="hidden sm:grid sm:grid-cols-2 mt-7 gap-4 lg:gap-[16px] xl:gap-[18px]">
-              {previewItems.map((cat, idx) => (
+              {previewItems.map((cat) => (
                 <motion.div
                   key={cat.id}
-                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={VIEWPORT_CONFIG}
-                  transition={{
-                    duration: 0.48,
-                    delay: 0.1 + idx * 0.065,
-                    ease: CORPORATE_EASE,
-                  }}
                   whileHover={{
                     y: -5,
                     transition: { type: "spring", stiffness: 360, damping: 24 },
@@ -440,13 +388,7 @@ export function RegulatoryTeaserSection() {
             </div>
 
             {/* Bottom Summary Note + Vibrant Pill CTA Button */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.5, delay: 0.36, ease: CORPORATE_EASE }}
-              className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1"
-            >
+            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
               <p className="text-[13px] sm:text-[13.5px] text-[#475569] leading-relaxed max-w-[390px] text-center sm:text-left mx-auto sm:mx-0">
                 {locale === "id"
                   ? "Masih ada 6 kategori wajib lainnya termasuk jasa logistik, pengemasan, barang gunaan, hingga produk impor."
@@ -461,7 +403,6 @@ export function RegulatoryTeaserSection() {
                 }}
                 className="group relative inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 rounded-full text-white text-[13.5px] sm:text-sm font-bold tracking-tight shadow-[0_10px_24px_-6px_rgba(2,132,199,0.5)] hover:shadow-[0_14px_30px_-6px_rgba(2,132,199,0.62)] hover:-translate-y-0.5 active:scale-[0.985] transition-all duration-200 overflow-hidden shrink-0"
               >
-                {/* Continuous subtle glossy sheen */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"
@@ -476,7 +417,7 @@ export function RegulatoryTeaserSection() {
                   strokeWidth={2.25}
                 />
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
