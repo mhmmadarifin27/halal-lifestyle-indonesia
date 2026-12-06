@@ -160,7 +160,7 @@ export const SERVICE_PAGES_DATA: Record<ServicePageKey, ServiceDetailContent> = 
         href: "/layanan/importir-global",
       },
       {
-        label: { id: "Kewajiban Regulasi 2026", en: "2026 Mandatory Compliance" },
+        label: { id: "Kewajiban Regulasi Tahun 2028", en: "2028 Mandatory Compliance" },
         href: "/regulasi",
       },
     ],
@@ -288,7 +288,7 @@ export const SERVICE_PAGES_DATA: Record<ServicePageKey, ServiceDetailContent> = 
         href: "/layanan/importir-global",
       },
       {
-        label: { id: "Kewajiban Regulasi 2026", en: "2026 Mandatory Compliance" },
+        label: { id: "Kewajiban Regulasi Tahun 2028", en: "2028 Mandatory Compliance" },
         href: "/regulasi",
       },
     ],
@@ -416,7 +416,7 @@ export const SERVICE_PAGES_DATA: Record<ServicePageKey, ServiceDetailContent> = 
         href: "/layanan/importir-global",
       },
       {
-        label: { id: "Kewajiban Regulasi 2026", en: "2026 Mandatory Compliance" },
+        label: { id: "Kewajiban Regulasi Tahun 2028", en: "2028 Mandatory Compliance" },
         href: "/regulasi",
       },
     ],
@@ -432,10 +432,10 @@ export const SERVICE_PAGES_DATA: Record<ServicePageKey, ServiceDetailContent> = 
       en: "Services for Importers & Global Goods",
     },
     subtitle: {
-      id: "Solusi kepatuhan halal bagi setiap produk impor dan produsen internasional yang memasuki pasar Indonesia sesuai regulasi wajib halal nasional 2026.",
-      en: "Dedicated halal compliance solutions for imported products and international principals entering Indonesia under the 2026 mandatory halal regime.",
+      id: "Solusi kepatuhan halal bagi setiap produk impor dan produsen internasional yang memasuki pasar Indonesia menuju Wajib Halal Tahun 2028.",
+      en: "Dedicated halal compliance solutions for imported products and international principals entering Indonesia under the 2028 mandatory halal regime.",
     },
-    featuredImage: "/images/certificates/lapas-banyuasin.jpg",
+    featuredImage: "/images/documentation/importir-global.jpg",
     featuredCaption: {
       id: "Dokumentasi penyerahan Sertifikat Halal BPJPH bersama tim PT Halal Lifestyle Indonesia.",
       en: "Official BPJPH Halal Certificate handover documentation with the PT Halal Lifestyle Indonesia team.",
@@ -471,10 +471,10 @@ export const SERVICE_PAGES_DATA: Record<ServicePageKey, ServiceDetailContent> = 
         },
       },
       {
-        label: { id: "Pemetaan kewajiban 2026", en: "2026 mandate mapping" },
+        label: { id: "Pemetaan kewajiban tahun 2028", en: "2028 mandate mapping" },
         detail: {
           id: "Identifikasi kode produk dan kategori barang gunaan, makanan, kosmetik, serta obat impor wajib halal.",
-          en: "Mapping HS/product codes across consumer goods, food, cosmetics, and pharmaceuticals subject to 2026 rules.",
+          en: "Mapping HS/product codes across consumer goods, food, cosmetics, and pharmaceuticals subject to 2028 rules.",
         },
       },
     ],
@@ -544,7 +544,7 @@ export const SERVICE_PAGES_DATA: Record<ServicePageKey, ServiceDetailContent> = 
         href: "/layanan/usaha-nasional",
       },
       {
-        label: { id: "12 Kategori Wajib Halal 2026", en: "12 Mandatory 2026 Categories" },
+        label: { id: "12 Kategori Wajib Halal Tahun 2028", en: "12 Mandatory 2028 Categories" },
         href: "/regulasi",
       },
     ],

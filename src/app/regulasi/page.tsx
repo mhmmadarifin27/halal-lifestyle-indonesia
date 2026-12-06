@@ -7,9 +7,9 @@ import { RegulatoryMatrix } from "@/components/sections/RegulatoryMatrix";
 import { ConversionSection } from "@/components/sections/ConversionSection";
 
 export const metadata: Metadata = {
-  title: "Kewajiban Regulasi Halal 2026 | PT Halal Lifestyle Indonesia",
+  title: "Kewajiban Regulasi Wajib Halal Tahun 2028 | PT Halal Lifestyle Indonesia",
   description:
-    "Daftar lengkap 12 kategori produk dan jasa wajib bersertifikat halal di Indonesia mulai 2026 sesuai regulasi BPJPH & UU No. 33 Tahun 2014.",
+    "Daftar lengkap 12 kategori produk dan jasa menuju Wajib Halal Tahun 2028 di Indonesia sesuai regulasi BPJPH & UU No. 33 Tahun 2014.",
 };
 
 export default function RegulasiPage() {

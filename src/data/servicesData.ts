@@ -176,12 +176,12 @@ export const SERVICE_TABS: Record<
         },
         deliverables: {
           id: [
-            "Gap analysis regulasi halal nasional 2026 & standar internasional",
+            "Gap analysis regulasi Wajib Halal Tahun 2028 & standar internasional",
             "Pemetaan rantai pasok (supply chain) & alternatif bahan bersertifikat",
             "Perencanaan jadwal & tahapan sertifikasi yang efisien",
           ],
           en: [
-            "2026 national regulation & international standard gap analysis",
+            "2028 national regulation & international standard gap analysis",
             "Supply chain mapping & certified ingredient alternatives",
             "Structured timeline roadmap & efficient certification planning",
           ],
@@ -276,7 +276,7 @@ export const SERVICE_TABS: Record<
             "Proactive renewal & ongoing BPJPH regulatory maintenance",
           ],
         },
-        visualImage: "/images/certificates/lapas-banyuasin.jpg",
+        visualImage: "/images/documentation/importir-global.jpg",
         visualTitle: {
           id: "Pengawalan Audit Internal & Pembaruan Sertifikat",
           en: "Internal Audit Oversight & Renewal Assurance",

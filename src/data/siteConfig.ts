@@ -37,7 +37,7 @@ export function buildConsultationMessage({
   if (locale === "en") {
     return [
       "Hello PT Halal Lifestyle Indonesia,",
-      "I would like to request a *Free Initial Consultation for 2026 Halal Certification* with the following details:",
+      "I would like to request a *Free Initial Consultation for 2028 Halal Certification* with the following details:",
       "",
       `- *Name / Company:* ${name}`,
       `- *Business Scale:* ${scale}`,
@@ -50,7 +50,7 @@ export function buildConsultationMessage({
 
   return [
     "Halo PT Halal Lifestyle Indonesia,",
-    "Saya ingin mengajukan *Konsultasi Awal Gratis Sertifikasi Halal 2026* dengan data berikut:",
+    "Saya ingin mengajukan *Konsultasi Awal Gratis Sertifikasi Halal Menuju Wajib Halal Tahun 2028* dengan data berikut:",
     "",
     `- *Nama / Perusahaan:* ${name}`,
     `- *Skala Usaha:* ${scale}`,

@@ -76,8 +76,8 @@ export function HeroGateway() {
 
             <p className="hero-fade-sub text-[15.5px] sm:text-[17px] text-white/95 leading-relaxed max-w-md mx-auto lg:mx-0 font-medium drop-shadow-[0_1px_6px_rgba(3,105,161,0.32)]">
               {locale === "id"
-                ? "Pendampingan sertifikasi halal terpercaya menuju kewajiban halal 2026."
-                : "Trusted halal certification advisory preparing your business for the 2026 mandate."}
+                ? "Pendampingan sertifikasi halal terpercaya menuju Wajib Halal Tahun 2028."
+                : "Trusted halal certification advisory preparing your business for the 2028 Mandatory Halal mandate."}
             </p>
 
             <div className="hero-fade-cta pt-2.5 lg:pt-2">
@@ -104,7 +104,7 @@ export function HeroGateway() {
             <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-[#FDE047]" strokeWidth={2.2} aria-hidden="true" />
             <span className="text-[12px] leading-none text-white truncate">
               <strong className="font-bold">
-                {locale === "id" ? "Wajib Halal 2026" : "2026 Mandate"}
+                {locale === "id" ? "Wajib Halal Tahun 2028" : "2028 Mandate"}
               </strong>
               <span className="mx-1.5 opacity-60" aria-hidden="true">·</span>
               <span className="font-medium text-brand-tint-50">
@@ -124,7 +124,7 @@ export function HeroGateway() {
           <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-3 text-center">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 bg-white/15 text-white shrink-0">
               <AlertTriangle className="w-3.5 h-3.5 text-[#FDE047]" strokeWidth={2.2} aria-hidden="true" />
-              <span>{locale === "id" ? "Wajib Halal 2026" : "2026 Mandate"}</span>
+              <span>{locale === "id" ? "Wajib Halal Tahun 2028" : "2028 Mandate"}</span>
             </span>
 
             <p className="text-[13.5px] font-medium text-white leading-snug">

@@ -71,7 +71,7 @@ export function RegulatoryMatrix() {
           {/* Left: Oversized "2026" Numeral + Thinking Emoji Pill + Headline */}
           <div className="lg:col-span-7 flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-7">
             <span className="text-[64px] sm:text-[84px] lg:text-[96px] font-extrabold leading-[0.86] tracking-[-0.05em] text-brand-sky select-none font-[family-name:var(--font-heading)] shrink-0">
-              2026
+              2028
             </span>
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -261,8 +261,8 @@ export function RegulatoryMatrix() {
         <div className="mt-9 pt-7 border-t border-slate-200/85 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-sm text-[#334155] max-w-xl leading-relaxed">
             {locale === "id"
-              ? "PT Halal Lifestyle Indonesia hadir mendampingi kesiapan bahan baku, fasilitas, hingga penerbitan sertifikat sebelum batas regulasi 2026."
-              : "PT Halal Lifestyle Indonesia guides your materials, facilities, and official certification smoothly ahead of 2026."}
+              ? "PT Halal Lifestyle Indonesia hadir mendampingi kesiapan bahan baku, fasilitas, hingga penerbitan sertifikat menuju Wajib Halal Tahun 2028."
+              : "PT Halal Lifestyle Indonesia guides your materials, facilities, and official certification smoothly ahead of 2028."}
           </p>
           <a
             href="#konsultasi"

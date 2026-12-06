@@ -78,13 +78,13 @@ export const GLOBAL_BENEFITS: Record<Locale, string[]> = {
     "Memperluas pasar nasional & ekspor",
     "Meningkatkan kepercayaan konsumen",
     "Meningkatkan daya saing global",
-    "Memenuhi regulasi nasional 2026",
+    "Memenuhi regulasi nasional 2028",
   ],
   en: [
     "Expand domestic & export markets",
     "Strengthen consumer trust & loyalty",
     "Elevate global competitiveness",
-    "Achieve full 2026 regulatory compliance",
+    "Achieve full 2028 regulatory compliance",
   ],
 };
 
@@ -130,8 +130,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Muhammad Bobby, M.H",
     role: { id: "CEO & Lead Konsultan Halal", en: "CEO & Lead Halal Consultant" },
     focus: {
-      id: "Regulasi JPH, Pendampingan SIHALAL & Strategi Kepatuhan 2026",
-      en: "Halal Law, SIHALAL Advisory & 2026 Compliance Strategy",
+      id: "Regulasi JPH, Pendampingan SIHALAL & Strategi Kepatuhan 2028",
+      en: "Halal Law, SIHALAL Advisory & 2028 Compliance Strategy",
     },
     image: "/images/team/ceo-studio.jpg",
   },
@@ -144,26 +144,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
       en: "Law No. 33/2014 Compliance, Corporate Legal & Import Risk Mitigation",
     },
     image: "/images/team/konsultan-hukum.jpg",
-  },
-  {
-    id: "supervisor-1",
-    name: "Tim Halal Supervisor",
-    role: { id: "Senior Halal Supervisor", en: "Senior Halal Supervisor" },
-    focus: {
-      id: "Audit Lapangan, Verifikasi Bahan Baku & Implementasi SJPH",
-      en: "Field Audits, Material Verification & SJPH Implementation",
-    },
-    image: "/images/team/supervisor-1.jpg",
-  },
-  {
-    id: "supervisor-2",
-    name: "Tim Halal Supervisor",
-    role: { id: "Halal Assurance Supervisor", en: "Halal Assurance Supervisor" },
-    focus: {
-      id: "Pendampingan Dokumentasi SIHALAL, Pelatihan Tim & Pra-Audit LPH",
-      en: "SIHALAL Documentation, Team Training & LPH Pre-Audit",
-    },
-    image: "/images/team/supervisor-2.jpg",
   },
 ];
 
@@ -308,13 +288,6 @@ export const PROOF_GALLERY: GalleryItem[] = [
     src: "/images/documentation/kopi-loer-cafe.jpg",
     title: { id: "Verifikasi Outlet & Menu Kopi Loer", en: "Outlet & Menu Verification – Kopi Loer" },
     caption: { id: "Verifikasi daftar menu, bahan minuman, dan implementasi SJPH bersama tim Kopi Loer.", en: "Menu list, beverage ingredient screening, and SJPH implementation with Kopi Loer." },
-  },
-  {
-    id: "gal-lapas",
-    category: "sertifikat",
-    src: "/images/certificates/lapas-banyuasin.jpg",
-    title: { id: "Penyerahan Sertifikat Lapas Kelas IIA Banyuasin", en: "Certificate Handover – Lapas Kelas IIA Banyuasin" },
-    caption: { id: "Penerbitan Sertifikat Halal BPJPH untuk dapur institusi Banyuasin.", en: "BPJPH Halal Certification achieved for institutional kitchen operations." },
   },
   {
     id: "gal-sppg-cert",

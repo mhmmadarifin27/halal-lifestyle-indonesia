@@ -12,14 +12,14 @@ import { COMPANY_CONTACT } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
   title:
-    "PT Halal Lifestyle Indonesia | Jasa Konsultasi & Pendampingan Sertifikasi Halal BPJPH 2026",
+    "PT Halal Lifestyle Indonesia | Jasa Konsultasi & Pendampingan Sertifikasi Halal BPJPH",
   description:
-    "Mendorong Indonesia Menjadi Produsen Halal Dunia. Layanan konsultasi sertifikasi halal, pendampingan SIHALAL BPJPH, penyusunan SJPH, pelatihan halal, dan audit internal bagi UMKM, perusahaan nasional, serta importir menghadapi Wajib Halal 2026.",
+    "Mendorong Indonesia Menjadi Produsen Halal Dunia. Layanan konsultasi sertifikasi halal, pendampingan SIHALAL BPJPH, penyusunan SJPH, pelatihan halal, dan audit internal bagi UMKM, perusahaan nasional, serta importir menuju Wajib Halal Tahun 2028.",
   keywords: [
     "PT Halal Lifestyle Indonesia",
     "Jasa Konsultasi Sertifikasi Halal",
     "Pendampingan SIHALAL BPJPH",
-    "Wajib Halal 2026",
+    "Wajib Halal Tahun 2028",
     "Sistem Jaminan Produk Halal SJPH",
     "Konsultan Halal Palembang",
     "Sertifikasi Halal Produk Impor",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PT Halal Lifestyle Indonesia — Mendorong Indonesia Menjadi Produsen Halal Dunia",
     description:
-      "Mitra strategis pendampingan Sertifikasi Halal BPJPH bagi pelaku usaha nasional dan importir menuju regulasi Wajib Halal 2026.",
+      "Mitra strategis pendampingan Sertifikasi Halal BPJPH bagi pelaku usaha nasional dan importir menuju Wajib Halal Tahun 2028.",
     type: "website",
     locale: "id_ID",
   },

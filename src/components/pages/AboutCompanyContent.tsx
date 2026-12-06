@@ -108,8 +108,8 @@ export function AboutCompanyContent() {
               <div className="space-y-4 text-[15.5px] text-[#334155] leading-[1.7]">
                 <p>
                   {locale === "id"
-                    ? "Indonesia sedang menatap masa depan sebagai kekuatan utama industri halal global. Dengan potensi pasar terbesar dan dukungan regulasi yang kuat, tahun 2026 menjadi momentum penting bagi seluruh pelaku usaha nasional maupun importir untuk memastikan produk yang beredar telah bersertifikat halal."
-                    : "Indonesia is stepping forward as a major force in the global halal economy. Backed by the world's largest consumer base and strong national legislation, 2026 is a pivotal milestone for domestic enterprises and global importers alike."}
+                    ? "Indonesia sedang menatap masa depan sebagai kekuatan utama industri halal global. Dengan potensi pasar terbesar dan dukungan regulasi yang kuat, perjalanan menuju Wajib Halal Tahun 2028 menjadi momentum penting bagi seluruh pelaku usaha nasional maupun importir untuk memastikan produk yang beredar telah bersertifikat halal."
+                    : "Indonesia is stepping forward as a major force in the global halal economy. Backed by the world's largest consumer base and strong national legislation, 2028 is a pivotal milestone for domestic enterprises and global importers alike."}
                 </p>
                 <p>
                   {locale === "id"

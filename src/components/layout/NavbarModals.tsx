@@ -87,8 +87,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={
                   locale === "id"
-                    ? "Cari kategori wajib 2026 (mis. kosmetik, logistik, impor) atau layanan..."
-                    : "Search 2026 mandatory categories (e.g. cosmetics, logistics) or services..."
+                    ? "Cari kategori wajib halal 2028 (mis. kosmetik, logistik, impor) atau layanan..."
+                    : "Search 2028 mandatory categories (e.g. cosmetics, logistics) or services..."
                 }
                 className="w-full text-[15px] text-[#0F172A] placeholder:text-[#64748B] focus:outline-none bg-transparent"
               />
@@ -105,7 +105,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             <div className="max-h-[65vh] overflow-y-auto p-5 space-y-6 custom-scrollbar">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-2.5">
-                  {locale === "id" ? "Kategori Wajib Halal 2026" : "2026 Mandatory Categories"}
+                  {locale === "id" ? "Kategori Wajib Halal Tahun 2028" : "2028 Mandatory Categories"}
                 </p>
                 {results.catMatches.length > 0 ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -173,8 +173,8 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
   const { locale } = useLanguage();
   const waHref = buildWhatsAppUrl(
     locale === "id"
-      ? "Halo PT Halal Lifestyle Indonesia, saya ingin menjadwalkan Konsultasi Awal Gratis untuk kesiapan Sertifikasi Halal 2026."
-      : "Hello PT Halal Lifestyle Indonesia, I would like to schedule a Free Initial Consultation for 2026 Halal Certification readiness."
+      ? "Halo PT Halal Lifestyle Indonesia, saya ingin menjadwalkan Konsultasi Awal Gratis untuk kesiapan Menuju Wajib Halal Tahun 2028."
+      : "Hello PT Halal Lifestyle Indonesia, I would like to schedule a Free Initial Consultation for 2028 Halal Certification readiness."
   );
 
   return (
@@ -219,8 +219,8 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
             <div className="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar">
               <p className="text-sm text-[#334155] leading-relaxed">
                 {locale === "id"
-                  ? "Pilih jalur tercepat untuk meninjau kesiapan bahan baku, fasilitas, serta dokumen bisnis Anda menuju regulasi Wajib Halal 2026."
-                  : "Choose your fastest pathway to evaluate raw materials, facility readiness, and documentation for Indonesia's 2026 Mandatory Halal regulations."}
+                  ? "Pilih jalur tercepat untuk meninjau kesiapan bahan baku, fasilitas, serta dokumen bisnis Anda menuju Wajib Halal Tahun 2028."
+                  : "Choose your fastest pathway to evaluate raw materials, facility readiness, and documentation for Indonesia's 2028 Mandatory Halal regulations."}
               </p>
 
               <Link
@@ -287,15 +287,15 @@ export function ConsultationActionDrawer({ open, onClose }: ActionDrawerProps) {
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-[#0F172A] text-[15px]">
                         {locale === "id"
-                          ? "Cek 12 Kategori Wajib Halal 2026"
-                          : "Check 12 Mandatory 2026 Categories"}
+                          ? "Cek 12 Kategori Wajib Halal Tahun 2028"
+                          : "Check 12 Mandatory 2028 Categories"}
                       </span>
                       <ArrowRight className="w-4 h-4 text-[#B45309] transition-transform group-hover:translate-x-1" />
                     </div>
                     <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
                       {locale === "id"
                         ? "Filter sektor produk, jasa distribusi, hingga barang impor yang wajib bersertifikat."
-                        : "Filter products, logistics services, and imported goods subject to the 2026 mandate."}
+                        : "Filter products, logistics services, and imported goods subject to the 2028 mandate."}
                     </p>
                   </div>
                 </div>

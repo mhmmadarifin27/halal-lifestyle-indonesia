@@ -142,7 +142,7 @@ export function AudienceScopeSection() {
           },
           {
             id: "kategori-impor-2026",
-            label: "Kategori Produk Impor Wajib 2026",
+            label: "Kategori Produk Impor Wajib 2028",
             desc: "Pemetaan kewajiban sertifikasi & registrasi sertifikat halal luar negeri di BPJPH.",
             href: "/regulasi",
           },
@@ -162,7 +162,7 @@ export function AudienceScopeSection() {
           },
           {
             id: "kategori-impor-2026",
-            label: "2026 Mandatory Import Scope",
+            label: "2028 Mandatory Import Scope",
             desc: "Mapping mandatory product categories and overseas halal certificate registration.",
             href: "/regulasi",
           },
@@ -464,8 +464,8 @@ export function AudienceScopeSection() {
               </h2>
               <p className="text-[15.5px] text-[#475569] leading-relaxed">
                 {locale === "id"
-                  ? "Solusi kepatuhan bagi setiap produk impor yang masuk ke pasar Indonesia sesuai regulasi nasional 2026, review rantai pasok, dan standar internasional."
-                  : "Dedicated compliance solutions for imported products entering Indonesia aligned with 2026 regulations, supply chain audits, and global benchmarks."}
+                  ? "Solusi kepatuhan bagi setiap produk impor yang masuk ke pasar Indonesia sesuai regulasi Wajib Halal Tahun 2028, review rantai pasok, dan standar internasional."
+                  : "Dedicated compliance solutions for imported products entering Indonesia aligned with 2028 mandatory halal regulations, supply chain audits, and global benchmarks."}
               </p>
             </div>
 
@@ -481,29 +481,6 @@ export function AudienceScopeSection() {
                 </span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
-            </div>
-          </div>
-
-          {/* Full-Section Documentation Photo Showcase */}
-          <div className="-mx-4 sm:mx-0">
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] xl:aspect-[2/1] rounded-none overflow-hidden bg-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/80">
-              <Image
-                src="/images/certificates/lapas-banyuasin.jpg"
-                alt={
-                  locale === "id"
-                    ? "Dokumentasi penyerahan Sertifikat Halal BPJPH bersama tim PT Halal Lifestyle Indonesia"
-                    : "Official BPJPH Halal Certificate handover documentation with PT Halal Lifestyle Indonesia"
-                }
-                fill
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="object-cover object-[center_65%]"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent pointer-events-none" />
-              <p className="absolute bottom-3.5 sm:bottom-5 left-4 sm:left-6 right-4 sm:right-6 text-xs sm:text-sm font-semibold text-white/95 tracking-wide drop-shadow-xs">
-                {locale === "id"
-                  ? "Dokumentasi pendampingan hingga penyerahan Sertifikat Halal resmi BPJPH."
-                  : "Documentation from compliance accompaniment through official BPJPH Halal Certificate handover."}
-              </p>
             </div>
           </div>
 

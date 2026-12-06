@@ -133,8 +133,8 @@ export function ConversionSection() {
 
   const directWa = buildWhatsAppUrl(
     locale === "id"
-      ? "Halo PT Halal Lifestyle Indonesia, saya ingin Konsultasi Awal Gratis mengenai kesiapan Sertifikasi Halal 2026."
-      : "Hello PT Halal Lifestyle Indonesia, I would like a Free Initial Consultation for 2026 Halal Certification readiness."
+      ? "Halo PT Halal Lifestyle Indonesia, saya ingin Konsultasi Awal Gratis mengenai kesiapan Menuju Wajib Halal Tahun 2028."
+      : "Hello PT Halal Lifestyle Indonesia, I would like a Free Initial Consultation for 2028 Halal Certification readiness."
   );
 
   return (
@@ -160,8 +160,8 @@ export function ConversionSection() {
 
               <h2 className="text-[28px] sm:text-[34px] font-bold text-[#1E293B] leading-tight">
                 {locale === "id"
-                  ? "Siap Sertifikasi Halal Sebelum 2026? Kami Siap Membantu!"
-                  : "Ready for Halal Certification Before 2026? We Are Here to Help!"}
+                  ? "Siap Sertifikasi Halal Menuju Wajib Halal Tahun 2028? Kami Siap Membantu!"
+                  : "Ready for Halal Certification Ahead of 2028? We Are Here to Help!"}
               </h2>
 
               <p className="text-[15px] text-[#334155] leading-relaxed">
@@ -175,8 +175,8 @@ export function ConversionSection() {
                   <ShieldCheck className="w-4 h-4 text-brand-azure shrink-0" />
                   <span>
                     {locale === "id"
-                      ? "Tinjauan awal bahan baku, fasilitas & kategori 2026"
-                      : "Baseline screening of materials, facilities & 2026 scope"}
+                      ? "Tinjauan awal bahan baku, fasilitas & kategori wajib 2028"
+                      : "Baseline screening of materials, facilities & 2028 scope"}
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">

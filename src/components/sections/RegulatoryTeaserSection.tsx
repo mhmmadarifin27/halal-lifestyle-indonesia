@@ -250,8 +250,8 @@ export function RegulatoryTeaserSection() {
                   src="/images/regulatory-consultant.webp"
                   alt={
                     locale === "id"
-                      ? "Konsultan Sertifikasi Halal PT Halal Lifestyle Indonesia mempresentasikan kategori wajib halal 2026"
-                      : "PT Halal Lifestyle Indonesia consultant presenting 2026 mandatory halal categories"
+                      ? "Konsultan Sertifikasi Halal PT Halal Lifestyle Indonesia mempresentasikan kategori wajib halal tahun 2028"
+                      : "PT Halal Lifestyle Indonesia consultant presenting 2028 mandatory halal categories"
                   }
                   width={790}
                   height={1005}
@@ -295,8 +295,8 @@ export function RegulatoryTeaserSection() {
               intervalMs={3800}
               ariaLabel={
                 locale === "id"
-                  ? "Kategori Wajib Sertifikat Halal 2026"
-                  : "2026 Mandatory Halal Categories"
+                  ? "Kategori Wajib Sertifikat Halal Tahun 2028"
+                  : "2028 Mandatory Halal Categories"
               }
               className="sm:hidden mt-6"
               renderCard={(cat) => (

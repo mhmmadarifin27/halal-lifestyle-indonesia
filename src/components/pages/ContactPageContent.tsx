@@ -65,8 +65,8 @@ export function ContactPageContent() {
         }
         subtitle={
           locale === "id"
-            ? "Diskusikan kebutuhan sertifikasi halal BPJPH, penyusunan SJPH, maupun kepatuhan produk impor 2026 langsung bersama tim konsultan kami."
-            : "Discuss your BPJPH halal certification, SJPH manual, or 2026 import compliance needs directly with our advisory team."
+            ? "Diskusikan kebutuhan sertifikasi halal BPJPH, penyusunan SJPH, maupun kepatuhan produk impor menuju Wajib Halal Tahun 2028 langsung bersama tim konsultan kami."
+            : "Discuss your BPJPH halal certification, SJPH manual, or 2028 import compliance needs directly with our advisory team."
         }
       />
 

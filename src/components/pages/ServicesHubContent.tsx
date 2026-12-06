@@ -39,8 +39,8 @@ const SERVICE_HUB_CARDS = [
     icon: Globe2,
     title: { id: "Importir & Produk Global", en: "Importers & Global Goods" },
     desc: {
-      id: "Registrasi sertifikat halal luar negeri, review bahan baku, serta pemetaan kepatuhan impor 2026.",
-      en: "Foreign halal certificate registration, material screening, and 2026 import compliance mapping.",
+      id: "Registrasi sertifikat halal luar negeri, review bahan baku, serta pemetaan kepatuhan impor menuju Wajib Halal Tahun 2028.",
+      en: "Foreign halal certificate registration, material screening, and 2028 import compliance mapping.",
     },
     href: "/layanan/importir-global",
   },

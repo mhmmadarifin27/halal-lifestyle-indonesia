@@ -44,7 +44,7 @@ export function WhyChooseUs() {
           "PASAR NASIONAL & EKSPOR",
           "KEPERCAYAAN KONSUMEN",
           "DAYA SAING GLOBAL",
-          "REGULASI WAJIB HALAL 2026",
+          "REGULASI WAJIB HALAL TAHUN 2028",
           "STANDAR RESMI BPJPH",
           "AMAN · HALAL · GLOBAL",
         ]
@@ -52,7 +52,7 @@ export function WhyChooseUs() {
           "DOMESTIC & EXPORT GROWTH",
           "CONSUMER TRUST",
           "GLOBAL COMPETITIVENESS",
-          "2026 MANDATORY HALAL",
+          "2028 MANDATORY HALAL",
           "OFFICIAL BPJPH STANDARDS",
           "SAFE · HALAL · GLOBAL",
         ];

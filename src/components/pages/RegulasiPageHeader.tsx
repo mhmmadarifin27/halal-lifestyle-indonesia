@@ -15,13 +15,13 @@ export function RegulasiPageHeader() {
       ]}
       title={
         locale === "id"
-          ? "Kewajiban Regulasi Halal Nasional 2026"
-          : "2026 National Halal Regulatory Mandate"
+          ? "Menuju Wajib Halal Tahun 2028"
+          : "Toward 2028 Mandatory Halal Regulation"
       }
       subtitle={
         locale === "id"
-          ? "Mulai 2026, seluruh produk dan jasa yang beredar, diproduksi, diimpor, maupun diperdagangkan di wilayah Indonesia wajib memiliki Sertifikat Halal resmi BPJPH."
-          : "Starting 2026, all products and services distributed, manufactured, imported, or traded in Indonesia must hold official BPJPH Halal Certification."
+          ? "Menuju Wajib Halal Tahun 2028, seluruh produk dan jasa yang beredar, diproduksi, diimpor, maupun diperdagangkan di wilayah Indonesia wajib memiliki Sertifikat Halal resmi BPJPH."
+          : "Ahead of the 2028 Halal Mandate, all products and services distributed, manufactured, imported, or traded in Indonesia must hold official BPJPH Halal Certification."
       }
     />
   );

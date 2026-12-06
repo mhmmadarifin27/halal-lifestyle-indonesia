@@ -97,7 +97,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-[13.5px] text-brand-tint-50">
               <li>
                 <Link href="/regulasi" className="hover:text-white hover:underline transition-colors">
-                  {locale === "id" ? "Wajib Halal 2026" : "2026 Mandate"}
+                  {locale === "id" ? "Wajib Halal Tahun 2028" : "2028 Mandate"}
                 </Link>
               </li>
               <li>
