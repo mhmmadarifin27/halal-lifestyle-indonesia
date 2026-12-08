@@ -11,6 +11,10 @@ import { AppProviders } from "@/components/providers/AppProviders";
 import { COMPANY_CONTACT } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.halallifestyleind.id"),
+  alternates: {
+    canonical: "/",
+  },
   title:
     "PT Halal Lifestyle Indonesia | Jasa Konsultasi & Pendampingan Sertifikasi Halal BPJPH",
   description:
