@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, AlertTriangle } from "lucide-react";
@@ -21,6 +21,26 @@ export function HeroGateway() {
 
   const marqueeGroups = [0, 1, 2, 3];
 
+  const heroAlt = "Konsultan Sertifikasi Halal PT Halal Lifestyle Indonesia";
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    src: "/images/hero-bg-v2.webp",
+    alt: heroAlt,
+    fill: true,
+    quality: 88,
+    sizes: "100vw",
+  });
+  const {
+    props: { srcSet: mobileSrcSet, ...mobileImgProps },
+  } = getImageProps({
+    src: "/images/hero-bg-mobile-v2.webp",
+    alt: heroAlt,
+    fill: true,
+    quality: 88,
+    sizes: "100vw",
+  });
+
   const headlineLines =
     locale === "id"
       ? ["Mendorong", "Indonesia Menjadi", "Produsen Halal Dunia"]
@@ -33,20 +53,23 @@ export function HeroGateway() {
         ref={heroRef}
         className="relative w-full min-h-[100svh] lg:min-h-[650px] lg:h-[92vh] max-h-[880px] flex flex-col justify-end overflow-hidden bg-brand-sky-soft"
       >
-        {/* Single Unified Editorial Photo — Preloaded & Right-Sized AVIF/WebP */}
+        {/* Art-Directed Editorial Hero Photo (Dedicated Portrait 9:16 on Mobile, Landscape 16:9 on Desktop) */}
         <motion.div
           style={{ y: bgY }}
           className="absolute inset-0 z-0 hero-bg-zoom"
         >
-          <Image
-            src="/images/hero-bg.webp"
-            alt="Konsultan Sertifikasi Halal PT Halal Lifestyle Indonesia"
-            fill
-            preload
-            quality={82}
-            sizes="100vw"
-            className="object-cover object-[71%_top] sm:object-[68%_12%] lg:object-[center_18%]"
-          />
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={desktopSrcSet} sizes="100vw" />
+            <source media="(max-width: 1023px)" srcSet={mobileSrcSet} sizes="100vw" />
+            <img
+              {...mobileImgProps}
+              alt={heroAlt}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              className="object-cover object-[center_14%] lg:object-[center_18%]"
+            />
+          </picture>
         </motion.div>
 
         {/* Subtle Top Vignette for Navbar Legibility */}
