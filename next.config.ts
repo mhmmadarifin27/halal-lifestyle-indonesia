@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 82, 88, 95],
     minimumCacheTTL: 2678400, // 31 days edge cache
   },
   experimental: {

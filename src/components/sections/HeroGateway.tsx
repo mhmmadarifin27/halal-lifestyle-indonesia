@@ -25,10 +25,10 @@ export function HeroGateway() {
   const {
     props: { srcSet: desktopSrcSet },
   } = getImageProps({
-    src: "/images/hero-bg-v2.webp",
+    src: "/images/hero-bg-v3.webp",
     alt: heroAlt,
     fill: true,
-    quality: 88,
+    quality: 95,
     sizes: "100vw",
   });
   const {
